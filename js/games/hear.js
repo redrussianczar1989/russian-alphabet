@@ -1,4 +1,5 @@
 // Game a: hear a sound, tap the matching letter.
+import { say } from "../phrases.js";
 import { good, bad, finished } from "../feedback.js";
 import { h, shuffle } from "../util.js";
 import { letterCard, speaker, afterAnswer } from "../ui.js";
@@ -16,7 +17,7 @@ export async function run(ctx, item) {
   const row = h("div", { class: "options" });
   const slot = h("div", { class: "next-slot" });
   const play = () => audio.play(target.sound);
-  stage.replaceChildren(h("div", { class: "prompt" }, speaker(play)), msg, row, slot);
+  stage.replaceChildren(h("div", { class: "prompt" }, speaker(() => { say("i_again"); play(); })), msg, row, slot);
 
   return new Promise((resolve) => {
     let tries = 0;

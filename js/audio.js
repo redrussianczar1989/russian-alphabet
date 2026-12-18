@@ -69,7 +69,7 @@ export function createAudio(base, ext, pending = new Set()) {
       for (const one of list) {
         if (tok !== gateTok) break;
         el.muted = false; finish = null;
-        await new Promise((ok) => playRaw(one, ok));
+        await new Promise((ok) => playRaw("phr_" + one, ok));
       }
       if (gate === run) gate = null;
     })();

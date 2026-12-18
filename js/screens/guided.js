@@ -50,7 +50,7 @@ export async function render(app) {
   const leave = () => { app.audio.stop(); app.go("home"); };
   root.replaceChildren(topbar(tr(isReview ? "guided.review" : "guided.title"), leave), bar, stage);
   useAudio(app.audio);
-  say(isReview ? "m_review" : "s_lets"); // lesson start; the letter clip waits behind it
+  say(isReview ? "m_review" : ["s_lets", "s_play"]); // lesson start; the letter clip waits behind it
   const timed = async (fn) => {
     const t0 = Date.now();
     const out = await fn();
