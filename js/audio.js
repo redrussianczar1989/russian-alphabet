@@ -8,6 +8,9 @@ export function createAudio(base, ext, pending = new Set()) {
   el.preload = "auto";
   let finish = null; // resolves the clip that is playing now
   let seqId = 0;
+  let seqRunning = false; // a seq is between clips: a phrase must not slip into the gap
+  let gate = null;        // a spoken phrase is waiting or playing: item clips queue behind it
+  let gateTok = 0;
 
   function silence() {
     try { el.pause(); } catch (e) { /* ignore */ }
@@ -32,19 +35,61 @@ export function createAudio(base, ext, pending = new Set()) {
     });
   }
 
-  // One clip; ends any running sequence.
-  function play(id) { seqId++; return playOne(id); }
+  // One clip; ends any running sequence. While a phrase is waiting or playing, it plays right after the phrase.
+  function play(id) {
+    const my = ++seqId;
+    if (gate) return gate.then(() => (my === seqId ? playOne(id) : undefined));
+    return playOne(id);
+  }
 
   // Clips one after another; a new play, seq or stop cancels the rest.
   async function seq(ids) {
     const my = ++seqId;
+    if (gate) { await gate; if (my !== seqId) return; }
+    seqRunning = true;
     for (const id of ids) {
       if (my !== seqId) return;
       await playOne(id);
     }
+    if (my === seqId) seqRunning = false;
   }
 
-  function stop() { seqId++; silence(); }
+  function stop() { seqId++; gateTok++; gate = null; seqRunning = false; silence(); }
+
+  // A spoken phrase (instruction, praise, try again). Waits until the clip or sequence that is playing has ended,
+  // so it never cuts a letter, word or syllable; clips asked for meanwhile play after it. A newer phrase replaces
+  // one that is still waiting. After a 0 ms pause, so cancelPhrase() in the same tap can still drop it.
+  function phrase(id) {
+    const list = (Array.isArray(id) ? id : [id]).filter((x) => x && !pending.has(x));
+    if (!list.length) return Promise.resolve();
+    const tok = ++gateTok;
+    const run = (async () => {
+      await new Promise((r) => setTimeout(r, 0));
+      for (let i = 0; i < 200 && tok === gateTok && (finish || seqRunning); i++) await new Promise((r) => setTimeout(r, 50));
+      for (const one of list) {
+        if (tok !== gateTok) break;
+        el.muted = false; finish = null;
+        await new Promise((ok) => playRaw(one, ok));
+      }
+      if (gate === run) gate = null;
+    })();
+    gate = run;
+    return run;
+  }
+
+  function cancelPhrase() { gateTok++; gate = null; }
+
+  // Plays one clip without touching the sequence counter (used by phrase only).
+  function playRaw(id, done) {
+    let d = false;
+    const fin = () => { if (d) return; d = true; if (finish === fin) finish = null; done(); };
+    finish = fin;
+    el.onended = fin;
+    el.onerror = () => setTimeout(fin, 350);
+    el.src = base + id + "." + ext;
+    const p = el.play();
+    if (p && p.catch) p.catch(() => setTimeout(fin, 350));
+  }
 
   // Call once from a tap. Plays the first clip silently so later plays are allowed.
   function unlock(id) {
@@ -57,5 +102,5 @@ export function createAudio(base, ext, pending = new Set()) {
     if (p && p.then) p.then(back, back); else back();
   }
 
-  return { play, seq, stop, unlock };
+  return { play, seq, stop, unlock, phrase, cancelPhrase };
 }

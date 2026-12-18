@@ -10,8 +10,9 @@ import { buildItems, playItem, applyResult, youngerItem, youngerFor, olderItem, 
 import { translateWords, translateReady } from "../games/translate-logic.js";
 import { showLesson } from "./lesson.js";
 import { collectStar } from "../celebrate.js";
-import { buildPath, nextNode, weekWordIds, weakOrder, clearMisses, pathState, completeNode, milestoneRank, lessonGames } from "../path-logic.js";
+import { buildPath, nextNode, weekWordIds, weakOrder, clearMisses, pathState, completeNode, milestoneRank, lessonGames, lessonsToday, GOAL_DEFAULT } from "../path-logic.js";
 import { tr, trText } from "../strings.js";
+import { useAudio, say, lessonEnd } from "../phrases.js";
 
 const SCORED = ["hear", "write", "pic", "syl"];
 const still = { onmousedown: (e) => e.preventDefault() };
@@ -48,6 +49,8 @@ export async function render(app) {
   const bar = h("div", { class: "bar" }, h("span", { class: "fill" }));
   const leave = () => { app.audio.stop(); app.go("home"); };
   root.replaceChildren(topbar(tr(isReview ? "guided.review" : "guided.title"), leave), bar, stage);
+  useAudio(app.audio);
+  say(isReview ? "m_review" : "s_lets"); // lesson start; the letter clip waits behind it
   const timed = async (fn) => {
     const t0 = Date.now();
     const out = await fn();
@@ -85,6 +88,7 @@ export async function render(app) {
       await showLesson(app, stage, playCourse(app).unitById[node.uid]);
       const us = unitState(app.slot, node.uid);
       us.seen = true;
+      say("i_ready"); // before the games
     });
   }
   const games = lessonGames(course.track, YOUNGER_IDS, OLDER_IDS, TRANSLATE_IDS, index, isReview);
@@ -128,6 +132,7 @@ export async function render(app) {
   const fresh = completeNode(app.slot, nodes, node, dayKey(new Date()));
   app.saveSlot();
   app.audio.play(course.ui_clips.yes);
+  lessonEnd(fresh, lessonsToday(app.slot, dayKey(new Date())) === (device.goal || GOAL_DEFAULT)); // milestone clip, then a goodbye
   stage.replaceChildren(...[
     h("p", { class: "big-emoji" }, "🎉"),
     h("h2", {}, tr(isReview ? "guided.rewardReview" : "guided.reward")),

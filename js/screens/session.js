@@ -1,4 +1,5 @@
 // A practice session: letter cards for new letters, then a queue of about 10 items, a short bonus, then a summary.
+import { useAudio, say } from "../phrases.js";
 import { collectStar } from "../celebrate.js";
 import { h, shuffle } from "../util.js";
 import { topbar, bigButton, starsRow } from "../ui.js";
@@ -13,6 +14,8 @@ const SCORED = ["hear", "write", "pic", "syl"];
 
 export async function render(app, params = {}) {
   const { root, course } = app;
+  useAudio(app.audio);
+  if (!params.free) say("s_start"); // lesson start
   const view = app.view;
   const alive = () => app.view === view;
   const stage = h("main", { class: "screen play" });
@@ -115,6 +118,7 @@ export async function render(app, params = {}) {
     app.saveSlot();
   }
   app.audio.play(course.ui_clips.yes);
+  say("e_done"); // lesson end
   stage.replaceChildren(
     ...[
       h("p", { class: "big-emoji" }, "🎉"),

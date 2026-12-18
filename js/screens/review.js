@@ -1,6 +1,7 @@
 // Card review with two buttons: "I knew it" (Good) and "Not yet" (Again).
 // Shows a due card (a letter, a syllable or a word). Tap the card to hear the model.
 // Uses the same schedule as the games, so it moves the card's next due date.
+import { useAudio, say } from "../phrases.js";
 import { collectStar } from "../celebrate.js";
 import { h } from "../util.js";
 import { wordPic, topbar, bigButton, enLine } from "../ui.js";
@@ -35,6 +36,8 @@ export async function render(app) {
   const stage = h("main", { class: "screen play" });
   const leave = () => { app.audio.stop(); app.go("home"); };
   root.replaceChildren(topbar(tr("review.title"), leave), stage);
+  useAudio(app.audio);
+  say("m_review");
 
   const queue = buildQueue(buildItems(app), slot.cards, new Date());
   if (!queue.length) {

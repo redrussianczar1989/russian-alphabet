@@ -1,6 +1,7 @@
 // Game b: hear the sound, then write the letter. The guide fades in 4 stages (solid, dotted, start dot, nothing).
 // Writing uses signature_pad (vendor/signature_pad). Scoring: score.js scoreTrace on a 48 x 48 grid.
 import { finished } from "../feedback.js";
+import { say as sayPhrase } from "../phrases.js";
 import { h, FONT_STACK } from "../util.js";
 import { speaker, bigButton, nextButton } from "../ui.js";
 import { scoreTrace, updateStage, ratingFromTries, isCloseTrace } from "../score.js";
@@ -80,6 +81,7 @@ export async function run(ctx, item) {
   const ch = upperTurn ? u.upper : u.lower;
   const level = us.write.stage;
 
+  sayPhrase(level >= 3 ? "i_memory" : "i_trace"); // Write it: trace, or from memory
   const msg = h("p", { class: "msg" }, tr(level >= 3 ? "trace.memory" : level === 2 ? "trace.dot" : "trace.finger"));
   const which = h("p", { class: "which" }, h("span", { class: upperTurn ? "pick" : "dim" }, u.upper), " ", h("span", { class: upperTurn ? "dim" : "pick" }, u.lower));
   const wrap = h("div", { class: "pad-wrap" });

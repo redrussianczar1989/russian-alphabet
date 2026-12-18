@@ -1,4 +1,5 @@
 // Parent view, behind the adult gate. Reads progress from this device only.
+import { useAudio, say } from "../phrases.js";
 import { h, installCardWanted, installEnv } from "../util.js";
 import { topbar, bigButton, ring, langPicker, soundPicker, englishPicker } from "../ui.js";
 import { unitState, exportAll, importAll, deleteSlot, AVATARS, storageBlocked, getStudentId, setStudentId } from "../store.js";
@@ -56,6 +57,8 @@ export function render(app, params = {}) {
   const left = h("div", { class: "pcol" }); // progress
   const right = h("div", { class: "pcol" }); // week code, home code, save and load
   const note = h("p", { class: "msg", role: "status" });
+  useAudio(app.audio);
+  say("i_code"); // weekly code screen
   if (params.noteKey) put(note, params.noteKey, params.noteVars);
 
   if (slot) {

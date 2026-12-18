@@ -3,6 +3,7 @@
 // The sound switch (Sounds on / off) silences the chime, the tone and the applause. It does not
 // touch recorded voice clips: those teach the letters, so they always play.
 import { getSound, setSound } from "./store.js";
+import { praise, tryAgain, dropPraise, say as sayPhrase } from "./phrases.js";
 
 export const isSoundOn = () => getSound();
 export const setSoundOn = (on) => setSound(!!on);
@@ -131,23 +132,25 @@ function mark(el, svg, cls) {
 export function good(el) {
   mark(el, CHECK, "fb-good");
   playChime();
+  praise(); // one spoken praise clip, after any letter/word clip that is playing
 }
 
 export function bad(el) {
   mark(el, CROSS, "fb-bad");
   playTone();
+  tryAgain(); // a spoken try-again clip
 }
 
-// End of a game: applause, then the course's praise clip once. ctx is the game ctx ({ course, audio, stage }).
-// No praise clip in the course (the moderate course): skipped quietly. Voice is not muted by the sound switch.
-// The clip is dropped when the player has already left the game screen, so it never cuts the next prompt.
+// End of a game: applause, then one spoken "You did it!" (p_poluch) after it. ctx is the game ctx ({ course, audio, stage }).
+// The per-answer praise of the last answer is dropped so the two never run together. Sounds off: no applause and no phrase;
+// the course's own praise clip (ui_yes) plays as before. The clip is dropped when the player has already left the game screen.
 export function finished(ctx, applauseDelay = 0.45) {
   const on = isSoundOn();
-  if (on) playApplause(applauseDelay);
+  if (on) { playApplause(applauseDelay); dropPraise(); }
   const clip = ctx && ctx.course && ctx.course.ui_clips && ctx.course.ui_clips.yes;
-  if (!clip || !ctx.audio) return;
+  if (!ctx || !ctx.audio) return;
   const root = ctx.stage && ctx.stage.firstElementChild;
-  const say = () => { if (!root || root.isConnected) ctx.audio.play(clip); };
+  const say = () => { if (!root || root.isConnected) { if (on) sayPhrase("p_poluch"); else if (clip) ctx.audio.play(clip); } };
   if (on) setTimeout(say, (applauseDelay + 1.5) * 1000);
   else say();
 }

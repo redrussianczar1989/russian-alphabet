@@ -1,4 +1,5 @@
 // Quick check: 2 items per newly unlocked letter (hear and tap, picture to first letter).
+import { useAudio, say } from "../phrases.js";
 import { collectStar } from "../celebrate.js";
 import { h } from "../util.js";
 import { topbar, bigButton } from "../ui.js";
@@ -15,6 +16,8 @@ export async function render(app) {
   const stage = h("main", { class: "screen play" });
   const leave = () => { app.audio.stop(); app.go("home"); };
   root.replaceChildren(topbar(tr("place.title"), leave), stage);
+  useAudio(app.audio);
+  say("m_check");
 
   const ids = unitsToPlace(app);
   await new Promise((resolve) =>

@@ -1,0 +1,59 @@
+// Spoken classroom phrases (baya voice, audio/phr_<id>.mp3): game instructions, praise, try again, lesson start and end,
+// path milestones. They go through the one shared audio player (audio.phrase), which waits for any letter, word or
+// syllable clip that is playing and holds later clips until the phrase ends, so nothing overlaps.
+// They obey the Sounds on / off switch. A missing clip is skipped quietly. No data is stored or sent.
+import { getSound } from "./store.js";
+
+// game id -> its instruction. "write" picks i_trace or i_memory inside the trace game; "code" has no phrase (i_code is the parent code screen).
+export const INSTRUCTION = {
+  hear: "i_hear", pic: "i_pic", syl: "i_syl", say: "i_say", blend: "i_blend", path: "i_path", startpic: "i_startpic",
+  wheel: "i_wheel", hidden: "i_hidden", spell: "i_spell", stream: "i_stream", swap: "i_swap", missing: "i_missing",
+  sort: "i_sort", arrows: "i_arrows", board: "i_board", match: "i_match", mean: "i_mean",
+};
+// p_umnica is never used: the class is boys and girls. p_tak (streak) and p_poluch (game finished) have their own moments.
+export const PRAISE = ["p_molodec", "p_pravilno", "p_otlichno", "p_verno", "p_zdorovo", "p_horosho", "p_bravo", "p_zamech"];
+export const TRY = ["t_again", "t_lets"];
+export const FAREWELL = ["e_bye", "e_poka", "e_bye2"];
+export const MILESTONE = { all: "m_all", streak7: "m_7days", streak3: "m_3days" };
+
+let aud = null;
+let right = 0; // correct answers in a row
+let wrong = 0; // wrong answers in a row
+const at = { p: -1, t: -1, e: -1 };
+
+export const useAudio = (a) => { aud = a; right = 0; wrong = 0; };
+
+// Next clip of a pool, rotating from a random start so two in a row never match.
+export function rotate(pool, key, rand = Math.random) {
+  at[key] = at[key] < 0 ? Math.floor(rand() * pool.length) : (at[key] + 1) % pool.length;
+  return pool[at[key]];
+}
+
+export function say(id) { // one id, or a list played in order
+  if (!aud || !aud.phrase || !id || !getSound()) return;
+  aud.phrase(id);
+}
+
+export const instruct = (game) => say(INSTRUCTION[game]);
+
+// After a correct answer: one praise clip (every 4th in a row: "Так держать!").
+export function praise() {
+  wrong = 0; right++;
+  say(right % 4 === 0 ? "p_tak" : rotate(PRAISE, "p"));
+}
+
+// After a wrong answer: "try again", and "think again" on the second miss in a row.
+export function tryAgain() {
+  right = 0; wrong++;
+  say(wrong === 2 ? "t_think" : rotate(TRY, "t"));
+}
+
+// The game is over: drop the per-answer praise and speak "You did it!" after the applause.
+export function dropPraise() { if (aud && aud.cancelPhrase) aud.cancelPhrase(); }
+
+// End of a path lesson: the milestone clip (or lesson / daily goal), then a goodbye.
+export function lessonEnd(keys, goalReached) {
+  const key = keys.find((k) => k in MILESTONE);
+  const week = keys.some((k) => k.startsWith("week:"));
+  say([keys.includes("all") ? "m_all" : week ? "m_week" : key ? MILESTONE[key] : goalReached ? "m_goal" : "m_lesson", rotate(FAREWELL, "e")]);
+}

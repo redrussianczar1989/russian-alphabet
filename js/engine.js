@@ -28,6 +28,7 @@ import * as mean from "./games/mean.js";
 import { translateWords, translateReady } from "./games/translate-logic.js";
 import { boardReady } from "./games/board-logic.js";
 import { olderQueue } from "./games/older-logic.js";
+import { useAudio, instruct } from "./phrases.js";
 
 export const GAME_MODS = { hear, write: trace, pic: picture, syl: syllables, say: sayit, blend, path, startpic, wheel, hidden, spell, stream, swap, missing, sort, code, arrows, board, match, mean };
 // The four younger games: played once after each new letter's card, and in free play. Never scored, no review card.
@@ -122,6 +123,7 @@ export function freeItems(app, game) {
 
 // units: play with only these letters' words (the guided path); weak: word ids to ask about first (week review).
 export function makeCtx(app, stage, { single = false, free = false, units = null, weak = [] } = {}) {
+  useAudio(app.audio); // the spoken phrases use the same shared player
   return {
     app,
     course: playCourse(app),
@@ -143,7 +145,9 @@ export function makeCtx(app, stage, { single = false, free = false, units = null
 
 // Plays one item and returns the game's result: {rating, ok, ...}
 export async function playItem(app, stage, item, opts) {
-  const result = await GAME_MODS[item.game].run(makeCtx(app, stage, opts), item);
+  const ctx = makeCtx(app, stage, opts);
+  instruct(item.game); // the game's spoken instruction, once; the game's own clips wait behind it
+  const result = await GAME_MODS[item.game].run(ctx, item);
   if (stage.isConnected && !opts?.free && !opts?.single && !result.skipped &&
       !["hear", "write", "pic", "syl", "board"].includes(item.game)) await collectStar(app);
   return result;
