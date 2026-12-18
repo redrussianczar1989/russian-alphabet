@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Лук">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M88 178 l-4 8 M100 178 v9 M112 178 l4 8" fill="none" stroke="#1f2347" stroke-width="3"/><path d="M100 42 C120 72 170 82 168 128 C166 166 130 178 100 178 C70 178 34 166 32 128 C30 82 80 72 100 42Z" fill="#b46ad8" stroke="#1f2347" stroke-width="6"/><path d="M100 46 Q70 112 100 176 M100 46 Q130 112 100 176 M100 46 Q50 112 70 170 M100 46 Q150 112 130 170" fill="none" stroke="#7d3ea1" stroke-width="3.5"/><path d="M100 44 Q94 22 106 8 Q114 24 108 44Z" fill="#38a476" stroke="#1f2347" stroke-width="4"/><path d="M70 70 Q56 90 54 112" fill="none" stroke="#e3b8f5" stroke-width="5"/>
+</g>
+</svg>

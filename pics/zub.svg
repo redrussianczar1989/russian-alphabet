@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Зуб">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 34 Q40 34 36 64 Q34 94 54 116 Q62 158 66 176 Q74 188 86 170 Q92 150 100 150 Q108 150 114 170 Q126 188 134 176 Q138 158 146 116 Q166 94 164 64 Q160 34 140 34 Q120 44 100 44 Q80 44 60 34Z" fill="#ffffff" stroke="#1f2347" stroke-width="6"/><path d="M52 62 Q50 84 60 98" fill="none" stroke="#c7d8ff" stroke-width="6"/><path d="M158 19 Q158 30 169 30 Q158 30 158 41 Q158 30 147 30 Q158 30 158 19Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/><path d="M176 82 Q176 90 184 90 Q176 90 176 98 Q176 90 168 90 Q176 90 176 82Z" fill="#ffb82e" stroke="#1f2347" stroke-width="3"/><path d="M30 30 Q30 38 38 38 Q30 38 30 46 Q30 38 22 38 Q30 38 30 30Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

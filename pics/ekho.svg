@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Эхо">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 172 L64 62 L90 100 L112 78 L152 172Z" fill="#d9783a" stroke="#1f2347" stroke-width="6"/><path d="M64 62 L48 94 Q58 100 64 92 Q72 104 80 94 Q86 100 90 100 L78 80Z" fill="#ffffff" stroke="#1f2347" stroke-width="4"/><path d="M24 172 L34 148 L44 172Z" fill="#2a8560" stroke="#1f2347" stroke-width="4"/><path d="M131 43 Q146 62 131 81" fill="none" stroke="#1f2347" stroke-width="11"/><path d="M131 43 Q146 62 131 81" fill="none" stroke="#4cc3ff" stroke-width="5"/><path d="M142 26 Q172 62 142 98" fill="none" stroke="#1f2347" stroke-width="11"/><path d="M142 26 Q172 62 142 98" fill="none" stroke="#4cc3ff" stroke-width="5"/><path d="M154 10 Q198 62 154 114" fill="none" stroke="#1f2347" stroke-width="11"/><path d="M154 10 Q198 62 154 114" fill="none" stroke="#4cc3ff" stroke-width="5"/><path d="M20 178 H180" fill="none" stroke="#1f2347" stroke-width="6"/>
+</g>
+</svg>

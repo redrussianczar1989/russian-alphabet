@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Яма">
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="100" cy="132" rx="88" ry="46" fill="#38a476" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="132" rx="56" ry="26" fill="#7a4a2b" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="138" rx="42" ry="15" fill="#2a170c"/><path d="M16 138 Q30 100 62 100 Q82 104 90 134Z" fill="#b9703a" stroke="#1f2347" stroke-width="6"/><path d="M168 18 L148 112" fill="none" stroke="#1f2347" stroke-width="12"/><path d="M168 18 L148 112" fill="none" stroke="#b9703a" stroke-width="6"/><path d="M136 104 Q150 94 160 106 Q162 134 148 140 Q134 128 136 104Z" fill="#b8c0d9" stroke="#1f2347" stroke-width="5"/><circle cx="44" cy="168" r="0" fill="#38a476"/>
+</g>
+</svg>

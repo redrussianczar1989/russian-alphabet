@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Пирог">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 70 q-7 -8 0 -15 t0 -15" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M84 70 q-7 -8 0 -15 t0 -15" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M98 70 q-7 -8 0 -15 t0 -15" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M24 112 H176 L162 160 Q160 168 150 168 H50 Q40 168 38 160Z" fill="#e0a45e" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="108" rx="76" ry="28" fill="#f1b765" stroke="#1f2347" stroke-width="6"/><path d="M68 106 H92 M108 98 H132 M86 118 H116" fill="none" stroke="#b8651c" stroke-width="6"/><path d="M28 126 q8 8 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#b8651c" stroke-width="4"/>
+</g>
+</svg>

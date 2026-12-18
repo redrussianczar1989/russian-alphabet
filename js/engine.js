@@ -1,0 +1,160 @@
+// Ties the course, the games, the review schedule and the stored progress together.
+import * as sch from "./schedule.js";
+import { unitState } from "./store.js";
+import { unlockedUnitIds, openView } from "./course.js";
+import { addRingDay, dayKey, ringSegments } from "./score.js";
+import * as hear from "./games/hear.js";
+import * as trace from "./games/trace.js";
+import * as picture from "./games/picture.js";
+import * as syllables from "./games/syllables.js";
+import * as sayit from "./games/sayit.js";
+import * as blend from "./games/blend.js";
+import * as path from "./games/path.js";
+import * as startpic from "./games/startpic.js";
+import * as wheel from "./games/wheel.js";
+import * as hidden from "./games/hidden.js";
+import * as spell from "./games/spell.js";
+import * as stream from "./games/stream.js";
+import * as swap from "./games/swap.js";
+import * as missing from "./games/missing.js";
+import * as sort from "./games/sort.js";
+import * as code from "./games/code.js";
+import * as arrows from "./games/arrows.js";
+import * as board from "./games/board.js";
+import { boardReady } from "./games/board-logic.js";
+import { olderQueue } from "./games/older-logic.js";
+
+export const GAME_MODS = { hear, write: trace, pic: picture, syl: syllables, say: sayit, blend, path, startpic, wheel, hidden, spell, stream, swap, missing, sort, code, arrows, board };
+// The four younger games: played once after each new letter's card, and in free play. Never scored, no review card.
+export const YOUNGER_IDS = ["path", "startpic", "wheel", "hidden"];
+// The seven older games (reading games for the moderate class): text and emoji only, words from the moderate course.
+export const OLDER_IDS = ["spell", "stream", "swap", "missing", "sort", "code", "arrows"];
+// Game ids in free play order. Names come from strings.js as "game.<id>". say, blend and the younger games are not scored.
+// "board": the letter board game, free play only (both classes). It is not scored and makes no review card.
+export const GAME_IDS = ["hear", "write", "pic", "syl", "say", "blend", ...YOUNGER_IDS, ...OLDER_IDS, "board"];
+
+// The games a course offers in free play. The moderate class has no recorded letters, so it gets the four younger games
+// and the seven older ones (11); the beginner class keeps its ten and never shows the older games.
+export const gamesFor = (course) => (course.track === "moderate" ? [...YOUNGER_IDS, ...OLDER_IDS, "board"] : GAME_IDS.filter((g) => !OLDER_IDS.includes(g)));
+
+// One round of an older game, and the short mixed session of the moderate class (4 of the 7 games).
+export const olderItem = (game) => ({ key: "older:" + game, game });
+export const olderSession = (n = 4, rand = Math.random) => olderQueue(OLDER_IDS, n, rand).map(olderItem);
+
+// One round of a younger game for letter uid.
+export const youngerItem = (game, uid) => ({ key: game + ":" + uid, game, uid });
+
+// The younger games a letter gets. A letter whose words only contain it (a unit with "contains": Ы Й Ь Ъ) skips "startpic" (which pictures START with it).
+export const youngerFor = (course, uid) => YOUNGER_IDS.filter((g) => !(g === "startpic" && course.unitById[uid].contains));
+
+// The course the games play with: the moderate class sees only the words of the weeks that are open.
+export const playCourse = (app) => openView(app.course, app.device.unlockedWeek);
+
+export const unlockedIds = (app) => unlockedUnitIds(app.course, app.device.unlockedWeek);
+
+export function unlockedSyls(app) {
+  const open = new Set(unlockedIds(app));
+  return app.course.syllables.filter((s) => s.parts.every((p) => open.has(p)));
+}
+
+// A letter counts as strong once 2 of its 4 ring segments are full, or placement found it known.
+export function strong(app, id) {
+  const us = unitState(app.slot, id);
+  return us.known || ringSegments(us.rings).reduce((a, b) => a + b, 0) >= 2;
+}
+
+export function unlockedReading(app) {
+  const open = new Set(unlockedIds(app));
+  return (app.course.reading || []).filter((r) => r.parts.every((p) => open.has(p)));
+}
+
+// The scored items that the schedule knows about.
+export function buildItems(app) {
+  const c = app.course;
+  const ids = unlockedIds(app);
+  const items = [];
+  for (const id of ids) {
+    const u = c.unitById[id];
+    items.push({ key: "hear:" + id, game: "hear", unit: u.order, uid: id });
+    items.push({ key: "write:" + id, game: "write", unit: u.order, uid: id });
+    if (picture.eligibleWords(c, u, true).length) items.push({ key: "pic:" + id, game: "pic", unit: u.order, uid: id });
+  }
+  for (const s of unlockedSyls(app)) {
+    const order = Math.max(...s.parts.map((p) => c.unitById[p].order));
+    items.push({ key: "syl:" + s.id, game: "syl", unit: order, sid: s.id });
+  }
+  for (const r of unlockedReading(app)) {
+    const order = Math.max(...r.parts.map((p) => c.unitById[p].order));
+    items.push({ key: "syl:rw_" + r.id, game: "syl", unit: order, rid: r.id });
+  }
+  return items;
+}
+
+// What free play can offer for a game. say, blend and the younger games have no schedule, so they get their own items.
+export function freeItems(app, game) {
+  if (game === "board") return boardReady({ course: playCourse(app), unlockedIds: unlockedIds(app), unlockedSyls: unlockedSyls(app), strong: (id) => strong(app, id) }) ? [{ key: "board", game }] : [];
+  if (OLDER_IDS.includes(game)) return app.course.track === "moderate" ? [olderItem(game)] : [];
+  if (YOUNGER_IDS.includes(game)) {
+    let ids = unlockedIds(app).filter((id) => youngerFor(app.course, id).includes(game));
+    // moderate course: some letters have no word (or one word), and these games need words for the letter
+    if (app.course.track === "moderate") ids = ids.filter((id) => playCourse(app).unitById[id].words.length >= (game === "wheel" ? 2 : game === "hidden" ? 0 : 1));
+    return ids.map((id) => youngerItem(game, id));
+  }
+  if (game === "say") {
+    return [
+      ...unlockedIds(app).map((id) => ({ key: "say:" + id, game, uid: id })),
+      ...unlockedSyls(app).map((s) => ({ key: "say:s_" + s.id, game, sid: s.id })),
+    ];
+  }
+  if (game === "blend") return unlockedSyls(app).filter((s) => s.type === "cv").map((s) => ({ key: "blend:" + s.id, game, sid: s.id }));
+  return buildItems(app).filter((it) => it.game === game);
+}
+
+export function makeCtx(app, stage, { single = false, free = false } = {}) {
+  return {
+    app,
+    course: playCourse(app),
+    audio: app.audio,
+    stage,
+    single,
+    free,
+    unlockedIds: unlockedIds(app),
+    unlockedSyls: unlockedSyls(app),
+    unlockedReading: unlockedReading(app),
+    optionCount: app.device.unlockedWeek <= 1 ? 2 : 3,
+    unitState: (id) => unitState(app.slot, id),
+    strong: (id) => strong(app, id),
+    card: (key) => app.slot.cards[key],
+  };
+}
+
+// Plays one item and returns the game's result: {rating, ok, ...}
+export function playItem(app, stage, item, opts) {
+  return GAME_MODS[item.game].run(makeCtx(app, stage, opts), item);
+}
+
+// Stores the review and fills ring days. Free play never calls this.
+export function applyResult(app, item, result, now = new Date()) {
+  const slot = app.slot;
+  const key = item.key;
+  slot.cards[key] = sch.review(slot.cards[key] || sch.newCard(key, now), result.rating, now);
+  if (result.rating === "good" || result.rating === "hard") {
+    const day = dayKey(now);
+    const owners = item.rid ? app.course.readById[item.rid].parts : item.game === "syl" ? app.course.sylById[item.sid].parts : [item.uid];
+    for (const id of owners) {
+      const us = unitState(slot, id);
+      us.rings[item.game] = addRingDay(us.rings[item.game], day);
+    }
+  }
+}
+
+export function pendingPlacement(app) {
+  if (app.course.track === "moderate") return false; // no recorded letters to place
+  return app.device.unlockedWeek > app.slot.placedWeek;
+}
+
+export function unitsToPlace(app) {
+  const ids = [];
+  for (let i = app.slot.placedWeek; i < Math.min(app.device.unlockedWeek, app.course.weeks.length); i++) ids.push(...app.course.weeks[i].units);
+  return ids;
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Цыплёнок">
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="52" cy="114" rx="11" ry="24" fill="#ffc21f" stroke="#1f2347" stroke-width="4"/><ellipse cx="148" cy="114" rx="11" ry="24" fill="#ffc21f" stroke="#1f2347" stroke-width="4"/><ellipse cx="100" cy="102" rx="52" ry="58" fill="#ffd23d" stroke="#1f2347" stroke-width="6"/><path d="M96 46 q-4 -12 -12 -12 M104 46 q2 -10 10 -10" fill="none" stroke="#1f2347" stroke-width="5"/><circle cx="82" cy="88" r="4.5" fill="#1f2347"/><circle cx="118" cy="88" r="4.5" fill="#1f2347"/><path d="M92 100 L108 100 L100 112Z" fill="#ff8a3d" stroke="#1f2347" stroke-width="4"/><circle cx="70" cy="104" r="5" fill="#ff8fa3"/><circle cx="130" cy="104" r="5" fill="#ff8fa3"/><path d="M42 148 L56 132 L70 150 L84 130 L100 150 L116 130 L130 150 L144 132 L158 148 Q152 178 100 182 Q48 178 42 148Z" fill="#ffffff" stroke="#1f2347" stroke-width="6"/>
+</g>
+</svg>

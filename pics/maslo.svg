@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Масло">
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="100" cy="152" rx="80" ry="22" fill="#ffffff" stroke="#1f2347" stroke-width="6"/><path d="M40 98 L62 72 H152 L130 98Z" fill="#ffe14d" stroke="#1f2347" stroke-width="6"/><path d="M130 98 L152 72 V114 L130 140Z" fill="#e8b10f" stroke="#1f2347" stroke-width="6"/><path d="M40 98 H130 V140 H40Z" fill="#ffb82e" stroke="#1f2347" stroke-width="6"/><path d="M50 112 H116" fill="none" stroke="#ffffff" stroke-width="5"/><path d="M104 150 L172 138 Q180 142 174 150 L108 160Z" fill="#b8c0d9" stroke="#1f2347" stroke-width="5"/><rect x="168" y="140" width="22" height="12" rx="5" fill="#b9703a" stroke="#1f2347" stroke-width="5"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Шапка">
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 8)"><path d="M40 122 Q36 54 100 50 Q164 54 160 122Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M70 62 Q66 92 66 120 M100 54 V120 M130 62 Q134 92 134 120" fill="none" stroke="#5361d9" stroke-width="3.5"/><rect x="30" y="114" width="140" height="36" rx="14" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><path d="M54 120 V144 M78 120 V144 M102 120 V144 M126 120 V144 M150 120 V144" fill="none" stroke="#c23a2b" stroke-width="3.5"/><circle cx="100" cy="40" r="17" fill="#fff3d2" stroke="#1f2347" stroke-width="6"/></g>
+</g>
+</svg>

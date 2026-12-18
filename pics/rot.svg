@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Рот">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 102 Q60 56 100 76 Q140 56 178 102 Q150 156 100 158 Q50 156 22 102Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><path d="M42 102 Q100 90 158 102 Q132 134 100 136 Q68 134 42 102Z" fill="#ffffff" stroke="#1f2347" stroke-width="4"/><path d="M76 124 Q100 110 124 124 Q112 134 100 134 Q88 134 76 124Z" fill="#ff8fb1"/><path d="M70 98 V116 M86 96 V122 M100 95 V124 M114 96 V122 M130 98 V116" fill="none" stroke="#8d96b8" stroke-width="3.5"/><path d="M30 102 H42 M158 102 H170" fill="none" stroke="#c23a2b" stroke-width="4"/>
+</g>
+</svg>

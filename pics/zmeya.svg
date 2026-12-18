@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Змея">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M82 50 H66 M66 50 l-8 -5 M66 50 l-8 5" fill="none" stroke="#ff6556" stroke-width="4"/><path d="M40 170 Q40 120 100 140 Q160 160 160 100 Q160 60 116 56" fill="none" stroke="#1f2347" stroke-width="28"/><path d="M40 170 Q40 120 100 140 Q160 160 160 100 Q160 60 116 56" fill="none" stroke="#38a476" stroke-width="22"/><path d="M40 170 Q40 120 100 140 Q160 160 160 100 Q160 60 116 56" fill="none" stroke="#ffb82e" stroke-width="8" stroke-dasharray="3 17"/><ellipse cx="104" cy="48" rx="24" ry="17" fill="#38a476" stroke="#1f2347" stroke-width="6"/><circle cx="98" cy="41" r="4" fill="#1f2347"/><circle cx="110" cy="41" r="0" fill="#1f2347"/><path d="M114 52 q6 2 10 -2" fill="none" stroke="#1f2347" stroke-width="3"/><circle cx="40" cy="170" r="0" fill="#1f2347"/>
+</g>
+</svg>

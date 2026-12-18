@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Эскимо">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 86 l-14 4 M32 110 l-16 0 M168 86 l14 4 M168 110 l16 0" fill="none" stroke="#4cc3ff" stroke-width="5"/><rect x="90" y="128" width="20" height="58" rx="4" fill="#e8c490" stroke="#1f2347" stroke-width="5"/><path d="M62 130 V56 Q62 22 100 22 Q112 22 120 28 Q112 34 118 42 Q126 44 124 52 Q134 54 138 62 V130 Q138 140 100 140 Q62 140 62 130Z" fill="#7a4a2b" stroke="#1f2347" stroke-width="6"/><path d="M74 60 Q74 44 84 36" fill="none" stroke="#b9774a" stroke-width="7"/><circle cx="100" cy="150" r="0" fill="#1f2347"/><path d="M160 31 Q160 40 169 40 Q160 40 160 49 Q160 40 151 40 Q160 40 160 31Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/><path d="M44 32 Q44 40 52 40 Q44 40 44 48 Q44 40 36 40 Q44 40 44 32Z" fill="#ffffff" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

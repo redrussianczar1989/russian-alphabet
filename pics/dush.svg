@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Душ">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M94 56 V38 H156 V12" fill="none" stroke="#1f2347" stroke-width="14"/><path d="M94 56 V38 H156 V12" fill="none" stroke="#b8c0d9" stroke-width="8"/><path d="M50 82 Q50 54 94 54 Q138 54 138 82Z" fill="#b8c0d9" stroke="#1f2347" stroke-width="6"/><rect x="46" y="80" width="96" height="13" rx="5" fill="#8d96b8" stroke="#1f2347" stroke-width="5"/><path d="M60 106 v14 M60 132 v14 M60 158 v14" fill="none" stroke="#4cc3ff" stroke-width="5.5"/><path d="M78 116 v14 M78 142 v14 M78 168 v14" fill="none" stroke="#4cc3ff" stroke-width="5.5"/><path d="M94 106 v14 M94 132 v14 M94 158 v14" fill="none" stroke="#4cc3ff" stroke-width="5.5"/><path d="M110 116 v14 M110 142 v14 M110 168 v14" fill="none" stroke="#4cc3ff" stroke-width="5.5"/><path d="M128 106 v14 M128 132 v14 M128 158 v14" fill="none" stroke="#4cc3ff" stroke-width="5.5"/>
+</g>
+</svg>

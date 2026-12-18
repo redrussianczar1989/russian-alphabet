@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Хоккей">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M146 22 L98 140" fill="none" stroke="#1f2347" stroke-width="14"/><path d="M146 22 L98 140" fill="none" stroke="#b9703a" stroke-width="8"/><path d="M98 140 Q96 152 82 156 H48" fill="none" stroke="#1f2347" stroke-width="16"/><path d="M98 140 Q96 152 82 156 H48" fill="none" stroke="#ff6556" stroke-width="10"/><g transform="translate(200 0) scale(-1 1)"><path d="M146 22 L98 140" fill="none" stroke="#1f2347" stroke-width="14"/><path d="M146 22 L98 140" fill="none" stroke="#b9703a" stroke-width="8"/><path d="M98 140 Q96 152 82 156 H48" fill="none" stroke="#1f2347" stroke-width="16"/><path d="M98 140 Q96 152 82 156 H48" fill="none" stroke="#ff6556" stroke-width="10"/></g><ellipse cx="100" cy="172" rx="26" ry="9" fill="#3a3f6b" stroke="#1f2347" stroke-width="5"/><path d="M12 184 H188" fill="none" stroke="#4cc3ff" stroke-width="6"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ведро">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M46 66 Q100 -8 154 66" fill="none" stroke="#1f2347" stroke-width="11"/><path d="M46 66 Q100 -8 154 66" fill="none" stroke="#b8c0d9" stroke-width="5"/><path d="M44 68 H156 L142 176 Q140 184 130 184 H70 Q60 184 58 176Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M50 106 H150 M54 146 H146" fill="none" stroke="#5361d9" stroke-width="4"/><rect x="38" y="60" width="124" height="14" rx="5" fill="#8d96b8" stroke="#1f2347" stroke-width="5"/><ellipse cx="100" cy="64" rx="56" ry="6" fill="#4cc3ff" stroke="#1f2347" stroke-width="4"/><path d="M70 84 Q68 120 74 164" fill="none" stroke="#a9b6ff" stroke-width="6"/><g transform="translate(176 96)"><path d="M0 0 Q9 12 0 20 Q-9 12 0 0Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/></g>
+</g>
+</svg>

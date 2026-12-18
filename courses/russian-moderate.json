@@ -1,0 +1,2127 @@
+{
+ "schema": 1,
+ "course_id": "russian-moderate",
+ "title": {
+  "ru": "Русский алфавит: читаем слова",
+  "en": "Russian reading games (moderate class)"
+ },
+ "track": "moderate",
+ "open_first_week": true,
+ "not_words_note": "Real Russian words a wrong spelling of a course word could turn into. The spelling game never offers them as a wrong choice.",
+ "not_words": [
+  "рам",
+  "зим",
+  "сосн",
+  "лун",
+  "каш",
+  "леса",
+  "лис",
+  "лиза",
+  "лыса",
+  "лиас",
+  "сов",
+  "софа",
+  "зова",
+  "коса",
+  "коз",
+  "мух",
+  "мха",
+  "жаб",
+  "пела",
+  "пчел",
+  "смея",
+  "змия",
+  "сон",
+  "кто",
+  "код",
+  "гот",
+  "кат",
+  "ёжи",
+  "мам",
+  "попа",
+  "пап",
+  "бра",
+  "бат",
+  "фрач",
+  "том",
+  "дам",
+  "книг",
+  "шляп",
+  "час",
+  "сеча",
+  "свеч",
+  "ведра",
+  "мило",
+  "мыла",
+  "мыл",
+  "глюч",
+  "зонд",
+  "зон",
+  "ложа",
+  "груш",
+  "дня",
+  "сир",
+  "лиман",
+  "лимо",
+  "лион",
+  "яблока",
+  "яблок",
+  "рук",
+  "урка",
+  "нага",
+  "ног",
+  "уха",
+  "нас",
+  "род",
+  "орт",
+  "газ",
+  "глас",
+  "рыб",
+  "малы",
+  "ёжки",
+  "барт",
+  "сры",
+  "онанас",
+  "улика",
+  "улита",
+  "облака",
+  "облак",
+  "уточка",
+  "удачка",
+  "соса",
+  "сосан",
+  "мало",
+  "масла",
+  "сума",
+  "сука",
+  "сумак",
+  "жар",
+  "шор",
+  "раза",
+  "роса",
+  "роз",
+  "рома",
+  "шака",
+  "нот",
+  "кошак",
+  "кашка",
+  "кожка",
+  "кока",
+  "коша",
+  "гошка",
+  "сима",
+  "пук",
+  "пак",
+  "лапа",
+  "лама",
+  "ламп",
+  "сайка",
+  "зойка",
+  "мойка",
+  "майк",
+  "вод",
+  "кон",
+  "юка",
+  "эта",
+  "чётка",
+  "щёка",
+  "чит",
+  "чека",
+  "щек",
+  "бор"
+ ],
+ "note": "Text and emoji, plus a recorded clip for a word wherever the file exists in audio/ (w_<id>.mp3); a word with no clip is silent. Twelve weekly word sets (8 words each, 96 in all), opened by the same codes as the beginner class. Loader (course.js validate) still requires audio, ui_clips, weeks, syllables and unit.words, so they are present but empty or minimal.",
+ "audio": {
+  "base": "audio/",
+  "ext": "mp3"
+ },
+ "ui_clips": {},
+ "weeks": [
+  {
+   "id": "w01",
+   "unlock_code": "0000",
+   "units": [
+    "a",
+    "u",
+    "o"
+   ],
+   "words": [
+    "arbuz",
+    "avtobus",
+    "ananas",
+    "angel",
+    "utka",
+    "ulitka",
+    "oblako",
+    "udochka"
+   ]
+  },
+  {
+   "id": "w02",
+   "unlock_code": "4729",
+   "units": [
+    "m",
+    "s",
+    "kh"
+   ],
+   "words": [
+    "ukho",
+    "mukha",
+    "mama",
+    "sosna",
+    "maslo",
+    "sumka",
+    "mysh",
+    "khomyak"
+   ]
+  },
+  {
+   "id": "w03",
+   "unlock_code": "5861",
+   "units": [
+    "r",
+    "sh"
+   ],
+   "words": [
+    "shar",
+    "roza",
+    "ara",
+    "rama",
+    "ryba",
+    "shlyapa",
+    "ruka",
+    "shapka"
+   ]
+  },
+  {
+   "id": "w04",
+   "unlock_code": "9194",
+   "units": [
+    "y",
+    "l",
+    "n"
+   ],
+   "words": [
+    "mylo",
+    "syr",
+    "nos",
+    "slon",
+    "malysh",
+    "luna",
+    "noty",
+    "lisa"
+   ]
+  },
+  {
+   "id": "w05",
+   "unlock_code": "2725",
+   "units": [
+    "k",
+    "t",
+    "i"
+   ],
+   "words": [
+    "kot",
+    "koshka",
+    "kit",
+    "limon",
+    "rot",
+    "kasha",
+    "kaktus",
+    "ris"
+   ]
+  },
+  {
+   "id": "w06",
+   "unlock_code": "3817",
+   "units": [
+    "p",
+    "z",
+    "j"
+   ],
+   "words": [
+    "papa",
+    "koza",
+    "zont",
+    "zima",
+    "pauk",
+    "lampa",
+    "zayka",
+    "mayka"
+   ]
+  },
+  {
+   "id": "w07",
+   "unlock_code": "6402",
+   "units": [
+    "g",
+    "v",
+    "d"
+   ],
+   "words": [
+    "dom",
+    "sova",
+    "noga",
+    "kniga",
+    "povar",
+    "grusha",
+    "glaz",
+    "voda"
+   ]
+  },
+  {
+   "id": "w08",
+   "unlock_code": "7358",
+   "units": [
+    "b",
+    "zh",
+    "e"
+   ],
+   "words": [
+    "banan",
+    "zhaba",
+    "zub",
+    "khleb",
+    "lozhka",
+    "vedro",
+    "babushka",
+    "dedushka"
+   ]
+  },
+  {
+   "id": "w09",
+   "unlock_code": "8243",
+   "units": [
+    "soft",
+    "ya"
+   ],
+   "words": [
+    "yabloko",
+    "yazyk",
+    "zmeya",
+    "dynya",
+    "kon",
+    "palto",
+    "brat",
+    "sestra"
+   ]
+  },
+  {
+   "id": "w10",
+   "unlock_code": "5017",
+   "units": [
+    "yu",
+    "yo",
+    "ch"
+   ],
+   "words": [
+    "myach",
+    "svecha",
+    "klyuch",
+    "pchela",
+    "vrach",
+    "yozhik",
+    "chasy",
+    "yubka"
+   ]
+  },
+  {
+   "id": "w11",
+   "unlock_code": "6931",
+   "units": [
+    "eh",
+    "ts",
+    "f"
+   ],
+   "words": [
+    "tsvetok",
+    "tsyplyonok",
+    "ogurets",
+    "fonar",
+    "futbol",
+    "eskimo",
+    "etazh",
+    "fokusnik"
+   ]
+  },
+  {
+   "id": "w12",
+   "unlock_code": "4586",
+   "units": [
+    "shch",
+    "hard"
+   ],
+   "words": [
+    "shchenok",
+    "shchyotka",
+    "shchit",
+    "shcheka",
+    "borshch",
+    "obyatiya",
+    "podezd",
+    "obyavlenie"
+   ]
+  }
+ ],
+ "syllables": [],
+ "categories": [
+  "animal",
+  "person",
+  "thing",
+  "food",
+  "body"
+ ],
+ "colour_palette": {
+  "red": "#E53935",
+  "blue": "#1E88E5",
+  "green": "#43A047",
+  "yellow": "#FDD835",
+  "purple": "#8E24AA",
+  "orange": "#FB8C00"
+ },
+ "units": [
+  {
+   "id": "a",
+   "kind": "letter",
+   "order": 1,
+   "upper": "А",
+   "lower": "а",
+   "words": [
+    "arbuz",
+    "avtobus",
+    "ananas",
+    "angel",
+    "ara"
+   ]
+  },
+  {
+   "id": "b",
+   "kind": "letter",
+   "order": 2,
+   "upper": "Б",
+   "lower": "б",
+   "words": [
+    "banan",
+    "babushka",
+    "brat",
+    "borshch"
+   ]
+  },
+  {
+   "id": "v",
+   "kind": "letter",
+   "order": 3,
+   "upper": "В",
+   "lower": "в",
+   "words": [
+    "voda",
+    "vedro",
+    "vrach"
+   ]
+  },
+  {
+   "id": "g",
+   "kind": "letter",
+   "order": 4,
+   "upper": "Г",
+   "lower": "г",
+   "words": [
+    "grusha",
+    "glaz"
+   ]
+  },
+  {
+   "id": "d",
+   "kind": "letter",
+   "order": 5,
+   "upper": "Д",
+   "lower": "д",
+   "words": [
+    "dom",
+    "dedushka",
+    "dynya"
+   ]
+  },
+  {
+   "id": "e",
+   "kind": "letter",
+   "order": 6,
+   "upper": "Е",
+   "lower": "е",
+   "words": []
+  },
+  {
+   "id": "yo",
+   "kind": "letter",
+   "order": 7,
+   "upper": "Ё",
+   "lower": "ё",
+   "words": [
+    "yozhik"
+   ]
+  },
+  {
+   "id": "zh",
+   "kind": "letter",
+   "order": 8,
+   "upper": "Ж",
+   "lower": "ж",
+   "words": [
+    "zhaba"
+   ]
+  },
+  {
+   "id": "z",
+   "kind": "letter",
+   "order": 9,
+   "upper": "З",
+   "lower": "з",
+   "words": [
+    "zont",
+    "zima",
+    "zayka",
+    "zub",
+    "zmeya"
+   ]
+  },
+  {
+   "id": "i",
+   "kind": "letter",
+   "order": 10,
+   "upper": "И",
+   "lower": "и",
+   "words": []
+  },
+  {
+   "id": "j",
+   "kind": "letter",
+   "order": 11,
+   "upper": "Й",
+   "lower": "й",
+   "words": []
+  },
+  {
+   "id": "k",
+   "kind": "letter",
+   "order": 12,
+   "upper": "К",
+   "lower": "к",
+   "words": [
+    "kot",
+    "koshka",
+    "kit",
+    "kasha",
+    "kaktus",
+    "koza",
+    "kniga",
+    "kon",
+    "klyuch"
+   ]
+  },
+  {
+   "id": "l",
+   "kind": "letter",
+   "order": 13,
+   "upper": "Л",
+   "lower": "л",
+   "words": [
+    "luna",
+    "lisa",
+    "limon",
+    "lampa",
+    "lozhka"
+   ]
+  },
+  {
+   "id": "m",
+   "kind": "letter",
+   "order": 14,
+   "upper": "М",
+   "lower": "м",
+   "words": [
+    "mukha",
+    "mama",
+    "maslo",
+    "mysh",
+    "mylo",
+    "malysh",
+    "mayka",
+    "myach"
+   ]
+  },
+  {
+   "id": "n",
+   "kind": "letter",
+   "order": 15,
+   "upper": "Н",
+   "lower": "н",
+   "words": [
+    "nos",
+    "noty",
+    "noga"
+   ]
+  },
+  {
+   "id": "o",
+   "kind": "letter",
+   "order": 16,
+   "upper": "О",
+   "lower": "о",
+   "words": [
+    "oblako",
+    "ogurets",
+    "obyatiya",
+    "obyavlenie"
+   ]
+  },
+  {
+   "id": "p",
+   "kind": "letter",
+   "order": 17,
+   "upper": "П",
+   "lower": "п",
+   "words": [
+    "papa",
+    "pauk",
+    "povar",
+    "palto",
+    "pchela",
+    "podezd"
+   ]
+  },
+  {
+   "id": "r",
+   "kind": "letter",
+   "order": 18,
+   "upper": "Р",
+   "lower": "р",
+   "words": [
+    "roza",
+    "rama",
+    "ryba",
+    "ruka",
+    "rot",
+    "ris"
+   ]
+  },
+  {
+   "id": "s",
+   "kind": "letter",
+   "order": 19,
+   "upper": "С",
+   "lower": "с",
+   "words": [
+    "sosna",
+    "sumka",
+    "syr",
+    "slon",
+    "sova",
+    "sestra",
+    "svecha"
+   ]
+  },
+  {
+   "id": "t",
+   "kind": "letter",
+   "order": 20,
+   "upper": "Т",
+   "lower": "т",
+   "words": []
+  },
+  {
+   "id": "u",
+   "kind": "letter",
+   "order": 21,
+   "upper": "У",
+   "lower": "у",
+   "words": [
+    "utka",
+    "ulitka",
+    "udochka",
+    "ukho"
+   ]
+  },
+  {
+   "id": "f",
+   "kind": "letter",
+   "order": 22,
+   "upper": "Ф",
+   "lower": "ф",
+   "words": [
+    "fonar",
+    "futbol",
+    "fokusnik"
+   ]
+  },
+  {
+   "id": "kh",
+   "kind": "letter",
+   "order": 23,
+   "upper": "Х",
+   "lower": "х",
+   "words": [
+    "khomyak",
+    "khleb"
+   ]
+  },
+  {
+   "id": "ts",
+   "kind": "letter",
+   "order": 24,
+   "upper": "Ц",
+   "lower": "ц",
+   "words": [
+    "tsvetok",
+    "tsyplyonok"
+   ]
+  },
+  {
+   "id": "ch",
+   "kind": "letter",
+   "order": 25,
+   "upper": "Ч",
+   "lower": "ч",
+   "words": [
+    "chasy"
+   ]
+  },
+  {
+   "id": "sh",
+   "kind": "letter",
+   "order": 26,
+   "upper": "Ш",
+   "lower": "ш",
+   "words": [
+    "shar",
+    "shlyapa",
+    "shapka"
+   ]
+  },
+  {
+   "id": "shch",
+   "kind": "letter",
+   "order": 27,
+   "upper": "Щ",
+   "lower": "щ",
+   "words": [
+    "shchenok",
+    "shchyotka",
+    "shchit",
+    "shcheka"
+   ]
+  },
+  {
+   "id": "hard",
+   "kind": "letter",
+   "order": 28,
+   "upper": "Ъ",
+   "lower": "ъ",
+   "words": []
+  },
+  {
+   "id": "y",
+   "kind": "letter",
+   "order": 29,
+   "upper": "Ы",
+   "lower": "ы",
+   "words": []
+  },
+  {
+   "id": "soft",
+   "kind": "letter",
+   "order": 30,
+   "upper": "Ь",
+   "lower": "ь",
+   "words": []
+  },
+  {
+   "id": "eh",
+   "kind": "letter",
+   "order": 31,
+   "upper": "Э",
+   "lower": "э",
+   "words": [
+    "eskimo",
+    "etazh"
+   ]
+  },
+  {
+   "id": "yu",
+   "kind": "letter",
+   "order": 32,
+   "upper": "Ю",
+   "lower": "ю",
+   "words": [
+    "yubka"
+   ]
+  },
+  {
+   "id": "ya",
+   "kind": "letter",
+   "order": 33,
+   "upper": "Я",
+   "lower": "я",
+   "words": [
+    "yabloko",
+    "yazyk"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "id": "arbuz",
+   "text": "арбуз",
+   "emoji": "🍉",
+   "category": "food",
+   "syllables": [
+    "ар",
+    "буз"
+   ],
+   "first": "a",
+   "clip": "w_arbuz",
+   "week": 1
+  },
+  {
+   "id": "avtobus",
+   "text": "автобус",
+   "emoji": "🚌",
+   "category": "thing",
+   "syllables": [
+    "ав",
+    "то",
+    "бус"
+   ],
+   "first": "a",
+   "clip": "w_avtobus",
+   "week": 1
+  },
+  {
+   "id": "ananas",
+   "text": "ананас",
+   "emoji": "🍍",
+   "category": "food",
+   "syllables": [
+    "а",
+    "на",
+    "нас"
+   ],
+   "first": "a",
+   "clip": "w_ananas",
+   "week": 1
+  },
+  {
+   "id": "angel",
+   "text": "ангел",
+   "emoji": "👼",
+   "category": "person",
+   "syllables": [
+    "ан",
+    "гел"
+   ],
+   "first": "a",
+   "clip": "w_angel",
+   "week": 1
+  },
+  {
+   "id": "utka",
+   "text": "утка",
+   "emoji": "🦆",
+   "category": "animal",
+   "syllables": [
+    "ут",
+    "ка"
+   ],
+   "first": "u",
+   "clip": "w_utka",
+   "week": 1
+  },
+  {
+   "id": "ulitka",
+   "text": "улитка",
+   "emoji": "🐌",
+   "category": "animal",
+   "syllables": [
+    "у",
+    "лит",
+    "ка"
+   ],
+   "first": "u",
+   "clip": "w_ulitka",
+   "week": 1
+  },
+  {
+   "id": "oblako",
+   "text": "облако",
+   "emoji": "☁️",
+   "category": "thing",
+   "syllables": [
+    "об",
+    "ла",
+    "ко"
+   ],
+   "first": "o",
+   "clip": "w_oblako",
+   "week": 1
+  },
+  {
+   "id": "udochka",
+   "text": "удочка",
+   "emoji": "🎣",
+   "category": "thing",
+   "syllables": [
+    "у",
+    "доч",
+    "ка"
+   ],
+   "first": "u",
+   "clip": "w_udochka",
+   "week": 1
+  },
+  {
+   "id": "ukho",
+   "text": "ухо",
+   "emoji": "👂",
+   "category": "body",
+   "syllables": [
+    "у",
+    "хо"
+   ],
+   "first": "u",
+   "clip": "w_ukho",
+   "week": 2
+  },
+  {
+   "id": "mukha",
+   "text": "муха",
+   "emoji": "🪰",
+   "category": "animal",
+   "syllables": [
+    "му",
+    "ха"
+   ],
+   "first": "m",
+   "clip": "w_mukha",
+   "week": 2
+  },
+  {
+   "id": "mama",
+   "text": "мама",
+   "emoji": "👩",
+   "category": "person",
+   "syllables": [
+    "ма",
+    "ма"
+   ],
+   "first": "m",
+   "clip": "w_mama",
+   "week": 2
+  },
+  {
+   "id": "sosna",
+   "text": "сосна",
+   "emoji": "🌲",
+   "category": "thing",
+   "syllables": [
+    "сос",
+    "на"
+   ],
+   "first": "s",
+   "clip": "w_sosna",
+   "week": 2
+  },
+  {
+   "id": "maslo",
+   "text": "масло",
+   "emoji": "🧈",
+   "category": "food",
+   "syllables": [
+    "мас",
+    "ло"
+   ],
+   "first": "m",
+   "clip": "w_maslo",
+   "week": 2
+  },
+  {
+   "id": "sumka",
+   "text": "сумка",
+   "emoji": "👜",
+   "category": "thing",
+   "syllables": [
+    "сум",
+    "ка"
+   ],
+   "first": "s",
+   "clip": "w_sumka",
+   "week": 2
+  },
+  {
+   "id": "mysh",
+   "text": "мышь",
+   "emoji": "🐭",
+   "category": "animal",
+   "syllables": [
+    "мышь"
+   ],
+   "first": "m",
+   "clip": "w_mysh",
+   "week": 2
+  },
+  {
+   "id": "khomyak",
+   "text": "хомяк",
+   "emoji": "🐹",
+   "category": "animal",
+   "syllables": [
+    "хо",
+    "мяк"
+   ],
+   "first": "kh",
+   "clip": "w_khomyak",
+   "week": 2
+  },
+  {
+   "id": "shar",
+   "text": "шар",
+   "emoji": "🎈",
+   "category": "thing",
+   "syllables": [
+    "шар"
+   ],
+   "first": "sh",
+   "clip": "w_shar",
+   "week": 3
+  },
+  {
+   "id": "roza",
+   "text": "роза",
+   "emoji": "🌹",
+   "category": "thing",
+   "syllables": [
+    "ро",
+    "за"
+   ],
+   "first": "r",
+   "clip": "w_roza",
+   "week": 3
+  },
+  {
+   "id": "ara",
+   "text": "ара",
+   "emoji": "🦜",
+   "category": "animal",
+   "syllables": [
+    "а",
+    "ра"
+   ],
+   "first": "a",
+   "clip": "w_ara",
+   "week": 3
+  },
+  {
+   "id": "rama",
+   "text": "рама",
+   "emoji": "🖼️",
+   "category": "thing",
+   "syllables": [
+    "ра",
+    "ма"
+   ],
+   "first": "r",
+   "clip": "w_rama",
+   "week": 3
+  },
+  {
+   "id": "ryba",
+   "text": "рыба",
+   "emoji": "🐟",
+   "category": "animal",
+   "syllables": [
+    "ры",
+    "ба"
+   ],
+   "first": "r",
+   "clip": "w_ryba",
+   "week": 3
+  },
+  {
+   "id": "shlyapa",
+   "text": "шляпа",
+   "emoji": "🎩",
+   "category": "thing",
+   "syllables": [
+    "шля",
+    "па"
+   ],
+   "first": "sh",
+   "week": 3
+  },
+  {
+   "id": "ruka",
+   "text": "рука",
+   "emoji": "✋",
+   "category": "body",
+   "syllables": [
+    "ру",
+    "ка"
+   ],
+   "first": "r",
+   "week": 3
+  },
+  {
+   "id": "shapka",
+   "text": "шапка",
+   "emoji": "🧢",
+   "category": "thing",
+   "syllables": [
+    "шап",
+    "ка"
+   ],
+   "first": "sh",
+   "clip": "w_shapka",
+   "week": 3
+  },
+  {
+   "id": "mylo",
+   "text": "мыло",
+   "emoji": "🧼",
+   "category": "thing",
+   "syllables": [
+    "мы",
+    "ло"
+   ],
+   "first": "m",
+   "clip": "w_mylo",
+   "week": 4
+  },
+  {
+   "id": "syr",
+   "text": "сыр",
+   "emoji": "🧀",
+   "category": "food",
+   "syllables": [
+    "сыр"
+   ],
+   "first": "s",
+   "clip": "w_syr",
+   "week": 4
+  },
+  {
+   "id": "nos",
+   "text": "нос",
+   "emoji": "👃",
+   "category": "body",
+   "syllables": [
+    "нос"
+   ],
+   "first": "n",
+   "clip": "w_nos",
+   "week": 4
+  },
+  {
+   "id": "slon",
+   "text": "слон",
+   "emoji": "🐘",
+   "category": "animal",
+   "syllables": [
+    "слон"
+   ],
+   "first": "s",
+   "week": 4
+  },
+  {
+   "id": "malysh",
+   "text": "малыш",
+   "emoji": "👶",
+   "category": "person",
+   "syllables": [
+    "ма",
+    "лыш"
+   ],
+   "first": "m",
+   "week": 4
+  },
+  {
+   "id": "luna",
+   "text": "луна",
+   "emoji": "🌙",
+   "category": "thing",
+   "syllables": [
+    "лу",
+    "на"
+   ],
+   "first": "l",
+   "clip": "w_luna",
+   "week": 4
+  },
+  {
+   "id": "noty",
+   "text": "ноты",
+   "emoji": "🎼",
+   "category": "thing",
+   "syllables": [
+    "но",
+    "ты"
+   ],
+   "first": "n",
+   "clip": "w_noty",
+   "week": 4
+  },
+  {
+   "id": "lisa",
+   "text": "лиса",
+   "emoji": "🦊",
+   "category": "animal",
+   "syllables": [
+    "ли",
+    "са"
+   ],
+   "first": "l",
+   "clip": "w_lisa",
+   "week": 4
+  },
+  {
+   "id": "kot",
+   "text": "кот",
+   "emoji": "🐱",
+   "category": "animal",
+   "syllables": [
+    "кот"
+   ],
+   "first": "k",
+   "clip": "w_kot",
+   "week": 5
+  },
+  {
+   "id": "koshka",
+   "text": "кошка",
+   "emoji": "🐈",
+   "category": "animal",
+   "syllables": [
+    "кош",
+    "ка"
+   ],
+   "first": "k",
+   "clip": "w_koshka",
+   "week": 5
+  },
+  {
+   "id": "kit",
+   "text": "кит",
+   "emoji": "🐋",
+   "category": "animal",
+   "syllables": [
+    "кит"
+   ],
+   "first": "k",
+   "clip": "w_kit",
+   "week": 5
+  },
+  {
+   "id": "limon",
+   "text": "лимон",
+   "emoji": "🍋",
+   "category": "food",
+   "syllables": [
+    "ли",
+    "мон"
+   ],
+   "first": "l",
+   "week": 5
+  },
+  {
+   "id": "rot",
+   "text": "рот",
+   "emoji": "👄",
+   "category": "body",
+   "syllables": [
+    "рот"
+   ],
+   "first": "r",
+   "week": 5
+  },
+  {
+   "id": "kasha",
+   "text": "каша",
+   "emoji": "🥣",
+   "category": "food",
+   "syllables": [
+    "ка",
+    "ша"
+   ],
+   "first": "k",
+   "clip": "w_kasha",
+   "week": 5
+  },
+  {
+   "id": "kaktus",
+   "text": "кактус",
+   "emoji": "🌵",
+   "category": "thing",
+   "syllables": [
+    "как",
+    "тус"
+   ],
+   "first": "k",
+   "clip": "w_kaktus",
+   "week": 5
+  },
+  {
+   "id": "ris",
+   "text": "рис",
+   "emoji": "🍚",
+   "category": "food",
+   "syllables": [
+    "рис"
+   ],
+   "first": "r",
+   "clip": "w_ris",
+   "week": 5
+  },
+  {
+   "id": "papa",
+   "text": "папа",
+   "emoji": "👨",
+   "category": "person",
+   "syllables": [
+    "па",
+    "па"
+   ],
+   "first": "p",
+   "clip": "w_papa",
+   "week": 6
+  },
+  {
+   "id": "koza",
+   "text": "коза",
+   "emoji": "🐐",
+   "category": "animal",
+   "syllables": [
+    "ко",
+    "за"
+   ],
+   "first": "k",
+   "week": 6
+  },
+  {
+   "id": "zont",
+   "text": "зонт",
+   "emoji": "☂️",
+   "category": "thing",
+   "syllables": [
+    "зонт"
+   ],
+   "first": "z",
+   "clip": "w_zont",
+   "week": 6
+  },
+  {
+   "id": "zima",
+   "text": "зима",
+   "emoji": "❄️",
+   "category": "thing",
+   "syllables": [
+    "зи",
+    "ма"
+   ],
+   "first": "z",
+   "clip": "w_zima",
+   "week": 6
+  },
+  {
+   "id": "pauk",
+   "text": "паук",
+   "emoji": "🕷️",
+   "category": "animal",
+   "syllables": [
+    "па",
+    "ук"
+   ],
+   "first": "p",
+   "clip": "w_pauk",
+   "week": 6
+  },
+  {
+   "id": "lampa",
+   "text": "лампа",
+   "emoji": "💡",
+   "category": "thing",
+   "syllables": [
+    "лам",
+    "па"
+   ],
+   "first": "l",
+   "clip": "w_lampa",
+   "week": 6
+  },
+  {
+   "id": "zayka",
+   "text": "зайка",
+   "emoji": "🐰",
+   "category": "animal",
+   "syllables": [
+    "зай",
+    "ка"
+   ],
+   "first": "z",
+   "clip": "w_zayka",
+   "week": 6
+  },
+  {
+   "id": "mayka",
+   "text": "майка",
+   "emoji": "👕",
+   "category": "thing",
+   "syllables": [
+    "май",
+    "ка"
+   ],
+   "first": "m",
+   "clip": "w_mayka",
+   "week": 6
+  },
+  {
+   "id": "dom",
+   "text": "дом",
+   "emoji": "🏠",
+   "category": "thing",
+   "syllables": [
+    "дом"
+   ],
+   "first": "d",
+   "clip": "w_dom",
+   "week": 7
+  },
+  {
+   "id": "sova",
+   "text": "сова",
+   "emoji": "🦉",
+   "category": "animal",
+   "syllables": [
+    "со",
+    "ва"
+   ],
+   "first": "s",
+   "week": 7
+  },
+  {
+   "id": "noga",
+   "text": "нога",
+   "emoji": "🦵",
+   "category": "body",
+   "syllables": [
+    "но",
+    "га"
+   ],
+   "first": "n",
+   "clip": "w_noga",
+   "week": 7
+  },
+  {
+   "id": "kniga",
+   "text": "книга",
+   "emoji": "📖",
+   "category": "thing",
+   "syllables": [
+    "кни",
+    "га"
+   ],
+   "first": "k",
+   "week": 7
+  },
+  {
+   "id": "povar",
+   "text": "повар",
+   "emoji": "👨‍🍳",
+   "category": "person",
+   "syllables": [
+    "по",
+    "вар"
+   ],
+   "first": "p",
+   "week": 7
+  },
+  {
+   "id": "grusha",
+   "text": "груша",
+   "emoji": "🍐",
+   "category": "food",
+   "syllables": [
+    "гру",
+    "ша"
+   ],
+   "first": "g",
+   "clip": "w_grusha",
+   "week": 7
+  },
+  {
+   "id": "glaz",
+   "text": "глаз",
+   "emoji": "👁️",
+   "category": "body",
+   "syllables": [
+    "глаз"
+   ],
+   "first": "g",
+   "week": 7
+  },
+  {
+   "id": "voda",
+   "text": "вода",
+   "emoji": "💧",
+   "category": "thing",
+   "syllables": [
+    "во",
+    "да"
+   ],
+   "first": "v",
+   "clip": "w_voda",
+   "week": 7
+  },
+  {
+   "id": "banan",
+   "text": "банан",
+   "emoji": "🍌",
+   "category": "food",
+   "syllables": [
+    "ба",
+    "нан"
+   ],
+   "first": "b",
+   "clip": "w_banan",
+   "week": 8
+  },
+  {
+   "id": "zhaba",
+   "text": "жаба",
+   "emoji": "🐸",
+   "category": "animal",
+   "syllables": [
+    "жа",
+    "ба"
+   ],
+   "first": "zh",
+   "clip": "w_zhaba",
+   "week": 8
+  },
+  {
+   "id": "zub",
+   "text": "зуб",
+   "emoji": "🦷",
+   "category": "body",
+   "syllables": [
+    "зуб"
+   ],
+   "first": "z",
+   "week": 8
+  },
+  {
+   "id": "khleb",
+   "text": "хлеб",
+   "emoji": "🍞",
+   "category": "food",
+   "syllables": [
+    "хлеб"
+   ],
+   "first": "kh",
+   "clip": "w_khleb",
+   "week": 8
+  },
+  {
+   "id": "lozhka",
+   "text": "ложка",
+   "emoji": "🥄",
+   "category": "thing",
+   "syllables": [
+    "лож",
+    "ка"
+   ],
+   "first": "l",
+   "week": 8
+  },
+  {
+   "id": "vedro",
+   "text": "ведро",
+   "emoji": "🪣",
+   "category": "thing",
+   "syllables": [
+    "ве",
+    "дро"
+   ],
+   "first": "v",
+   "week": 8
+  },
+  {
+   "id": "babushka",
+   "text": "бабушка",
+   "emoji": "👵",
+   "category": "person",
+   "syllables": [
+    "ба",
+    "буш",
+    "ка"
+   ],
+   "first": "b",
+   "clip": "w_babushka",
+   "week": 8
+  },
+  {
+   "id": "dedushka",
+   "text": "дедушка",
+   "emoji": "👴",
+   "category": "person",
+   "syllables": [
+    "де",
+    "душ",
+    "ка"
+   ],
+   "first": "d",
+   "week": 8
+  },
+  {
+   "id": "yabloko",
+   "text": "яблоко",
+   "emoji": "🍎",
+   "category": "food",
+   "syllables": [
+    "я",
+    "бло",
+    "ко"
+   ],
+   "first": "ya",
+   "clip": "w_yabloko",
+   "week": 9
+  },
+  {
+   "id": "yazyk",
+   "text": "язык",
+   "emoji": "👅",
+   "category": "body",
+   "syllables": [
+    "я",
+    "зык"
+   ],
+   "first": "ya",
+   "week": 9
+  },
+  {
+   "id": "zmeya",
+   "text": "змея",
+   "emoji": "🐍",
+   "category": "animal",
+   "syllables": [
+    "зме",
+    "я"
+   ],
+   "first": "z",
+   "week": 9
+  },
+  {
+   "id": "dynya",
+   "text": "дыня",
+   "emoji": "🍈",
+   "category": "food",
+   "syllables": [
+    "ды",
+    "ня"
+   ],
+   "first": "d",
+   "clip": "w_dynya",
+   "week": 9
+  },
+  {
+   "id": "kon",
+   "text": "конь",
+   "emoji": "🐴",
+   "category": "animal",
+   "syllables": [
+    "конь"
+   ],
+   "first": "k",
+   "clip": "w_kon",
+   "week": 9
+  },
+  {
+   "id": "palto",
+   "text": "пальто",
+   "emoji": "🧥",
+   "category": "thing",
+   "syllables": [
+    "паль",
+    "то"
+   ],
+   "first": "p",
+   "clip": "w_palto",
+   "week": 9
+  },
+  {
+   "id": "brat",
+   "text": "брат",
+   "emoji": "👦",
+   "category": "person",
+   "syllables": [
+    "брат"
+   ],
+   "first": "b",
+   "week": 9
+  },
+  {
+   "id": "sestra",
+   "text": "сестра",
+   "emoji": "👧",
+   "category": "person",
+   "syllables": [
+    "се",
+    "стра"
+   ],
+   "first": "s",
+   "week": 9
+  },
+  {
+   "id": "myach",
+   "text": "мяч",
+   "emoji": "⚽",
+   "category": "thing",
+   "syllables": [
+    "мяч"
+   ],
+   "first": "m",
+   "clip": "w_myach",
+   "week": 10
+  },
+  {
+   "id": "svecha",
+   "text": "свеча",
+   "emoji": "🕯️",
+   "category": "thing",
+   "syllables": [
+    "све",
+    "ча"
+   ],
+   "first": "s",
+   "week": 10
+  },
+  {
+   "id": "klyuch",
+   "text": "ключ",
+   "emoji": "🔑",
+   "category": "thing",
+   "syllables": [
+    "ключ"
+   ],
+   "first": "k",
+   "week": 10
+  },
+  {
+   "id": "pchela",
+   "text": "пчела",
+   "emoji": "🐝",
+   "category": "animal",
+   "syllables": [
+    "пче",
+    "ла"
+   ],
+   "first": "p",
+   "week": 10
+  },
+  {
+   "id": "vrach",
+   "text": "врач",
+   "emoji": "👩‍⚕️",
+   "category": "person",
+   "syllables": [
+    "врач"
+   ],
+   "first": "v",
+   "week": 10
+  },
+  {
+   "id": "yozhik",
+   "text": "ёжик",
+   "emoji": "🦔",
+   "category": "animal",
+   "syllables": [
+    "ё",
+    "жик"
+   ],
+   "first": "yo",
+   "clip": "w_yozhik",
+   "week": 10
+  },
+  {
+   "id": "chasy",
+   "text": "часы",
+   "emoji": "⌚",
+   "category": "thing",
+   "syllables": [
+    "ча",
+    "сы"
+   ],
+   "first": "ch",
+   "clip": "w_chasy",
+   "week": 10
+  },
+  {
+   "id": "yubka",
+   "text": "юбка",
+   "emoji": "👗",
+   "category": "thing",
+   "syllables": [
+    "юб",
+    "ка"
+   ],
+   "first": "yu",
+   "clip": "w_yubka",
+   "week": 10
+  },
+  {
+   "id": "tsvetok",
+   "text": "цветок",
+   "emoji": "🌸",
+   "category": "thing",
+   "syllables": [
+    "цве",
+    "ток"
+   ],
+   "first": "ts",
+   "clip": "w_tsvetok",
+   "week": 11
+  },
+  {
+   "id": "tsyplyonok",
+   "text": "цыплёнок",
+   "emoji": "🐥",
+   "category": "animal",
+   "syllables": [
+    "цып",
+    "лё",
+    "нок"
+   ],
+   "first": "ts",
+   "clip": "w_tsyplyonok",
+   "week": 11
+  },
+  {
+   "id": "ogurets",
+   "text": "огурец",
+   "emoji": "🥒",
+   "category": "food",
+   "syllables": [
+    "о",
+    "гу",
+    "рец"
+   ],
+   "first": "o",
+   "clip": "w_ogurets",
+   "week": 11
+  },
+  {
+   "id": "fonar",
+   "text": "фонарь",
+   "emoji": "🔦",
+   "category": "thing",
+   "syllables": [
+    "фо",
+    "нарь"
+   ],
+   "first": "f",
+   "clip": "w_fonar",
+   "week": 11
+  },
+  {
+   "id": "futbol",
+   "text": "футбол",
+   "emoji": "🥅",
+   "category": "thing",
+   "syllables": [
+    "фут",
+    "бол"
+   ],
+   "first": "f",
+   "clip": "w_futbol",
+   "week": 11
+  },
+  {
+   "id": "eskimo",
+   "text": "эскимо",
+   "emoji": "🍦",
+   "category": "food",
+   "syllables": [
+    "эс",
+    "ки",
+    "мо"
+   ],
+   "first": "eh",
+   "clip": "w_eskimo",
+   "week": 11
+  },
+  {
+   "id": "etazh",
+   "text": "этаж",
+   "emoji": "🏢",
+   "category": "thing",
+   "syllables": [
+    "э",
+    "таж"
+   ],
+   "first": "eh",
+   "clip": "w_etazh",
+   "week": 11
+  },
+  {
+   "id": "fokusnik",
+   "text": "фокусник",
+   "emoji": "🧙",
+   "category": "person",
+   "syllables": [
+    "фо",
+    "кус",
+    "ник"
+   ],
+   "first": "f",
+   "clip": "w_fokusnik",
+   "week": 11
+  },
+  {
+   "id": "shchenok",
+   "text": "щенок",
+   "emoji": "🐶",
+   "category": "animal",
+   "syllables": [
+    "ще",
+    "нок"
+   ],
+   "first": "shch",
+   "clip": "w_shchenok",
+   "week": 12
+  },
+  {
+   "id": "shchyotka",
+   "text": "щётка",
+   "emoji": "🪥",
+   "category": "thing",
+   "syllables": [
+    "щёт",
+    "ка"
+   ],
+   "first": "shch",
+   "clip": "w_shchyotka",
+   "week": 12
+  },
+  {
+   "id": "shchit",
+   "text": "щит",
+   "emoji": "🛡️",
+   "category": "thing",
+   "syllables": [
+    "щит"
+   ],
+   "first": "shch",
+   "clip": "w_shchit",
+   "week": 12
+  },
+  {
+   "id": "shcheka",
+   "text": "щека",
+   "emoji": "😊",
+   "category": "body",
+   "syllables": [
+    "ще",
+    "ка"
+   ],
+   "first": "shch",
+   "clip": "w_shcheka",
+   "week": 12
+  },
+  {
+   "id": "borshch",
+   "text": "борщ",
+   "emoji": "🍲",
+   "category": "food",
+   "syllables": [
+    "борщ"
+   ],
+   "first": "b",
+   "clip": "w_borshch",
+   "week": 12
+  },
+  {
+   "id": "obyatiya",
+   "text": "объятия",
+   "emoji": "🤗",
+   "category": "thing",
+   "syllables": [
+    "объ",
+    "я",
+    "ти",
+    "я"
+   ],
+   "first": "o",
+   "clip": "w_obyatiya",
+   "week": 12
+  },
+  {
+   "id": "podezd",
+   "text": "подъезд",
+   "emoji": "🚪",
+   "category": "thing",
+   "syllables": [
+    "подъ",
+    "езд"
+   ],
+   "first": "p",
+   "clip": "w_podezd",
+   "week": 12
+  },
+  {
+   "id": "obyavlenie",
+   "text": "объявление",
+   "emoji": "📢",
+   "category": "thing",
+   "syllables": [
+    "объ",
+    "яв",
+    "ле",
+    "ни",
+    "е"
+   ],
+   "first": "o",
+   "clip": "w_obyavlenie",
+   "week": 12
+  }
+ ],
+ "colour_shape_key": {
+  "a": {
+   "colour": "red",
+   "shape": "circle"
+  },
+  "b": {
+   "colour": "blue",
+   "shape": "circle"
+  },
+  "v": {
+   "colour": "green",
+   "shape": "circle"
+  },
+  "g": {
+   "colour": "yellow",
+   "shape": "circle"
+  },
+  "d": {
+   "colour": "purple",
+   "shape": "circle"
+  },
+  "e": {
+   "colour": "orange",
+   "shape": "circle"
+  },
+  "yo": {
+   "colour": "red",
+   "shape": "square"
+  },
+  "zh": {
+   "colour": "blue",
+   "shape": "square"
+  },
+  "z": {
+   "colour": "green",
+   "shape": "square"
+  },
+  "i": {
+   "colour": "yellow",
+   "shape": "square"
+  },
+  "j": {
+   "colour": "purple",
+   "shape": "square"
+  },
+  "k": {
+   "colour": "orange",
+   "shape": "square"
+  },
+  "l": {
+   "colour": "red",
+   "shape": "triangle"
+  },
+  "m": {
+   "colour": "blue",
+   "shape": "triangle"
+  },
+  "n": {
+   "colour": "green",
+   "shape": "triangle"
+  },
+  "o": {
+   "colour": "yellow",
+   "shape": "triangle"
+  },
+  "p": {
+   "colour": "purple",
+   "shape": "triangle"
+  },
+  "r": {
+   "colour": "orange",
+   "shape": "triangle"
+  },
+  "s": {
+   "colour": "red",
+   "shape": "diamond"
+  },
+  "t": {
+   "colour": "blue",
+   "shape": "diamond"
+  },
+  "u": {
+   "colour": "green",
+   "shape": "diamond"
+  },
+  "f": {
+   "colour": "yellow",
+   "shape": "diamond"
+  },
+  "kh": {
+   "colour": "purple",
+   "shape": "diamond"
+  },
+  "ts": {
+   "colour": "orange",
+   "shape": "diamond"
+  },
+  "ch": {
+   "colour": "red",
+   "shape": "hexagon"
+  },
+  "sh": {
+   "colour": "blue",
+   "shape": "hexagon"
+  },
+  "shch": {
+   "colour": "green",
+   "shape": "hexagon"
+  },
+  "hard": {
+   "colour": "yellow",
+   "shape": "hexagon"
+  },
+  "y": {
+   "colour": "purple",
+   "shape": "hexagon"
+  },
+  "soft": {
+   "colour": "orange",
+   "shape": "hexagon"
+  },
+  "eh": {
+   "colour": "red",
+   "shape": "oval"
+  },
+  "yu": {
+   "colour": "blue",
+   "shape": "oval"
+  },
+  "ya": {
+   "colour": "green",
+   "shape": "oval"
+  }
+ }
+}

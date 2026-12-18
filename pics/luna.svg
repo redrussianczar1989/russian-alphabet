@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Луна">
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(8 0)"><path d="M130 34 A72.5 72.5 0 1 0 130 166 A68 68 0 0 1 130 34Z" fill="#ffe14d" stroke="#1f2347" stroke-width="6"/><path d="M52 90 q8 6 14 0" fill="none" stroke="#1f2347" stroke-width="3.5"/><circle cx="46" cy="110" r="4" fill="#ff8fa3"/><circle cx="62" cy="110" r="4" fill="#ff8fa3"/></g><path d="M158 51 Q158 62 169 62 Q158 62 158 73 Q158 62 147 62 Q158 62 158 51Z" fill="#ffe14d" stroke="#1f2347" stroke-width="3"/><path d="M176 118 Q176 126 184 126 Q176 126 176 134 Q176 126 168 126 Q176 126 176 118Z" fill="#ffffff" stroke="#1f2347" stroke-width="3"/><path d="M138 161 Q138 168 145 168 Q138 168 138 175 Q138 168 131 168 Q138 168 138 161Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

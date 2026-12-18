@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Паук">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 6 V54" fill="none" stroke="#1f2347" stroke-width="3.5"/><path d="M72 100 L44 78 L22 98 M70 112 L34 108 L16 132 M72 124 L42 142 L34 170 M78 134 L60 162 L58 188 M128 100 L156 78 L178 98 M130 112 L166 108 L184 132 M128 124 L158 142 L166 170 M122 134 L140 162 L142 188" fill="none" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="112" rx="33" ry="38" fill="#9b6bff" stroke="#1f2347" stroke-width="6"/><circle cx="100" cy="72" r="20" fill="#9b6bff" stroke="#1f2347" stroke-width="6"/><circle cx="92" cy="68" r="6" fill="#ffffff"/><circle cx="108" cy="68" r="6" fill="#ffffff"/><circle cx="93" cy="69" r="3" fill="#1f2347"/><circle cx="107" cy="69" r="3" fill="#1f2347"/><circle cx="100" cy="110" r="8" fill="#ffb82e"/><circle cx="100" cy="132" r="6" fill="#ffb82e"/>
+</g>
+</svg>

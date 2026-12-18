@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Дым">
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="70" y="108" width="60" height="70" rx="4" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><rect x="62" y="100" width="76" height="14" rx="4" fill="#b8c0d9" stroke="#1f2347" stroke-width="5"/><path d="M72 132 H128 M72 154 H128 M100 114 V132 M86 132 V154 M114 132 V154 M100 154 V176" fill="none" stroke="#b8321f" stroke-width="3.5"/><circle cx="100" cy="80" r="19" fill="#b4bddb" stroke="#1f2347" stroke-width="6"/><circle cx="80" cy="54" r="25" fill="#b4bddb" stroke="#1f2347" stroke-width="6"/><circle cx="124" cy="44" r="28" fill="#b4bddb" stroke="#1f2347" stroke-width="6"/><circle cx="150" cy="20" r="0" fill="#b4bddb" stroke="#1f2347" stroke-width="6"/><circle cx="58" cy="28" r="15" fill="#b4bddb" stroke="#1f2347" stroke-width="6"/>
+</g>
+</svg>

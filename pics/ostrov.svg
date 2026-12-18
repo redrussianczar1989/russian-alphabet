@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Остров">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 150 Q40 140 60 150 T100 150 T140 150 T186 150 V182 H14Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="6"/><path d="M34 154 Q60 112 104 112 Q146 112 168 154Z" fill="#ffd36e" stroke="#1f2347" stroke-width="6"/><path d="M104 114 Q94 80 108 46" fill="none" stroke="#1f2347" stroke-width="14"/><path d="M104 114 Q94 80 108 46" fill="none" stroke="#b9703a" stroke-width="8"/><g transform="translate(216 0) scale(-1 1)"><path d="M108 46 Q132 24 158 40 Q130 40 108 54Z" fill="#38a476" stroke="#1f2347" stroke-width="6"/><path d="M108 46 Q136 54 154 78 Q124 62 106 54Z" fill="#38a476" stroke="#1f2347" stroke-width="6"/></g><path d="M108 46 Q132 24 158 40 Q130 40 108 54Z" fill="#38a476" stroke="#1f2347" stroke-width="6"/><path d="M108 46 Q136 54 154 78 Q124 62 106 54Z" fill="#38a476" stroke="#1f2347" stroke-width="6"/><circle cx="104" cy="56" r="6" fill="#7a4a2b" stroke="#1f2347" stroke-width="3"/><circle cx="114" cy="56" r="6" fill="#7a4a2b" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

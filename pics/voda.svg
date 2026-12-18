@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Вода">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 18 Q152 84 152 116 Q152 160 100 160 Q48 160 48 116 Q48 84 100 18Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="6"/><path d="M70 118 Q72 140 90 148" fill="none" stroke="#ffffff" stroke-width="7"/><path d="M14 168 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V190 H14Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><g transform="translate(30 64)"><path d="M0 0 Q9 12 0 20 Q-9 12 0 0Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/></g><g transform="translate(170 70)"><path d="M0 0 Q9 12 0 20 Q-9 12 0 0Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/></g><g transform="translate(160 120)"><path d="M0 0 Q9 12 0 20 Q-9 12 0 0Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/></g><g transform="translate(34 118)"><path d="M0 0 Q9 12 0 20 Q-9 12 0 0Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/></g>
+</g>
+</svg>

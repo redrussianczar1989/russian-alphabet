@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Звезда">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M100.0 22.0 L123.5 75.6 L181.8 81.4 L138.0 120.4 L150.5 177.6 L100.0 148.0 L49.5 177.6 L62.0 120.4 L18.2 81.4 L76.5 75.6Z" fill="#ffb82e" stroke="#1f2347" stroke-width="6"/><path d="M100 62 L112 92 L100 98Z" fill="#ffe14d"/><circle cx="88" cy="106" r="4.5" fill="#1f2347"/><circle cx="112" cy="106" r="4.5" fill="#1f2347"/><path d="M92 120 Q100 128 108 120" fill="none" stroke="#1f2347" stroke-width="3.5"/><circle cx="78" cy="118" r="4.5" fill="#ff8fa3"/><circle cx="122" cy="118" r="4.5" fill="#ff8fa3"/>
+</g>
+</svg>

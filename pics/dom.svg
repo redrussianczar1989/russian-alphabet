@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Дом">
+
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M126 68 V35 Q126 31 130 31 H145 Q150 31 150 36 V86Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/>
+<path d="M44 90 L100 46 L157 90 V165 Q157 172 150 172 H50 Q44 172 44 166Z" fill="#fff3d2" stroke="#1f2347" stroke-width="6"/>
+<path d="M29 87 L91 34 Q99 27 106 33 L173 85 Q178 91 172 97 L167 102 Q164 105 159 101 L99 54 L45 102 Q40 107 36 102 L29 96 Q24 92 29 87Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/>
+<path d="M106 171 V128 Q106 109 121 109 Q137 109 137 128 V171Z" fill="#38a476" stroke="#1f2347" stroke-width="6"/>
+<circle cx="128" cy="143" r="3" fill="#fff3d2"/>
+<path d="M59 115 Q59 110 64 110 H85 Q89 110 89 115 V138 H59Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/>
+<path d="M74 112 V137 M61 124 H87" fill="none" stroke="#1f2347" stroke-width="4"/>
+<path d="M38 174 H162" fill="none" stroke="#1f2347" stroke-width="6"/>
+<path d="M91 83 Q100 71 109 83 Q101 96 91 83Z" fill="#ffb82e" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

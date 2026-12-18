@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Мяч">
+<g stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="100" r="72" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><path d="M100 28 Q68 100 100 172 A72 72 0 0 1 100 28Z" fill="#7987ff"/><path d="M100 28 Q68 100 100 172 Q132 100 100 28Z" fill="#ffb82e"/><circle cx="100" cy="100" r="72" fill="none" stroke="#1f2347" stroke-width="6"/><path d="M56 58 Q68 44 86 38" fill="none" stroke="#ffffff" stroke-width="6"/>
+</g>
+</svg>

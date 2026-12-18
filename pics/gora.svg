@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Гора">
+<g stroke-linecap="round" stroke-linejoin="round">
+<circle cx="160" cy="34" r="14" fill="#ffe14d" stroke="#1f2347" stroke-width="6"/><path d="M120 176 L160 66 L198 176Z" fill="#8d96b8" stroke="#1f2347" stroke-width="6"/><path d="M160 66 L150 92 Q156 98 161 91 Q167 99 169 92Z" fill="#ffffff" stroke="#1f2347" stroke-width="4"/><path d="M8 176 L86 40 L118 98 L136 76 L176 176Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M86 40 L61 84 Q72 92 80 82 Q90 94 98 84 Q108 92 112 88Z" fill="#ffffff" stroke="#1f2347" stroke-width="4"/><path d="M8 180 Q50 158 100 172 T192 166 V188 H8Z" fill="#38a476" stroke="#1f2347" stroke-width="6"/><path d="M150 172 L160 150 L170 172Z" fill="#2a8560" stroke="#1f2347" stroke-width="4"/><path d="M24 176 L34 154 L44 176Z" fill="#2a8560" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>

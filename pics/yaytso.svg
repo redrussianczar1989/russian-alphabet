@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Яйцо">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 20 C140 20 164 84 160 116 C158 140 148 150 148 150 H52 C52 150 42 140 40 116 C36 84 60 20 100 20Z" fill="#ffffff" stroke="#1f2347" stroke-width="6"/><path d="M66 80 Q58 104 62 124" fill="none" stroke="#ffe6c0" stroke-width="7"/><path d="M48 138 H152 L138 176 Q136 184 126 184 H74 Q64 184 62 176Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><circle cx="80" cy="160" r="5" fill="#ffffff"/><circle cx="100" cy="166" r="5" fill="#ffffff"/><circle cx="120" cy="160" r="5" fill="#ffffff"/>
+</g>
+</svg>

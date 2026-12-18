@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Щит">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 18 Q62 40 34 34 Q32 122 100 182 Q168 122 166 34 Q138 40 100 18Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M100 40 Q72 56 54 54 Q56 114 100 160 Q144 114 146 54 Q128 56 100 40Z" fill="#ff6556"/><path d="M100.0 70.0 L107.6 89.5 L128.5 90.7 L112.4 104.0 L117.6 124.3 L100.0 113.0 L82.4 124.3 L87.6 104.0 L71.5 90.7 L92.4 89.5Z" fill="#ffb82e" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>

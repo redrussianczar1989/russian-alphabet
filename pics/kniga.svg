@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Книга">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 60 Q56 44 100 66 Q144 44 188 60 V162 Q144 150 100 172 Q56 150 12 162Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M22 56 Q60 42 100 62 V160 Q60 142 22 150Z" fill="#ffffff" stroke="#1f2347" stroke-width="6"/><path d="M178 56 Q140 42 100 62 V160 Q140 142 178 150Z" fill="#ffffff" stroke="#1f2347" stroke-width="6"/><path d="M34 76 Q56 70 84 82 M34 96 Q56 90 84 102 M34 116 Q56 110 84 122" fill="none" stroke="#8d96b8" stroke-width="4"/><path d="M166 76 Q144 70 116 82 M166 96 Q144 90 116 102 M166 116 Q144 110 116 122" fill="none" stroke="#8d96b8" stroke-width="4"/><path d="M126 62 V108 L136 98 L146 108 V58Z" fill="#ff6556" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>

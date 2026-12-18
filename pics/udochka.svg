@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Удочка">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 170 L152 26" fill="none" stroke="#1f2347" stroke-width="13"/><path d="M28 170 L152 26" fill="none" stroke="#b9703a" stroke-width="7"/><path d="M28 170 L58 134" fill="none" stroke="#1f2347" stroke-width="16"/><path d="M28 170 L58 134" fill="none" stroke="#ff6556" stroke-width="10"/><path d="M152 26 Q186 70 174 136" fill="none" stroke="#1f2347" stroke-width="3.5"/><path d="M126 142 L106 124 L108 160Z" fill="#ff8a3d" stroke="#1f2347" stroke-width="5"/><ellipse cx="152" cy="142" rx="28" ry="17" fill="#ff8a3d" stroke="#1f2347" stroke-width="6"/><path d="M146 128 Q154 118 164 128" fill="#ffb82e" stroke="#1f2347" stroke-width="3"/><circle cx="166" cy="138" r="3.5" fill="#1f2347"/><path d="M172 148 q4 3 0 6" fill="none" stroke="#1f2347" stroke-width="3"/><path d="M20 186 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#4cc3ff" stroke-width="4"/>
+</g>
+</svg>

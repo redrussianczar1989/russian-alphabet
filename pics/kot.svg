@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Кот">
+
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M124 158 Q155 152 151 122 C145 99 158 89 168 101 C187 128 168 174 129 177 L110 174Z" fill="#ffb82e" stroke="#1f2347" stroke-width="6"/>
+<path d="M77 105 C61 120 65 145 57 163 Q47 179 69 179 L130 179 Q148 179 142 163 C138 135 131 115 118 103Z" fill="#ffb82e" stroke="#1f2347" stroke-width="6"/>
+<path d="M71 56 L65 27 Q65 21 71 24 L95 40 Q107 37 118 41 L137 28 Q143 24 142 32 L139 63 C152 98 130 120 100 120 C67 120 46 99 53 77 Q56 64 71 56Z" fill="#ffb82e" stroke="#1f2347" stroke-width="6"/>
+<path d="M71 34 L75 51 L84 44Z M133 38 L125 46 L134 52Z" fill="#ff6556" stroke="none" stroke-width="6"/>
+<path d="M70 89 Q79 81 92 89 Q102 82 109 90 C118 107 78 115 70 95Z" fill="#fff3d2" stroke="none" stroke-width="6"/>
+<circle cx="76" cy="78" r="4" fill="#1f2347"/>
+<circle cx="109" cy="76" r="4" fill="#1f2347"/>
+<path d="M86 88 Q91 84 97 87 L92 93Z" fill="#1f2347" stroke="#1f2347" stroke-width="2"/>
+<path d="M92 93 Q91 101 84 98 M92 93 Q95 100 100 96 M57 86 L44 82 M58 93 L44 95 M125 84 L139 79 M126 91 L141 92" fill="none" stroke="#1f2347" stroke-width="3"/>
+<path d="M78 173 Q77 165 84 162 M100 174 Q99 166 106 163" fill="none" stroke="#1f2347" stroke-width="3.5"/>
+
+</g>
+</svg>

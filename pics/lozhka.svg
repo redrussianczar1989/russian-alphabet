@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ложка">
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(32 100 100)"><rect x="92" y="82" width="16" height="102" rx="8" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="50" rx="32" ry="42" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="50" rx="22" ry="32" fill="#ff8a7a"/><circle cx="100" cy="44" r="5" fill="#ffb82e"/><circle cx="92" cy="58" r="4" fill="#ffb82e"/><circle cx="108" cy="58" r="4" fill="#ffb82e"/><path d="M100 110 q-8 8 0 16 q8 8 0 16 q-8 8 0 16" fill="none" stroke="#ffb82e" stroke-width="5"/><circle cx="100" cy="170" r="5" fill="#ffb82e"/></g>
+</g>
+</svg>

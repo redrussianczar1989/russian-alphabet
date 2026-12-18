@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Шар">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 22 C150 22 168 66 150 104 C140 124 118 138 106 144 L112 154 H88 L94 144 C82 138 60 124 50 104 C32 66 50 22 100 22Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><path d="M100 154 Q86 164 102 172 Q114 180 100 186" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M70 48 Q58 64 62 82" fill="none" stroke="#ffffff" stroke-width="7"/>
+</g>
+</svg>

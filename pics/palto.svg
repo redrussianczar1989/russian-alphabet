@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Пальто">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 24 L100 44 L130 24 L166 52 L160 98 L146 94 L150 178 H50 L54 94 L40 98 L34 52Z" fill="#9b6bff" stroke="#1f2347" stroke-width="6"/><path d="M70 24 L100 80 L130 24 L114 22 Q100 40 86 22Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M100 80 V178 M54 94 L56 60 M146 94 L144 60" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M64 140 H88 M112 140 H136" fill="none" stroke="#1f2347" stroke-width="4"/><circle cx="110" cy="104" r="5" fill="#ffb82e" stroke="#1f2347" stroke-width="3"/><circle cx="110" cy="128" r="5" fill="#ffb82e" stroke="#1f2347" stroke-width="3"/><circle cx="110" cy="152" r="5" fill="#ffb82e" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

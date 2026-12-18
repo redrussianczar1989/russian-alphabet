@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Свеча">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 172 Q52 160 70 164 H130 Q148 160 148 172 Q148 184 100 184 Q52 184 52 172Z" fill="#ffb82e" stroke="#1f2347" stroke-width="6"/><rect x="72" y="86" width="56" height="90" rx="10" fill="#fff3d2" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="88" rx="28" ry="7" fill="#ffe9b8" stroke="#1f2347" stroke-width="4"/><path d="M72 128 H128 M72 150 H128" fill="none" stroke="#ff6556" stroke-width="5"/><path d="M72 96 Q72 120 82 116 Q90 112 90 98Z" fill="#fff3d2" stroke="#1f2347" stroke-width="4"/><path d="M100 80 V90" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M100 14 Q130 50 100 80 Q70 50 100 14Z" fill="#ff8a3d" stroke="#1f2347" stroke-width="5"/><path d="M100 40 Q116 58 100 74 Q86 58 100 40Z" fill="#ffb82e"/><path d="M150 27 Q150 36 159 36 Q150 36 150 45 Q150 36 141 36 Q150 36 150 27Z" fill="#ffe14d" stroke="#1f2347" stroke-width="3"/><path d="M46 40 Q46 48 54 48 Q46 48 46 56 Q46 48 38 48 Q46 48 46 40Z" fill="#ffffff" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

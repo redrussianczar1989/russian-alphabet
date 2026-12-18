@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Рис">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 16 L168 84" fill="none" stroke="#1f2347" stroke-width="11"/><path d="M120 16 L168 84" fill="none" stroke="#b9703a" stroke-width="5"/><path d="M144 10 L184 76" fill="none" stroke="#1f2347" stroke-width="11"/><path d="M144 10 L184 76" fill="none" stroke="#b9703a" stroke-width="5"/><path d="M26 108 H174 Q170 164 100 168 Q30 164 26 108Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M32 112 Q40 52 100 50 Q160 52 168 112Z" fill="#ffffff" stroke="#1f2347" stroke-width="6"/><path d="M60 96 l8 -3 M86 74 l8 4 M112 86 l8 -4 M134 100 l8 3 M76 106 l8 3 M104 100 l8 2 M96 62 l6 -2" fill="none" stroke="#8d96b8" stroke-width="4"/><path d="M46 134 Q100 148 154 134" fill="none" stroke="#ffffff" stroke-width="5"/><circle cx="70" cy="148" r="3.5" fill="#ffffff"/><circle cx="100" cy="156" r="3.5" fill="#ffffff"/><circle cx="130" cy="148" r="3.5" fill="#ffffff"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Санки">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 168 Q40 152 70 164 T130 164 T186 166 V178H14Z" fill="#ffffff" stroke="#1f2347" stroke-width="4"/><path d="M28 148 H150 Q178 148 176 118" fill="none" stroke="#1f2347" stroke-width="12"/><path d="M28 148 H150 Q178 148 176 118" fill="none" stroke="#b8c0d9" stroke-width="6"/><path d="M60 148 V120 M132 148 V120" fill="none" stroke="#1f2347" stroke-width="14"/><path d="M60 148 V120 M132 148 V120" fill="none" stroke="#b9703a" stroke-width="8"/><rect x="38" y="98" width="128" height="22" rx="10" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M46 106 H158" fill="#7987ff"/><path d="M52 108 H152" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M176 120 Q190 102 184 84" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M50 52 Q50 60 58 60 Q50 60 50 68 Q50 60 42 60 Q50 60 50 52Z" fill="#ffffff" stroke="#1f2347" stroke-width="3"/><path d="M154 42 Q154 52 164 52 Q154 52 154 62 Q154 52 144 52 Q154 52 154 42Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Шляпа">
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="100" cy="124" rx="86" ry="24" fill="#e8a04a" stroke="#1f2347" stroke-width="6"/><path d="M54 126 Q52 54 100 52 Q148 54 146 126 Q100 142 54 126Z" fill="#f1c15a" stroke="#1f2347" stroke-width="6"/><path d="M54 108 Q100 124 146 108 L146 126 Q100 142 54 126Z" fill="#ff6556" stroke="#1f2347" stroke-width="4"/><circle cx="130" cy="118" r="9" fill="#ff8fb1" stroke="#1f2347" stroke-width="3"/><circle cx="120" cy="124" r="6" fill="#ffb82e" stroke="#1f2347" stroke-width="3"/><path d="M70 72 Q78 62 92 60" fill="none" stroke="#fff0b8" stroke-width="6"/>
+</g>
+</svg>

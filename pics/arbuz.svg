@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Арбуз">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 62H178A78 78 0 0 1 22 62Z" fill="#38a476" stroke="#1f2347" stroke-width="6"/><path d="M31 66H169A69 69 0 0 1 31 66Z" fill="#fff3d2"/><path d="M38 66H162A62 62 0 0 1 38 66Z" fill="#ff6556"/><ellipse cx="70" cy="86" rx="4" ry="7" fill="#1f2347"/><ellipse cx="100" cy="102" rx="4" ry="7" fill="#1f2347"/><ellipse cx="130" cy="86" rx="4" ry="7" fill="#1f2347"/><ellipse cx="84" cy="114" rx="4" ry="7" fill="#1f2347"/><ellipse cx="116" cy="114" rx="4" ry="7" fill="#1f2347"/>
+</g>
+</svg>

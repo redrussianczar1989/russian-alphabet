@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Хлеб">
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="16" y="148" width="168" height="22" rx="8" fill="#b9703a" stroke="#1f2347" stroke-width="6"/><path d="M26 124 Q20 72 70 62 Q100 54 130 62 Q180 72 174 124 Q172 152 150 152 H50 Q28 152 26 124Z" fill="#e8a04a" stroke="#1f2347" stroke-width="6"/><path d="M62 80 Q68 100 80 108 M94 72 Q100 94 112 104 M128 78 Q134 98 144 106" fill="none" stroke="#b8651c" stroke-width="7"/><path d="M48 134 Q70 142 90 140" fill="none" stroke="#ffd08a" stroke-width="4"/>
+</g>
+</svg>

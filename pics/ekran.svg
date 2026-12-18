@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Экран">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M84 148 H116 L126 172 H74Z" fill="#b8c0d9" stroke="#1f2347" stroke-width="5"/><rect x="58" y="168" width="84" height="12" rx="5" fill="#b8c0d9" stroke="#1f2347" stroke-width="5"/><rect x="16" y="32" width="168" height="120" rx="16" fill="#3a3f6b" stroke="#1f2347" stroke-width="6"/><rect x="32" y="48" width="136" height="88" rx="6" fill="#4cc3ff" stroke="#1f2347" stroke-width="0"/><path d="M44 62 Q60 56 78 56" fill="none" stroke="#ffffff" stroke-width="6"/><path d="M88 70 L88 116 L130 93Z" fill="#ffffff" stroke="#1f2347" stroke-width="5"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Чайник">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M46 102 Q8 96 14 132 Q22 162 50 152" fill="none" stroke="#1f2347" stroke-width="13"/><path d="M46 102 Q8 96 14 132 Q22 162 50 152" fill="none" stroke="#ff6556" stroke-width="7"/><path d="M146 112 Q178 94 180 58 L168 56 Q160 94 140 96Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><ellipse cx="94" cy="122" rx="56" ry="46" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M62 86 Q94 50 126 86Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><circle cx="94" cy="50" r="8" fill="#ffb82e" stroke="#1f2347" stroke-width="4"/><path d="M52 128 Q94 144 136 128" fill="none" stroke="#5361d9" stroke-width="4"/><circle cx="70" cy="108" r="4.5" fill="#ffffff"/><circle cx="94" cy="104" r="4.5" fill="#ffffff"/><circle cx="118" cy="108" r="4.5" fill="#ffffff"/><path d="M174 44 q-7 -8 0 -15 t0 -15" fill="none" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>

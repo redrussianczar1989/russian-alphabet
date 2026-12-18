@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Мама">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M62 74 Q56 30 100 28 Q144 30 138 74 Q146 124 138 144 H62 Q54 124 62 74Z" fill="#7a4a2b" stroke="#1f2347" stroke-width="6"/><path d="M54 180 Q58 120 100 112 Q142 120 146 180Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><circle cx="100" cy="74" r="27" fill="#ffc89b" stroke="#1f2347" stroke-width="6"/><path d="M72 66 Q100 32 130 66 Q112 54 72 66Z" fill="#7a4a2b" stroke="#1f2347" stroke-width="4"/><circle cx="88" cy="76" r="4" fill="#1f2347"/><circle cx="112" cy="76" r="4" fill="#1f2347"/><path d="M82 70 l-4 -3 M118 70 l4 -3" fill="none" stroke="#1f2347" stroke-width="3"/><path d="M92 90 Q100 96 108 90" fill="none" stroke="#1f2347" stroke-width="3.5"/><circle cx="80" cy="88" r="4" fill="#ff8fa3"/><circle cx="120" cy="88" r="4" fill="#ff8fa3"/><circle cx="74" cy="86" r="4" fill="#ffb82e"/><circle cx="126" cy="86" r="4" fill="#ffb82e"/><path d="M100 142 q-10 -12 -18 -2 q-4 10 18 22 q22 -12 18 -22 q-8 -10 -18 2Z" fill="#ffffff" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

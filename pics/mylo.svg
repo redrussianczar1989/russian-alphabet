@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Мыло">
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-12 90 118)"><rect x="26" y="84" width="124" height="66" rx="24" fill="#ff8fb1" stroke="#1f2347" stroke-width="6"/><path d="M46 104 H104" fill="none" stroke="#ffffff" stroke-width="6"/></g><circle cx="148" cy="54" r="24" fill="#e6f4ff" stroke="#1f2347" stroke-width="6"/><path d="M134 46 Q140 36 152 36" fill="none" stroke="#ffffff" stroke-width="4"/><circle cx="176" cy="100" r="13" fill="#e6f4ff" stroke="#1f2347" stroke-width="5"/><circle cx="104" cy="42" r="15" fill="#e6f4ff" stroke="#1f2347" stroke-width="5"/><circle cx="172" cy="28" r="9" fill="#e6f4ff" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>

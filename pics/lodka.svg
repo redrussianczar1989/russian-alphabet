@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Лодка">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 162 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V184 H14Z" fill="#4cc3ff" stroke="#1f2347" stroke-width="5"/><path d="M20 110 H180 Q168 150 140 156 H60 Q32 150 20 110Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><path d="M26 122 H174 Q170 132 166 136 H34Q30 132 26 122Z" fill="#ffffff"/><path d="M98 110 V24" fill="none" stroke="#1f2347" stroke-width="11"/><path d="M98 110 V24" fill="none" stroke="#b9703a" stroke-width="5"/><path d="M104 28 Q152 60 152 104 H104Z" fill="#ffffff" stroke="#1f2347" stroke-width="6"/><path d="M92 44 Q68 70 60 104 H92Z" fill="#ffb82e" stroke="#1f2347" stroke-width="6"/><path d="M98 24 L76 30 L98 37Z" fill="#7987ff" stroke="#1f2347" stroke-width="3"/>
+</g>
+</svg>

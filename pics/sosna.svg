@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Сосна">
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="92" y="64" width="16" height="116" rx="5" fill="#d9783a" stroke="#1f2347" stroke-width="6"/><path d="M100 120 L80 100 M100 138 L120 118" fill="none" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="50" rx="48" ry="28" fill="#38a476" stroke="#1f2347" stroke-width="6"/><ellipse cx="66" cy="86" rx="30" ry="18" fill="#38a476" stroke="#1f2347" stroke-width="6"/><ellipse cx="134" cy="82" rx="30" ry="18" fill="#38a476" stroke="#1f2347" stroke-width="6"/><ellipse cx="100" cy="76" rx="26" ry="14" fill="#38a476" stroke="#1f2347" stroke-width="6"/><path d="M20 180 H180" fill="none" stroke="#1f2347" stroke-width="6"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Парк">
+<g stroke-linecap="round" stroke-linejoin="round">
+<circle cx="40" cy="40" r="17" fill="#ffe14d" stroke="#1f2347" stroke-width="6"/><rect x="130" y="92" width="14" height="70" rx="4" fill="#b9703a" stroke="#1f2347" stroke-width="6"/><circle cx="137" cy="70" r="42" fill="#38a476" stroke="#1f2347" stroke-width="6"/><circle cx="112" cy="92" r="22" fill="#38a476" stroke="#1f2347" stroke-width="6"/><path d="M34 162 V140 M108 162 V140" fill="none" stroke="#1f2347" stroke-width="6"/><rect x="22" y="128" width="96" height="14" rx="4" fill="#b9703a" stroke="#1f2347" stroke-width="5"/><rect x="26" y="102" width="88" height="14" rx="4" fill="#b9703a" stroke="#1f2347" stroke-width="5"/><path d="M32 116 V128 M108 116 V128" fill="none" stroke="#1f2347" stroke-width="5"/><path d="M14 166 H186" fill="none" stroke="#1f2347" stroke-width="6"/><path d="M20 172 l4 8 M170 172 l4 8 M150 172 l-4 8" fill="none" stroke="#38a476" stroke-width="4"/>
+</g>
+</svg>

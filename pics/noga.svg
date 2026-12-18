@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Нога">
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="80" y="14" width="40" height="118" rx="14" fill="#ffc89b" stroke="#1f2347" stroke-width="6"/><rect x="78" y="96" width="44" height="34" rx="6" fill="#ffffff" stroke="#1f2347" stroke-width="5"/><path d="M80 108 H120" fill="none" stroke="#ff6556" stroke-width="5"/><path d="M68 126 H124 L128 142 Q172 146 178 160 Q180 172 168 174 H66 Q58 174 58 164 V140 Q58 128 68 126Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/><rect x="56" y="164" width="124" height="14" rx="6" fill="#ffffff" stroke="#1f2347" stroke-width="4"/><path d="M96 136 l14 -4 M100 148 l14 -4" fill="none" stroke="#ffffff" stroke-width="4"/>
+</g>
+</svg>

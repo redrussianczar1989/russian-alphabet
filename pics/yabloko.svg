@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Яблоко">
+
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M99 65 Q102 44 118 26" fill="none" stroke="#1f2347" stroke-width="9"/>
+<path d="M103 54 Q86 58 71 41 Q62 32 62 26 Q93 23 103 47Z" fill="#38a476" stroke="#1f2347" stroke-width="6"/>
+<path d="M75 35 L99 50" fill="none" stroke="#1f2347" stroke-width="3"/>
+<path d="M100 68 C125 48 154 53 165 78 C181 115 151 169 129 178 C117 183 109 176 100 176 C88 176 82 183 70 176 C48 166 25 122 31 91 C36 62 65 48 88 62 Q95 67 100 68Z" fill="#ff6556" stroke="#1f2347" stroke-width="6"/>
+<path d="M84 71 Q98 81 111 70" fill="none" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>

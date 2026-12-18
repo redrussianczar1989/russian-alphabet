@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Папа">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M54 180 Q54 114 100 110 Q146 114 146 180Z" fill="#7987ff" stroke="#1f2347" stroke-width="6"/><path d="M84 108 L100 126 L116 108Z" fill="#ffffff" stroke="#1f2347" stroke-width="4"/><path d="M94 118 L106 118 L110 154 L100 166 L90 154Z" fill="#ff6556" stroke="#1f2347" stroke-width="4"/><circle cx="100" cy="64" r="29" fill="#ffc89b" stroke="#1f2347" stroke-width="6"/><path d="M70 58 Q70 32 100 32 Q132 32 130 58 Q114 44 100 46 Q86 44 70 58Z" fill="#7a4a2b" stroke="#1f2347" stroke-width="4"/><circle cx="88" cy="64" r="4" fill="#1f2347"/><circle cx="112" cy="64" r="4" fill="#1f2347"/><path d="M80 78 Q100 70 120 78 Q108 88 100 82 Q92 88 80 78Z" fill="#7a4a2b" stroke="#1f2347" stroke-width="3"/><path d="M92 88 Q100 94 108 88" fill="none" stroke="#1f2347" stroke-width="3.5"/><circle cx="70" cy="68" r="5" fill="#ffc89b" stroke="#1f2347" stroke-width="4"/><circle cx="130" cy="68" r="5" fill="#ffc89b" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>

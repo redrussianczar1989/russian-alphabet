@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Глаз">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 74 L28 56 M70 56 L62 36 M100 48 V24 M130 56 L138 36 M160 74 L172 56" fill="none" stroke="#1f2347" stroke-width="7"/><path d="M14 102 Q100 24 186 102 Q100 180 14 102Z" fill="#ffffff" stroke="#1f2347" stroke-width="6"/><circle cx="100" cy="102" r="40" fill="#4cc3ff" stroke="#1f2347" stroke-width="6"/><circle cx="100" cy="102" r="20" fill="#1f2347"/><circle cx="86" cy="88" r="9" fill="#ffffff"/><circle cx="112" cy="116" r="4" fill="#ffffff"/>
+</g>
+</svg>

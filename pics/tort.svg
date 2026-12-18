@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Торт">
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="164" width="172" height="12" rx="6" fill="#b8c0d9" stroke="#1f2347" stroke-width="5"/><rect x="28" y="118" width="144" height="46" rx="10" fill="#7a4a2b" stroke="#1f2347" stroke-width="6"/><rect x="28" y="104" width="144" height="16" rx="5" fill="#fff3d2" stroke="#1f2347" stroke-width="4"/><rect x="46" y="70" width="108" height="34" rx="10" fill="#ff8fb1" stroke="#1f2347" stroke-width="6"/><path d="M46 78 H154 V86 Q146 98 138 86 Q130 98 122 86 Q114 100 106 86 Q98 100 90 86 Q82 98 74 86 Q66 98 58 86 Q50 96 46 86Z" fill="#ffffff" stroke="#1f2347" stroke-width="4"/><rect x="94" y="36" width="12" height="34" rx="3" fill="#7987ff" stroke="#1f2347" stroke-width="4"/><path d="M100 12 Q114 28 100 38 Q86 28 100 12Z" fill="#ffb82e" stroke="#1f2347" stroke-width="3"/><path d="M44 136 l8 4 M72 146 l-4 8 M110 140 l8 4 M140 146 l-4 8 M156 130 l6 -2" fill="none" stroke="#ffb82e" stroke-width="4"/>
+</g>
+</svg>

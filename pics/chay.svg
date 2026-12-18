@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Чай">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M78 50 q-7 -8 0 -15 t0 -15" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M92 50 q-7 -8 0 -15 t0 -15" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M106 50 q-7 -8 0 -15 t0 -15" fill="none" stroke="#1f2347" stroke-width="4"/><path d="M62 58 H138 L130 150 Q128 160 118 160 H82 Q72 160 70 150Z" fill="#d9792b" stroke="#1f2347" stroke-width="6"/><path d="M102 64 Q112 32 122 22" fill="none" stroke="#1f2347" stroke-width="3.5"/><rect x="120" y="10" width="18" height="12" rx="2" fill="#fff3d2" stroke="#1f2347" stroke-width="3"/><path d="M142 100 Q174 100 174 126 Q174 150 142 150" fill="none" stroke="#1f2347" stroke-width="12"/><path d="M142 100 Q174 100 174 126 Q174 150 142 150" fill="none" stroke="#b8c0d9" stroke-width="6"/><path d="M58 86 H142 V160 Q142 170 130 170 H70 Q58 170 58 160Z" fill="#b8c0d9" stroke="#1f2347" stroke-width="6"/><path d="M62 112 H138" fill="none" stroke="#8d96b8" stroke-width="4"/><circle cx="140" cy="64" r="12" fill="#ffe14d" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>

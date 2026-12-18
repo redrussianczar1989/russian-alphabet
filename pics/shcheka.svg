@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Щека">
+<g stroke-linecap="round" stroke-linejoin="round">
+<circle cx="50" cy="100" r="10" fill="#ffc89b" stroke="#1f2347" stroke-width="5"/><circle cx="170" cy="100" r="10" fill="#ffc89b" stroke="#1f2347" stroke-width="5"/><circle cx="110" cy="100" r="60" fill="#ffc89b" stroke="#1f2347" stroke-width="6"/><path d="M84 48 Q110 30 138 48 Q110 40 84 48Z" fill="#7a4a2b" stroke="#1f2347" stroke-width="4"/><circle cx="92" cy="90" r="4.5" fill="#1f2347"/><circle cx="128" cy="90" r="4.5" fill="#1f2347"/><path d="M112 124 Q122 134 132 124" fill="none" stroke="#1f2347" stroke-width="3.5"/><ellipse cx="78" cy="118" rx="20" ry="15" fill="#ff7a9a" stroke="#1f2347" stroke-width="4"/><path d="M24 46 Q30 84 56 104" fill="none" stroke="#1f2347" stroke-width="11"/><path d="M24 46 Q30 84 56 104" fill="none" stroke="#ffb82e" stroke-width="5"/><path d="M46 104 L64 100 L56 118Z" fill="#ffb82e" stroke="#1f2347" stroke-width="4"/>
+</g>
+</svg>
