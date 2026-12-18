@@ -1,7 +1,7 @@
 // Letter card: shown once before a letter's first game.
 // Order (Pavel 12-13): the letter, then its words, then the syllables made with it and letters already learned.
 import { h, markedWord } from "../util.js";
-import { speaker, bigButton } from "../ui.js";
+import { wordPic, speaker, bigButton, enLine } from "../ui.js";
 import { tr, trText } from "../strings.js";
 import { lessonSyllables, unitClips } from "../course.js";
 
@@ -21,14 +21,15 @@ export function showLesson(app, stage, unit, doneKey = "lesson.ready") {
       h("div", { class: "prompt" }, speaker(() => audio.seq(unitClips(unit)))),
       h("div", { class: "words" },
         words.map((w) => h("button", { class: "word", type: "button", ...still, onclick: () => audio.play(w.clip) },
-          h("span", { class: "emoji sm" }, w.emoji),
-          h("span", { class: "t" }, markedWord(w.text, unit))))),
+          wordPic(w, "card-pic"),
+          h("span", { class: "t" }, markedWord(w.text, unit)),
+          enLine(w)))),
       syls.length ? h("h3", { class: "syl-label" }, tr("lesson.syllables")) : null,
       syls.length ? h("div", { class: "words syls" },
         syls.map((s) => h("button", { class: "word syl", type: "button", "aria-label": s.say, ...still, onclick: () => audio.play(s.clip) },
           h("span", { class: "t" }, s.text)))) : null,
       bigButton(tr(doneKey), () => { audio.stop(); resolve(); }, "next")
     ].filter(Boolean));
-    setTimeout(() => audio.seq([unit.sound]), 300);
+    if (unit.sound) setTimeout(() => audio.seq([unit.sound]), 300);
   });
 }

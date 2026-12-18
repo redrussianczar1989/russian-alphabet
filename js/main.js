@@ -2,7 +2,7 @@
 import { loadCourse } from "./course.js";
 import { initScheduler } from "./schedule.js";
 import { createAudio } from "./audio.js";
-import { loadDevice, saveDevice, loadSlot, saveSlot, slotExists, getClass, setClass, setNamespace, CLASSES } from "./store.js";
+import { loadDevice, saveDevice, loadSlot, saveSlot, slotExists, getClass, setClass, setNamespace, idAsked, CLASSES } from "./store.js";
 import { adultGate } from "./ui.js";
 import { h } from "./util.js";
 import * as avatar from "./screens/avatar.js";
@@ -13,6 +13,8 @@ import * as teacher from "./screens/teacher.js";
 import * as parent from "./screens/parent.js";
 import * as review from "./screens/review.js";
 import * as sheet from "./screens/teacher-sheet.js";
+import * as guided from "./screens/guided.js";
+import * as idscreen from "./screens/id.js";
 import { tr } from "./strings.js";
 
 // A new service worker takes over by itself. Reload once so the page runs on one version of the files, never a mix.
@@ -27,7 +29,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-const SCREENS = { avatar, home, session, placement, teacher, parent, review, sheet };
+const SCREENS = { avatar, home, session, placement, teacher, parent, review, sheet, guided, id: idscreen };
 const COURSE_URLS = { beginner: "courses/russian-alphabet.json", moderate: "courses/russian-moderate.json" };
 
 const app = {
@@ -58,6 +60,10 @@ const app = {
     app.saveDevice();
     app.go("home");
   },
+  start() {
+    if (app.device.lastSlot >= 0 && slotExists(app.device.lastSlot)) app.pickSlot(app.device.lastSlot);
+    else app.go("avatar");
+  },
   saveSlot() { saveSlot(app.slot); },
   saveDevice() { saveDevice(app.device); },
   reloadFromStorage() {
@@ -85,8 +91,8 @@ async function boot() {
   document.title = app.course.title.ru;
   document.addEventListener("pointerdown", () => app.audio.unlock(app.course.ui_clips.yes), { once: true });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* offline copy is optional */ });
-  if (app.device.lastSlot >= 0 && slotExists(app.device.lastSlot)) app.pickSlot(app.device.lastSlot);
-  else app.go("avatar");
+  if (!idAsked()) app.go("id");
+  else app.start();
 }
 
 boot();

@@ -3,13 +3,13 @@
 // it. Done when the child has heard every word once. Not scored.
 import { finished } from "../feedback.js";
 import { h, markedWord } from "../util.js";
-import { bigButton, nextButton } from "../ui.js";
+import { wordPic, bigButton, nextButton, enLine } from "../ui.js";
 import { tr, trText, put } from "../strings.js";
 import { pickUnheard, spinTo } from "./younger-logic.js";
 
 // Five slice colours, so the slices of a wheel of up to five words never share a colour with a neighbour.
 const COLORS = ["#ffe08a", "#bfe3ff", "#ffc2b8", "#c9f0c4", "#e3d0ff"];
-const SPIN_MS = 1700;
+const SPIN_MS = 950;
 
 const calm = () => !!(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion:reduce)").matches);
 
@@ -26,7 +26,7 @@ export async function run(ctx, item) {
   const grad = "conic-gradient(" + ["from " + -step / 2 + "deg", ...stops].join(",") + ")";
   const disc = h("div", { class: "wheel" },
     words.map((w, i) => {
-      const slice = h("span", { class: "slice" }, h("span", { class: "pic" }, w.emoji));
+      const slice = h("span", { class: "slice" }, wordPic(w));
       slice.style.transform = "rotate(" + i * step + "deg)";
       return slice;
     }));
@@ -57,8 +57,8 @@ export async function run(ctx, item) {
       if (gone) return;
       busy = false;
       const w = words[at];
-      showEmoji.textContent = w.emoji;
-      showWord.replaceChildren(...markedWord(w.text, target, "span", "first"));
+      showEmoji.replaceChildren(wordPic(w));
+      showWord.replaceChildren(...markedWord(w.text, target, "span", "first"), enLine(w));
       info.disabled = false;
       heard.add(at);
       showCount();

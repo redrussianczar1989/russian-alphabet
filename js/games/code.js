@@ -1,7 +1,7 @@
 // Game "code" (older): every letter has a colour and a shape (the key is always on the screen).
 // Decode: a row of shapes, pick the word it spells from three. Encode: a word, tap the shapes from the key in order.
 import { h } from "../util.js";
-import { wobble } from "../ui.js";
+import { wordPic, wobble, enLine } from "../ui.js";
 import { good, bad, finished } from "../feedback.js";
 import { tr, trText, put } from "../strings.js";
 import { codeRound, codeKey } from "./older-logic.js";
@@ -38,7 +38,7 @@ export async function run(ctx) {
       keyEl.append(t);
       return t;
     });
-    const keyBox = h("div", {}, h("h3", {}, tr("code.key")), keyEl);
+    const keyBox = h("div", { class: "code-key" }, h("h3", {}, tr("code.key")), keyEl);
     if (pz.mode === "decode") {
       put(ui.msg, "code.decode");
       for (const k of pz.code) row.append(shape(course, k, " shape-lg"));
@@ -54,14 +54,13 @@ export async function run(ctx) {
         opts.append(b);
         return b;
       });
-      ui.body.append(row, opts, ui.slot, keyBox);
+      ui.body.append(keyBox, row, opts);
     } else {
-      ui.body.after(ui.slot);
       put(ui.msg, "code.encode");
       let at = 0;
       const slots = pz.code.map(() => h("span", { class: "og-slot" }));
       row.append(...slots);
-      ui.body.append(h("div", { class: "og-pic", role: "img", "aria-label": trText("older.picture") }, pz.word.emoji), h("p", { class: "wordline" }, pz.word.text), row, keyBox);
+      ui.body.append(keyBox, wordPic(pz.word, "puzzle-pic"), h("p", { class: "wordline" }, pz.word.text, enLine(pz.word)), row);
       press = (k) => {
         if (over) return;
         const want = pz.code[at];

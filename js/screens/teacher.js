@@ -1,8 +1,8 @@
 // Class screen for one shared display. Behind the adult gate.
 import { h, markedWord } from "../util.js";
-import { topbar, bigButton, langPicker, classPicker, soundPicker } from "../ui.js";
+import { wordPic, topbar, bigButton, langPicker, classPicker, soundPicker, enLine } from "../ui.js";
 import { weekKey } from "../score.js";
-import { AVATARS, slotExists } from "../store.js";
+import { AVATARS, slotExists, getStudentId } from "../store.js";
 import { tr, trText } from "../strings.js";
 import { unitClips } from "../course.js";
 
@@ -33,7 +33,7 @@ export function render(app, params = {}) {
       u.long ? h("button", { class: "free-btn sound-btn", type: "button", onclick: () => app.audio.play(u.long) }, tr("teacher.held")) : null),
     h("div", { class: "words wide" },
       words.map((w) => h("button", { class: "word", type: "button", onclick: () => app.audio.play(w.clip) },
-        h("span", { class: "emoji" }, w.emoji), h("span", { class: "t" }, markedWord(w.text, u)))))
+        wordPic(w, "card-pic"), h("span", { class: "t" }, markedWord(w.text, u)), enLine(w))))
   );
 
   const unlocked = device.unlockedWeek >= wi + 1;
@@ -84,6 +84,6 @@ export function render(app, params = {}) {
 
   root.replaceChildren(
     topbar(tr("teacher.title", { n: wi + 1 }), () => { app.audio.stop(); app.go(app.slot ? "home" : "avatar"); }),
-    h("main", { class: "screen teacher" }, h("div", { class: "tabs-wrap" }, weekRow, letterRow), board, codeBox, miss, tools)
+    h("main", { class: "screen teacher" }, h("div", { class: "tabs-wrap" }, weekRow, letterRow), board, codeBox, getStudentId() ? h("p", { class: "legend student-id" }, tr("id.thisDevice", { id: getStudentId() })) : null, miss, tools)
   );
 }

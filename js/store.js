@@ -38,6 +38,19 @@ const SOUND_KEY = "rsa.sound";
 export function getSound() { return get(SOUND_KEY) !== "off"; }
 export function setSound(on) { set(SOUND_KEY, on ? "on" : "off"); }
 
+// The English words switch: English meanings under Russian words, on unless turned off. This device only.
+const ENGLISH_KEY = "rsa.english";
+export function getEnglish() { return get(ENGLISH_KEY) !== "off"; }
+export function setEnglish(on) { set(ENGLISH_KEY, on ? "on" : "off"); }
+
+// The student ID (B01-B20 or M01-M20): typed by the family, this device only, never sent anywhere. Skippable: "" when none.
+const ID_KEY = "rsa.studentId";
+const ID_ASKED_KEY = "rsa.idAsked";
+export function getStudentId() { return get(ID_KEY) || ""; }
+export function setStudentId(v) { if (v) set(ID_KEY, v); else del(ID_KEY); }
+export const idAsked = () => get(ID_ASKED_KEY) === "1";
+export function setIdAsked() { set(ID_ASKED_KEY, "1"); }
+
 export const storageBlocked = () => blocked;
 
 export function defaultDevice() {
@@ -50,7 +63,7 @@ export function loadDevice() {
 export function saveDevice(d) { set(DEV(), JSON.stringify(d)); }
 
 export function newSlot(avatarIndex) {
-  return { v: 1, avatar: avatarIndex, units: {}, cards: {}, days: [], secs: {}, placedWeek: 0, lastStars: 0 };
+  return { v: 1, avatar: avatarIndex, units: {}, cards: {}, days: [], secs: {}, placedWeek: 0, lastStars: 0, path: { done: [], misses: {}, lessons: {}, cel: [] } };
 }
 
 export function slotExists(i) { return get(SLOT(i)) != null; }

@@ -770,7 +770,7 @@
  "words": [
   {
    "id": "arbuz",
-   "text": "арбуз",
+   "text": "арбуз", "en": "watermelon",
    "emoji": "🍉",
    "category": "food",
    "syllables": [
@@ -783,7 +783,7 @@
   },
   {
    "id": "avtobus",
-   "text": "автобус",
+   "text": "автобус", "en": "bus",
    "emoji": "🚌",
    "category": "thing",
    "syllables": [
@@ -797,7 +797,7 @@
   },
   {
    "id": "ananas",
-   "text": "ананас",
+   "text": "ананас", "en": "pineapple",
    "emoji": "🍍",
    "category": "food",
    "syllables": [
@@ -811,7 +811,7 @@
   },
   {
    "id": "angel",
-   "text": "ангел",
+   "text": "ангел", "en": "angel",
    "emoji": "👼",
    "category": "person",
    "syllables": [
@@ -824,7 +824,7 @@
   },
   {
    "id": "utka",
-   "text": "утка",
+   "text": "утка", "en": "duck",
    "emoji": "🦆",
    "category": "animal",
    "syllables": [
@@ -837,7 +837,7 @@
   },
   {
    "id": "ulitka",
-   "text": "улитка",
+   "text": "улитка", "en": "snail",
    "emoji": "🐌",
    "category": "animal",
    "syllables": [
@@ -851,7 +851,7 @@
   },
   {
    "id": "oblako",
-   "text": "облако",
+   "text": "облако", "en": "cloud",
    "emoji": "☁️",
    "category": "thing",
    "syllables": [
@@ -865,7 +865,7 @@
   },
   {
    "id": "udochka",
-   "text": "удочка",
+   "text": "удочка", "en": "fishing rod",
    "emoji": "🎣",
    "category": "thing",
    "syllables": [
@@ -879,7 +879,7 @@
   },
   {
    "id": "ukho",
-   "text": "ухо",
+   "text": "ухо", "en": "ear",
    "emoji": "👂",
    "category": "body",
    "syllables": [
@@ -892,7 +892,7 @@
   },
   {
    "id": "mukha",
-   "text": "муха",
+   "text": "муха", "en": "fly",
    "emoji": "🪰",
    "category": "animal",
    "syllables": [
@@ -905,7 +905,7 @@
   },
   {
    "id": "mama",
-   "text": "мама",
+   "text": "мама", "en": "mom",
    "emoji": "👩",
    "category": "person",
    "syllables": [
@@ -918,7 +918,7 @@
   },
   {
    "id": "sosna",
-   "text": "сосна",
+   "text": "сосна", "en": "pine tree",
    "emoji": "🌲",
    "category": "thing",
    "syllables": [
@@ -931,7 +931,7 @@
   },
   {
    "id": "maslo",
-   "text": "масло",
+   "text": "масло", "en": "butter",
    "emoji": "🧈",
    "category": "food",
    "syllables": [
@@ -944,7 +944,7 @@
   },
   {
    "id": "sumka",
-   "text": "сумка",
+   "text": "сумка", "en": "bag",
    "emoji": "👜",
    "category": "thing",
    "syllables": [
@@ -957,7 +957,7 @@
   },
   {
    "id": "mysh",
-   "text": "мышь",
+   "text": "мышь", "en": "mouse",
    "emoji": "🐭",
    "category": "animal",
    "syllables": [
@@ -969,7 +969,7 @@
   },
   {
    "id": "khomyak",
-   "text": "хомяк",
+   "text": "хомяк", "en": "hamster",
    "emoji": "🐹",
    "category": "animal",
    "syllables": [
@@ -982,7 +982,7 @@
   },
   {
    "id": "shar",
-   "text": "шар",
+   "text": "шар", "en": "balloon",
    "emoji": "🎈",
    "category": "thing",
    "syllables": [
@@ -994,7 +994,7 @@
   },
   {
    "id": "roza",
-   "text": "роза",
+   "text": "роза", "en": "rose",
    "emoji": "🌹",
    "category": "thing",
    "syllables": [
@@ -1007,7 +1007,7 @@
   },
   {
    "id": "ara",
-   "text": "ара",
+   "text": "ара", "en": "parrot",
    "emoji": "🦜",
    "category": "animal",
    "syllables": [
@@ -1020,7 +1020,7 @@
   },
   {
    "id": "rama",
-   "text": "рама",
+   "text": "рама", "en": "frame",
    "emoji": "🖼️",
    "category": "thing",
    "syllables": [
@@ -1033,7 +1033,7 @@
   },
   {
    "id": "ryba",
-   "text": "рыба",
+   "text": "рыба", "en": "fish",
    "emoji": "🐟",
    "category": "animal",
    "syllables": [
@@ -1046,7 +1046,7 @@
   },
   {
    "id": "shlyapa",
-   "text": "шляпа",
+   "text": "шляпа", "en": "hat",
    "emoji": "🎩",
    "category": "thing",
    "syllables": [
@@ -1058,7 +1058,7 @@
   },
   {
    "id": "ruka",
-   "text": "рука",
+   "text": "рука", "en": "hand",
    "emoji": "✋",
    "category": "body",
    "syllables": [
@@ -1070,7 +1070,7 @@
   },
   {
    "id": "shapka",
-   "text": "шапка",
+   "text": "шапка", "en": "winter hat",
    "emoji": "🧢",
    "category": "thing",
    "syllables": [
@@ -1083,7 +1083,7 @@
   },
   {
    "id": "mylo",
-   "text": "мыло",
+   "text": "мыло", "en": "soap",
    "emoji": "🧼",
    "category": "thing",
    "syllables": [
@@ -1096,7 +1096,7 @@
   },
   {
    "id": "syr",
-   "text": "сыр",
+   "text": "сыр", "en": "cheese",
    "emoji": "🧀",
    "category": "food",
    "syllables": [
@@ -1108,7 +1108,7 @@
   },
   {
    "id": "nos",
-   "text": "нос",
+   "text": "нос", "en": "nose",
    "emoji": "👃",
    "category": "body",
    "syllables": [
@@ -1120,7 +1120,7 @@
   },
   {
    "id": "slon",
-   "text": "слон",
+   "text": "слон", "en": "elephant",
    "emoji": "🐘",
    "category": "animal",
    "syllables": [
@@ -1131,7 +1131,7 @@
   },
   {
    "id": "malysh",
-   "text": "малыш",
+   "text": "малыш", "en": "baby",
    "emoji": "👶",
    "category": "person",
    "syllables": [
@@ -1143,7 +1143,7 @@
   },
   {
    "id": "luna",
-   "text": "луна",
+   "text": "луна", "en": "moon",
    "emoji": "🌙",
    "category": "thing",
    "syllables": [
@@ -1156,7 +1156,7 @@
   },
   {
    "id": "noty",
-   "text": "ноты",
+   "text": "ноты", "en": "music notes",
    "emoji": "🎼",
    "category": "thing",
    "syllables": [
@@ -1169,7 +1169,7 @@
   },
   {
    "id": "lisa",
-   "text": "лиса",
+   "text": "лиса", "en": "fox",
    "emoji": "🦊",
    "category": "animal",
    "syllables": [
@@ -1182,7 +1182,7 @@
   },
   {
    "id": "kot",
-   "text": "кот",
+   "text": "кот", "en": "cat",
    "emoji": "🐱",
    "category": "animal",
    "syllables": [
@@ -1194,7 +1194,7 @@
   },
   {
    "id": "koshka",
-   "text": "кошка",
+   "text": "кошка", "en": "cat",
    "emoji": "🐈",
    "category": "animal",
    "syllables": [
@@ -1207,7 +1207,7 @@
   },
   {
    "id": "kit",
-   "text": "кит",
+   "text": "кит", "en": "whale",
    "emoji": "🐋",
    "category": "animal",
    "syllables": [
@@ -1219,7 +1219,7 @@
   },
   {
    "id": "limon",
-   "text": "лимон",
+   "text": "лимон", "en": "lemon",
    "emoji": "🍋",
    "category": "food",
    "syllables": [
@@ -1231,7 +1231,7 @@
   },
   {
    "id": "rot",
-   "text": "рот",
+   "text": "рот", "en": "mouth",
    "emoji": "👄",
    "category": "body",
    "syllables": [
@@ -1242,7 +1242,7 @@
   },
   {
    "id": "kasha",
-   "text": "каша",
+   "text": "каша", "en": "porridge",
    "emoji": "🥣",
    "category": "food",
    "syllables": [
@@ -1255,7 +1255,7 @@
   },
   {
    "id": "kaktus",
-   "text": "кактус",
+   "text": "кактус", "en": "cactus",
    "emoji": "🌵",
    "category": "thing",
    "syllables": [
@@ -1268,7 +1268,7 @@
   },
   {
    "id": "ris",
-   "text": "рис",
+   "text": "рис", "en": "rice",
    "emoji": "🍚",
    "category": "food",
    "syllables": [
@@ -1280,7 +1280,7 @@
   },
   {
    "id": "papa",
-   "text": "папа",
+   "text": "папа", "en": "dad",
    "emoji": "👨",
    "category": "person",
    "syllables": [
@@ -1293,7 +1293,7 @@
   },
   {
    "id": "koza",
-   "text": "коза",
+   "text": "коза", "en": "goat",
    "emoji": "🐐",
    "category": "animal",
    "syllables": [
@@ -1305,7 +1305,7 @@
   },
   {
    "id": "zont",
-   "text": "зонт",
+   "text": "зонт", "en": "umbrella",
    "emoji": "☂️",
    "category": "thing",
    "syllables": [
@@ -1317,7 +1317,7 @@
   },
   {
    "id": "zima",
-   "text": "зима",
+   "text": "зима", "en": "winter",
    "emoji": "❄️",
    "category": "thing",
    "syllables": [
@@ -1330,7 +1330,7 @@
   },
   {
    "id": "pauk",
-   "text": "паук",
+   "text": "паук", "en": "spider",
    "emoji": "🕷️",
    "category": "animal",
    "syllables": [
@@ -1343,7 +1343,7 @@
   },
   {
    "id": "lampa",
-   "text": "лампа",
+   "text": "лампа", "en": "lamp",
    "emoji": "💡",
    "category": "thing",
    "syllables": [
@@ -1356,7 +1356,7 @@
   },
   {
    "id": "zayka",
-   "text": "зайка",
+   "text": "зайка", "en": "bunny",
    "emoji": "🐰",
    "category": "animal",
    "syllables": [
@@ -1369,7 +1369,7 @@
   },
   {
    "id": "mayka",
-   "text": "майка",
+   "text": "майка", "en": "T-shirt",
    "emoji": "👕",
    "category": "thing",
    "syllables": [
@@ -1382,7 +1382,7 @@
   },
   {
    "id": "dom",
-   "text": "дом",
+   "text": "дом", "en": "house",
    "emoji": "🏠",
    "category": "thing",
    "syllables": [
@@ -1394,7 +1394,7 @@
   },
   {
    "id": "sova",
-   "text": "сова",
+   "text": "сова", "en": "owl",
    "emoji": "🦉",
    "category": "animal",
    "syllables": [
@@ -1406,7 +1406,7 @@
   },
   {
    "id": "noga",
-   "text": "нога",
+   "text": "нога", "en": "leg",
    "emoji": "🦵",
    "category": "body",
    "syllables": [
@@ -1419,7 +1419,7 @@
   },
   {
    "id": "kniga",
-   "text": "книга",
+   "text": "книга", "en": "book",
    "emoji": "📖",
    "category": "thing",
    "syllables": [
@@ -1431,7 +1431,7 @@
   },
   {
    "id": "povar",
-   "text": "повар",
+   "text": "повар", "en": "cook",
    "emoji": "👨‍🍳",
    "category": "person",
    "syllables": [
@@ -1443,7 +1443,7 @@
   },
   {
    "id": "grusha",
-   "text": "груша",
+   "text": "груша", "en": "pear",
    "emoji": "🍐",
    "category": "food",
    "syllables": [
@@ -1456,7 +1456,7 @@
   },
   {
    "id": "glaz",
-   "text": "глаз",
+   "text": "глаз", "en": "eye",
    "emoji": "👁️",
    "category": "body",
    "syllables": [
@@ -1467,7 +1467,7 @@
   },
   {
    "id": "voda",
-   "text": "вода",
+   "text": "вода", "en": "water",
    "emoji": "💧",
    "category": "thing",
    "syllables": [
@@ -1480,7 +1480,7 @@
   },
   {
    "id": "banan",
-   "text": "банан",
+   "text": "банан", "en": "banana",
    "emoji": "🍌",
    "category": "food",
    "syllables": [
@@ -1493,7 +1493,7 @@
   },
   {
    "id": "zhaba",
-   "text": "жаба",
+   "text": "жаба", "en": "toad",
    "emoji": "🐸",
    "category": "animal",
    "syllables": [
@@ -1506,7 +1506,7 @@
   },
   {
    "id": "zub",
-   "text": "зуб",
+   "text": "зуб", "en": "tooth",
    "emoji": "🦷",
    "category": "body",
    "syllables": [
@@ -1517,7 +1517,7 @@
   },
   {
    "id": "khleb",
-   "text": "хлеб",
+   "text": "хлеб", "en": "bread",
    "emoji": "🍞",
    "category": "food",
    "syllables": [
@@ -1529,7 +1529,7 @@
   },
   {
    "id": "lozhka",
-   "text": "ложка",
+   "text": "ложка", "en": "spoon",
    "emoji": "🥄",
    "category": "thing",
    "syllables": [
@@ -1541,7 +1541,7 @@
   },
   {
    "id": "vedro",
-   "text": "ведро",
+   "text": "ведро", "en": "bucket",
    "emoji": "🪣",
    "category": "thing",
    "syllables": [
@@ -1553,7 +1553,7 @@
   },
   {
    "id": "babushka",
-   "text": "бабушка",
+   "text": "бабушка", "en": "grandma",
    "emoji": "👵",
    "category": "person",
    "syllables": [
@@ -1567,7 +1567,7 @@
   },
   {
    "id": "dedushka",
-   "text": "дедушка",
+   "text": "дедушка", "en": "grandpa",
    "emoji": "👴",
    "category": "person",
    "syllables": [
@@ -1580,7 +1580,7 @@
   },
   {
    "id": "yabloko",
-   "text": "яблоко",
+   "text": "яблоко", "en": "apple",
    "emoji": "🍎",
    "category": "food",
    "syllables": [
@@ -1594,7 +1594,7 @@
   },
   {
    "id": "yazyk",
-   "text": "язык",
+   "text": "язык", "en": "tongue",
    "emoji": "👅",
    "category": "body",
    "syllables": [
@@ -1606,7 +1606,7 @@
   },
   {
    "id": "zmeya",
-   "text": "змея",
+   "text": "змея", "en": "snake",
    "emoji": "🐍",
    "category": "animal",
    "syllables": [
@@ -1618,7 +1618,7 @@
   },
   {
    "id": "dynya",
-   "text": "дыня",
+   "text": "дыня", "en": "melon",
    "emoji": "🍈",
    "category": "food",
    "syllables": [
@@ -1631,7 +1631,7 @@
   },
   {
    "id": "kon",
-   "text": "конь",
+   "text": "конь", "en": "horse",
    "emoji": "🐴",
    "category": "animal",
    "syllables": [
@@ -1643,7 +1643,7 @@
   },
   {
    "id": "palto",
-   "text": "пальто",
+   "text": "пальто", "en": "coat",
    "emoji": "🧥",
    "category": "thing",
    "syllables": [
@@ -1656,7 +1656,7 @@
   },
   {
    "id": "brat",
-   "text": "брат",
+   "text": "брат", "en": "brother",
    "emoji": "👦",
    "category": "person",
    "syllables": [
@@ -1667,7 +1667,7 @@
   },
   {
    "id": "sestra",
-   "text": "сестра",
+   "text": "сестра", "en": "sister",
    "emoji": "👧",
    "category": "person",
    "syllables": [
@@ -1679,7 +1679,7 @@
   },
   {
    "id": "myach",
-   "text": "мяч",
+   "text": "мяч", "en": "ball",
    "emoji": "⚽",
    "category": "thing",
    "syllables": [
@@ -1691,7 +1691,7 @@
   },
   {
    "id": "svecha",
-   "text": "свеча",
+   "text": "свеча", "en": "candle",
    "emoji": "🕯️",
    "category": "thing",
    "syllables": [
@@ -1703,7 +1703,7 @@
   },
   {
    "id": "klyuch",
-   "text": "ключ",
+   "text": "ключ", "en": "key",
    "emoji": "🔑",
    "category": "thing",
    "syllables": [
@@ -1714,7 +1714,7 @@
   },
   {
    "id": "pchela",
-   "text": "пчела",
+   "text": "пчела", "en": "bee",
    "emoji": "🐝",
    "category": "animal",
    "syllables": [
@@ -1726,7 +1726,7 @@
   },
   {
    "id": "vrach",
-   "text": "врач",
+   "text": "врач", "en": "doctor",
    "emoji": "👩‍⚕️",
    "category": "person",
    "syllables": [
@@ -1737,7 +1737,7 @@
   },
   {
    "id": "yozhik",
-   "text": "ёжик",
+   "text": "ёжик", "en": "hedgehog",
    "emoji": "🦔",
    "category": "animal",
    "syllables": [
@@ -1750,7 +1750,7 @@
   },
   {
    "id": "chasy",
-   "text": "часы",
+   "text": "часы", "en": "watch",
    "emoji": "⌚",
    "category": "thing",
    "syllables": [
@@ -1763,7 +1763,7 @@
   },
   {
    "id": "yubka",
-   "text": "юбка",
+   "text": "юбка", "en": "skirt",
    "emoji": "👗",
    "category": "thing",
    "syllables": [
@@ -1776,7 +1776,7 @@
   },
   {
    "id": "tsvetok",
-   "text": "цветок",
+   "text": "цветок", "en": "flower",
    "emoji": "🌸",
    "category": "thing",
    "syllables": [
@@ -1789,7 +1789,7 @@
   },
   {
    "id": "tsyplyonok",
-   "text": "цыплёнок",
+   "text": "цыплёнок", "en": "chick",
    "emoji": "🐥",
    "category": "animal",
    "syllables": [
@@ -1803,7 +1803,7 @@
   },
   {
    "id": "ogurets",
-   "text": "огурец",
+   "text": "огурец", "en": "cucumber",
    "emoji": "🥒",
    "category": "food",
    "syllables": [
@@ -1817,7 +1817,7 @@
   },
   {
    "id": "fonar",
-   "text": "фонарь",
+   "text": "фонарь", "en": "flashlight",
    "emoji": "🔦",
    "category": "thing",
    "syllables": [
@@ -1830,7 +1830,7 @@
   },
   {
    "id": "futbol",
-   "text": "футбол",
+   "text": "футбол", "en": "soccer",
    "emoji": "🥅",
    "category": "thing",
    "syllables": [
@@ -1843,7 +1843,7 @@
   },
   {
    "id": "eskimo",
-   "text": "эскимо",
+   "text": "эскимо", "en": "ice cream bar",
    "emoji": "🍦",
    "category": "food",
    "syllables": [
@@ -1857,7 +1857,7 @@
   },
   {
    "id": "etazh",
-   "text": "этаж",
+   "text": "этаж", "en": "floor",
    "emoji": "🏢",
    "category": "thing",
    "syllables": [
@@ -1870,7 +1870,7 @@
   },
   {
    "id": "fokusnik",
-   "text": "фокусник",
+   "text": "фокусник", "en": "magician",
    "emoji": "🧙",
    "category": "person",
    "syllables": [
@@ -1884,7 +1884,7 @@
   },
   {
    "id": "shchenok",
-   "text": "щенок",
+   "text": "щенок", "en": "puppy",
    "emoji": "🐶",
    "category": "animal",
    "syllables": [
@@ -1897,7 +1897,7 @@
   },
   {
    "id": "shchyotka",
-   "text": "щётка",
+   "text": "щётка", "en": "brush",
    "emoji": "🪥",
    "category": "thing",
    "syllables": [
@@ -1910,7 +1910,7 @@
   },
   {
    "id": "shchit",
-   "text": "щит",
+   "text": "щит", "en": "shield",
    "emoji": "🛡️",
    "category": "thing",
    "syllables": [
@@ -1922,7 +1922,7 @@
   },
   {
    "id": "shcheka",
-   "text": "щека",
+   "text": "щека", "en": "cheek",
    "emoji": "😊",
    "category": "body",
    "syllables": [
@@ -1935,7 +1935,7 @@
   },
   {
    "id": "borshch",
-   "text": "борщ",
+   "text": "борщ", "en": "borscht",
    "emoji": "🍲",
    "category": "food",
    "syllables": [
@@ -1947,7 +1947,7 @@
   },
   {
    "id": "obyatiya",
-   "text": "объятия",
+   "text": "объятия", "en": "hugs",
    "emoji": "🤗",
    "category": "thing",
    "syllables": [
@@ -1962,7 +1962,7 @@
   },
   {
    "id": "podezd",
-   "text": "подъезд",
+   "text": "подъезд", "en": "entrance",
    "emoji": "🚪",
    "category": "thing",
    "syllables": [
@@ -1975,7 +1975,7 @@
   },
   {
    "id": "obyavlenie",
-   "text": "объявление",
+   "text": "объявление", "en": "announcement",
    "emoji": "📢",
    "category": "thing",
    "syllables": [

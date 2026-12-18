@@ -5,7 +5,7 @@
 // Feedback: a right step shows a check mark and a chime, a wrong tap an X and a low tone; no voice after an answer.
 // The opening prompt sound and the replay when a filled circle is tapped stay.
 import { h, shuffle } from "../util.js";
-import { nextButton, wobble } from "../ui.js";
+import { wordPic, nextButton, wobble, enLine } from "../ui.js";
 import { good, bad, finished } from "../feedback.js";
 import { tr, trText, put } from "../strings.js";
 import { learnedIds, differentLetters, makePathPuzzle } from "./younger-logic.js";
@@ -26,7 +26,7 @@ export async function run(ctx, item) {
   const slot = h("div", { class: "next-slot" });
   const els = pz.cells.map((c, i) => {
     let cls = "pcell", label = "", body = "";
-    if (c.type === "goal") { cls += " goal"; label = trText("path.goal"); body = word.emoji; }
+    if (c.type === "goal") { cls += " goal"; label = trText("path.goal"); body = wordPic(word); }
     else if (c.type === "shape") { cls += " shape"; label = trText("path.shape"); body = c.shape; }
     else { label = letter(c); body = label; }
     if (i === pz.start) { cls += " on start"; label = trText("path.start") + " " + label; }
@@ -41,6 +41,7 @@ export async function run(ctx, item) {
     const finish = async () => {
       over = true;
       put(msg, "path.done", { w: word.text });
+        msg.append(enLine(word));
       finished(ctx);
       await nextButton(slot);
       resolve({ ok: true });

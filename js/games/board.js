@@ -2,6 +2,7 @@
 // along, and the square it lands on asks one question. Right: stay (a star square jumps forward 3). Wrong: the right
 // answer shows for a moment and the token goes back to where it was before this roll. Free play only; nothing is stored.
 // Feedback: a right answer shows a check mark and a chime, a wrong one an X and a low tone; the finish gives the applause once.
+import { collectStar } from "../celebrate.js";
 import { h } from "../util.js";
 import { speaker, wobble, wordPic } from "../ui.js";
 import { good, bad, finished } from "../feedback.js";
@@ -218,6 +219,7 @@ async function playOnce(ctx, root, audio) {
         h("li", {}, tr("board.sumPoints", { n: points }))),
       h("div", { class: "bd-end" }, again, home)
     );
+    collectStar(ctx.app);
     again.focus({ preventScroll: true });
   });
 }

@@ -1,9 +1,9 @@
 // Game "spell" (older): a picture and three spellings, one right. Tap the right one.
 // The two wrong spellings are made from the word (letters swapped, a sound-alike letter, a letter left out or doubled).
 import { h } from "../util.js";
-import { wobble } from "../ui.js";
+import { wordPic, wobble, enLine } from "../ui.js";
 import { good, bad, finished } from "../feedback.js";
-import { trText, put } from "../strings.js";
+import { put } from "../strings.js";
 import { spellRound } from "./older-logic.js";
 import { playRounds } from "./older-ui.js";
 
@@ -20,7 +20,7 @@ export async function run(ctx) {
       opts.append(b);
       return b;
     });
-    ui.body.append(h("div", { class: "og-pic", role: "img", "aria-label": trText("older.picture") }, pz.word.emoji), opts);
+    ui.body.append(wordPic(pz.word, "puzzle-pic"), enLine(pz.word), opts);
     const tap = (o, b) => {
       if (over) return;
       if (!o.ok) { wrongs++; b.classList.add("wrong"); b.disabled = true; wobble(b); bad(b); put(ui.msg, "older.no"); return; }

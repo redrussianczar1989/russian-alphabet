@@ -1,4 +1,5 @@
 // Quick check: 2 items per newly unlocked letter (hear and tap, picture to first letter).
+import { collectStar } from "../celebrate.js";
 import { h } from "../util.js";
 import { topbar, bigButton } from "../ui.js";
 import { unitState } from "../store.js";
@@ -55,4 +56,5 @@ export async function render(app) {
     h("p", { class: "msg" }, tr(stopped ? "place.together" : "place.thanks")),
     bigButton(tr("ui.home"), leave, "next")
   );
+  await collectStar(app);
 }

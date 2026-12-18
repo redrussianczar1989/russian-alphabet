@@ -1,7 +1,7 @@
 // Game c: see a picture, hear its word, tap the first letter.
 import { good, bad, finished } from "../feedback.js";
 import { h, shuffle } from "../util.js";
-import { letterCard, nextButton } from "../ui.js";
+import { wordPic, letterCard, afterAnswer, enLine } from "../ui.js";
 import { ratingFromTries } from "../score.js";
 import { tr, trText, put } from "../strings.js";
 
@@ -26,7 +26,7 @@ export async function run(ctx, item) {
   const ids = shuffle([target.id, ...others.slice(0, n - 1)]);
 
   const msg = h("p", { class: "msg" }, tr("pic.prompt"));
-  const pic = h("button", { class: "emoji", type: "button", "aria-label": trText("pic.hear"), onclick: () => audio.play(word.clip) }, word.emoji);
+  const pic = h("button", { class: "emoji", type: "button", "aria-label": trText("pic.hear"), onclick: () => audio.play(word.clip) }, wordPic(word));
   const wordLine = h("p", { class: "wordline" });
   const row = h("div", { class: "options" });
   const slot = h("div", { class: "next-slot" });
@@ -38,7 +38,7 @@ export async function run(ctx, item) {
     const cards = new Map();
 
     const showWord = () => {
-      wordLine.replaceChildren(h("span", { class: "first" }, word.text.charAt(0)), word.text.slice(1));
+      wordLine.replaceChildren(h("span", { class: "first" }, word.text.charAt(0)), word.text.slice(1), enLine(word));
     };
     const end = async (rating, ok) => {
       over = true;
@@ -46,7 +46,7 @@ export async function run(ctx, item) {
       cards.get(target.id).classList.add("right");
       showWord();
       finished(ctx);
-      await nextButton(slot);
+      await afterAnswer(slot, rating !== "again");
       resolve({ rating, ok, word: word.id });
     };
     const tap = async (u) => {

@@ -1,8 +1,10 @@
 // Ties the course, the games, the review schedule and the stored progress together.
+import { collectStar } from "./celebrate.js";
 import * as sch from "./schedule.js";
 import { unitState } from "./store.js";
 import { unlockedUnitIds, openView } from "./course.js";
 import { addRingDay, dayKey, ringSegments } from "./score.js";
+import { recordMiss } from "./path-logic.js";
 import * as hear from "./games/hear.js";
 import * as trace from "./games/trace.js";
 import * as picture from "./games/picture.js";
@@ -21,25 +23,32 @@ import * as sort from "./games/sort.js";
 import * as code from "./games/code.js";
 import * as arrows from "./games/arrows.js";
 import * as board from "./games/board.js";
+import * as match from "./games/match.js";
+import * as mean from "./games/mean.js";
+import { translateWords, translateReady } from "./games/translate-logic.js";
 import { boardReady } from "./games/board-logic.js";
 import { olderQueue } from "./games/older-logic.js";
 
-export const GAME_MODS = { hear, write: trace, pic: picture, syl: syllables, say: sayit, blend, path, startpic, wheel, hidden, spell, stream, swap, missing, sort, code, arrows, board };
+export const GAME_MODS = { hear, write: trace, pic: picture, syl: syllables, say: sayit, blend, path, startpic, wheel, hidden, spell, stream, swap, missing, sort, code, arrows, board, match, mean };
 // The four younger games: played once after each new letter's card, and in free play. Never scored, no review card.
 export const YOUNGER_IDS = ["path", "startpic", "wheel", "hidden"];
 // The seven older games (reading games for the moderate class): text and emoji only, words from the moderate course.
 export const OLDER_IDS = ["spell", "stream", "swap", "missing", "sort", "code", "arrows"];
 // Game ids in free play order. Names come from strings.js as "game.<id>". say, blend and the younger games are not scored.
 // "board": the letter board game, free play only (both classes). It is not scored and makes no review card.
-export const GAME_IDS = ["hear", "write", "pic", "syl", "say", "blend", ...YOUNGER_IDS, ...OLDER_IDS, "board"];
+// The two translation games (both classes): Russian word and English meaning. Words from the open weeks only.
+export const TRANSLATE_IDS = ["match", "mean"];
+// Games that return {ok, right, total} instead of a rating: the seven older games and the two translation games.
+export const TALLY_IDS = [...OLDER_IDS, ...TRANSLATE_IDS];
+export const GAME_IDS = ["hear", "write", "pic", "syl", "say", "blend", ...YOUNGER_IDS, ...OLDER_IDS, ...TRANSLATE_IDS, "board"];
 
 // The games a course offers in free play. The moderate class has no recorded letters, so it gets the four younger games
 // and the seven older ones (11); the beginner class keeps its ten and never shows the older games.
-export const gamesFor = (course) => (course.track === "moderate" ? [...YOUNGER_IDS, ...OLDER_IDS, "board"] : GAME_IDS.filter((g) => !OLDER_IDS.includes(g)));
+export const gamesFor = (course) => (course.track === "moderate" ? [...YOUNGER_IDS, ...OLDER_IDS, ...TRANSLATE_IDS, "board"] : GAME_IDS.filter((g) => !OLDER_IDS.includes(g)));
 
 // One round of an older game, and the short mixed session of the moderate class (4 of the 7 games).
 export const olderItem = (game) => ({ key: "older:" + game, game });
-export const olderSession = (n = 4, rand = Math.random) => olderQueue(OLDER_IDS, n, rand).map(olderItem);
+export const olderSession = (n = 4, rand = Math.random, pool = OLDER_IDS) => olderQueue(pool, n, rand).map(olderItem);
 
 // One round of a younger game for letter uid.
 export const youngerItem = (game, uid) => ({ key: game + ":" + uid, game, uid });
@@ -93,6 +102,7 @@ export function buildItems(app) {
 // What free play can offer for a game. say, blend and the younger games have no schedule, so they get their own items.
 export function freeItems(app, game) {
   if (game === "board") return boardReady({ course: playCourse(app), unlockedIds: unlockedIds(app), unlockedSyls: unlockedSyls(app), strong: (id) => strong(app, id) }) ? [{ key: "board", game }] : [];
+  if (TRANSLATE_IDS.includes(game)) return translateReady(translateWords(playCourse(app), unlockedIds(app))) ? [olderItem(game)] : [];
   if (OLDER_IDS.includes(game)) return app.course.track === "moderate" ? [olderItem(game)] : [];
   if (YOUNGER_IDS.includes(game)) {
     let ids = unlockedIds(app).filter((id) => youngerFor(app.course, id).includes(game));
@@ -110,7 +120,8 @@ export function freeItems(app, game) {
   return buildItems(app).filter((it) => it.game === game);
 }
 
-export function makeCtx(app, stage, { single = false, free = false } = {}) {
+// units: play with only these letters' words (the guided path); weak: word ids to ask about first (week review).
+export function makeCtx(app, stage, { single = false, free = false, units = null, weak = [] } = {}) {
   return {
     app,
     course: playCourse(app),
@@ -118,7 +129,9 @@ export function makeCtx(app, stage, { single = false, free = false } = {}) {
     stage,
     single,
     free,
-    unlockedIds: unlockedIds(app),
+    unlockedIds: units || unlockedIds(app),
+    weak,
+    miss: (wordId) => recordMiss(app.slot, wordId),
     unlockedSyls: unlockedSyls(app),
     unlockedReading: unlockedReading(app),
     optionCount: app.device.unlockedWeek <= 1 ? 2 : 3,
@@ -129,8 +142,11 @@ export function makeCtx(app, stage, { single = false, free = false } = {}) {
 }
 
 // Plays one item and returns the game's result: {rating, ok, ...}
-export function playItem(app, stage, item, opts) {
-  return GAME_MODS[item.game].run(makeCtx(app, stage, opts), item);
+export async function playItem(app, stage, item, opts) {
+  const result = await GAME_MODS[item.game].run(makeCtx(app, stage, opts), item);
+  if (stage.isConnected && !opts?.free && !opts?.single && !result.skipped &&
+      !["hear", "write", "pic", "syl", "board"].includes(item.game)) await collectStar(app);
+  return result;
 }
 
 // Stores the review and fills ring days. Free play never calls this.

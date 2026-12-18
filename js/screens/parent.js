@@ -1,7 +1,9 @@
 // Parent view, behind the adult gate. Reads progress from this device only.
 import { h, installCardWanted, installEnv } from "../util.js";
-import { topbar, bigButton, ring, langPicker, soundPicker } from "../ui.js";
-import { unitState, exportAll, importAll, deleteSlot, AVATARS, storageBlocked } from "../store.js";
+import { topbar, bigButton, ring, langPicker, soundPicker, englishPicker } from "../ui.js";
+import { unitState, exportAll, importAll, deleteSlot, AVATARS, storageBlocked, getStudentId, setStudentId } from "../store.js";
+import { applyId } from "./id.js";
+import { normalizeId } from "../path-logic.js";
 import { isShaky } from "../schedule.js";
 import { computeStreak, dayKey, ringSegments, weekKey, addDaysKey } from "../score.js";
 import { unlockedIds } from "../engine.js";
@@ -43,6 +45,7 @@ function codeCard(app, note) {
       bigButton(tr("code.copy"), copy, "ghost"),
       typeof navigator.share === "function" ? bigButton(tr("code.share"), share, "ghost") : null
     ),
+    getStudentId() ? h("p", { class: "legend student-id" }, tr("id.thisDevice", { id: getStudentId() })) : null,
     h("p", { class: "legend" }, tr("code.noName"))
   );
 }
@@ -138,8 +141,24 @@ export function render(app, params = {}) {
     storageBlocked() ? h("p", { class: "legend" }, tr("parent.blocked")) : null
   ));
 
+  // student ID: typed by the family, this device only
+  const idIn = h("input", { class: "gate-in sm id-in", type: "text", maxlength: "3", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": trText("id.aria") });
+  idIn.value = getStudentId();
+  const idMsg = h("p", { class: "msg", role: "status" });
+  const idSave = () => {
+    const r = applyId(idIn.value);
+    if (r === "bad") { put(idMsg, "id.bad"); return; }
+    if (r === "switch") { put(idMsg, "id.switching", { id: normalizeId(idIn.value) }); location.reload(); return; }
+    app.go("parent", { noteKey: "id.saved" });
+  };
+  const idClear = () => { setStudentId(""); app.go("parent"); };
+  right.append(h("section", { class: "card noprint" }, h("h3", {}, tr("id.parentTitle")), h("p", {}, tr("id.parentHelp")),
+    h("div", { class: "row" }, idIn, bigButton(tr("id.save"), idSave, "ghost")),
+    getStudentId() ? h("div", { class: "row" }, bigButton(tr("id.clear"), idClear, "ghost")) : null, idMsg));
+
   right.append(langPicker(() => app.go("parent")));
   right.append(soundPicker(() => app.go("parent")));
+  right.append(englishPicker(() => app.go("parent")));
 
   // reset
   if (slot) {

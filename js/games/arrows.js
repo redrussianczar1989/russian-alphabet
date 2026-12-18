@@ -2,7 +2,7 @@
 // Tap the letters in order; each drops into its box. Then pick the picture of the word out of three.
 import { good, bad, finished } from "../feedback.js";
 import { h } from "../util.js";
-import { wobble } from "../ui.js";
+import { wordPic, wobble, enLine } from "../ui.js";
 import { trText, put } from "../strings.js";
 import { arrowsRound } from "./older-logic.js";
 import { playRounds } from "./older-ui.js";
@@ -66,9 +66,10 @@ export async function run(ctx) {
         good(b);
         for (const x of btns) x.disabled = true;
         put(ui.msg, "older.yes", { w: pz.word.text });
+        ui.msg.append(enLine(pz.word));
         if (pz === last) finished(ctx);
         resolve(wrongs === 0);
-      } }, w.emoji);
+      } }, wordPic(w));
       picks.append(b);
       return b;
     });

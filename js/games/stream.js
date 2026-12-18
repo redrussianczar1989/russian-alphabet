@@ -2,7 +2,7 @@
 // last letter of a hidden word; the word lights up and its picture lights up. Two boards make a round.
 import { good, bad, finished } from "../feedback.js";
 import { h } from "../util.js";
-import { wobble } from "../ui.js";
+import { wordPic, wobble, enLine } from "../ui.js";
 import { trText, put } from "../strings.js";
 import { makeStreamBoard, streamHit } from "./older-logic.js";
 import { playRounds } from "./older-ui.js";
@@ -12,7 +12,7 @@ export async function run(ctx) {
   return playRounds(ctx, "stream", boards, (board, ui) => new Promise((resolve) => {
     put(ui.msg, "stream.prompt", { n: board.words.length });
     const showCount = () => put(ui.count, "stream.count", { n: found, m: board.words.length });
-    const pics = h("div", { class: "og-pics" }, board.words.map((w) => h("span", { class: "og-pic-s", "data-w": w.id, role: "img", "aria-label": trText("older.picture") }, w.emoji)));
+    const pics = h("div", { class: "og-pics" }, board.words.map((w) => h("span", { class: "og-pic-s", "data-w": w.id, role: "img", "aria-label": trText("older.picture") }, wordPic(w))));
     const grid = h("div", { class: "og-grid" });
     grid.style.setProperty("--cols", String(board.cols));
     const cells = board.cells.map((ch, i) => {
@@ -49,7 +49,9 @@ export async function run(ctx) {
       found++;
       showCount();
       for (let c = w.start; c <= w.end; c++) cells[c].classList.add("found");
-      ui.body.querySelector('[data-w="' + w.id + '"]').classList.add("lit");
+      const lit = ui.body.querySelector('[data-w="' + w.id + '"]');
+      lit.classList.add("lit");
+      lit.append(enLine(w));
       good(cells[i]);
       if (found === board.words.length) {
         put(ui.msg, "stream.done");

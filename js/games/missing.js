@@ -2,8 +2,8 @@
 // The two wrong letters never make another course word.
 import { good, bad, finished } from "../feedback.js";
 import { h } from "../util.js";
-import { wobble } from "../ui.js";
-import { trText, put } from "../strings.js";
+import { wordPic, wobble, enLine } from "../ui.js";
+import { put } from "../strings.js";
 import { missingRound } from "./older-logic.js";
 import { playRounds } from "./older-ui.js";
 
@@ -22,7 +22,7 @@ export async function run(ctx) {
       opts.append(b);
       return b;
     });
-    ui.body.append(h("div", { class: "og-pic", role: "img", "aria-label": trText("older.picture") }, pz.word.emoji), boxes, opts);
+    ui.body.append(wordPic(pz.word, "puzzle-pic"), enLine(pz.word), boxes, opts);
     const tap = (ch, b) => {
       if (over) return;
       if (ch !== pz.answer) { wrongs++; b.classList.add("wrong"); b.disabled = true; wobble(b); bad(b); put(ui.msg, "older.no"); return; }

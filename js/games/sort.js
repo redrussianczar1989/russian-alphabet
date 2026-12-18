@@ -2,7 +2,7 @@
 // A word in the right box shows its picture. The categories come from the course file.
 import { good, bad, finished } from "../feedback.js";
 import { h } from "../util.js";
-import { nextButton, wobble } from "../ui.js";
+import { wordPic, afterAnswer, wobble, enLine } from "../ui.js";
 import { tr, put } from "../strings.js";
 import { sortRound } from "./older-logic.js";
 import { shell, tally } from "./older-ui.js";
@@ -35,7 +35,7 @@ export async function run(ctx) {
       if (w.category !== cat) { wrongFor.add(w.id); wobble(binEls[cat]); bad(binEls[cat]); put(ui.msg, "sort.no"); return; }
       sel = null;
       chipOf.get(w.id).classList.add("done");
-      lists[cat].append(h("span", { class: "og-in" }, w.emoji, " ", w.text));
+      lists[cat].append(h("span", { class: "og-in" }, wordPic(w), " ", w.text, enLine(w)));
       good(binEls[cat]);
       placed++;
       if (!wrongFor.has(w.id)) right++;
@@ -43,7 +43,7 @@ export async function run(ctx) {
       if (placed === words.length) {
         put(ui.msg, "sort.done");
         finished(ctx);
-        nextButton(ui.slot).then(() => resolve(tally(right, words.length)));
+        afterAnswer(ui.slot, !wrongFor.size).then(() => resolve(tally(right, words.length)));
       } else put(ui.msg, "sort.prompt");
     };
 
@@ -67,7 +67,7 @@ export async function run(ctx) {
       let tallest = 0;
       for (const cat of course.categories) {
         const mine = words.filter((w) => w.category === cat);
-        for (const w of mine) lists[cat].append(h("span", { class: "og-in" }, w.emoji, " ", w.text));
+        for (const w of mine) lists[cat].append(h("span", { class: "og-in" }, wordPic(w), " ", w.text, enLine(w)));
         tallest = Math.max(tallest, binEls[cat].getBoundingClientRect().height);
         lists[cat].replaceChildren();
       }

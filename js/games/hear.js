@@ -1,7 +1,7 @@
 // Game a: hear a sound, tap the matching letter.
 import { good, bad, finished } from "../feedback.js";
 import { h, shuffle } from "../util.js";
-import { letterCard, speaker, nextButton } from "../ui.js";
+import { letterCard, speaker, afterAnswer } from "../ui.js";
 import { ratingFromTries } from "../score.js";
 import { tr, put } from "../strings.js";
 
@@ -28,7 +28,7 @@ export async function run(ctx, item) {
       for (const c of cards.values()) c.disabled = true;
       cards.get(target.id).classList.add("right");
       finished(ctx);
-      await nextButton(slot);
+      await afterAnswer(slot, rating !== "again");
       resolve({ rating, ok });
     };
 

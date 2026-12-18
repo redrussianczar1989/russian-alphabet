@@ -3,7 +3,7 @@
 // Wrong pictures never show their word in writing, so no letter the child has not met appears.
 import { good, bad, finished } from "../feedback.js";
 import { h } from "../util.js";
-import { nextButton, wobble } from "../ui.js";
+import { wordPic, nextButton, wobble, enLine } from "../ui.js";
 import { tr, trText, put } from "../strings.js";
 import { learnedIds, pickStartPics } from "./younger-logic.js";
 
@@ -35,7 +35,7 @@ export async function run(ctx, item) {
     for (const it of pick.items) {
       const word = course.wordById[it.wordId];
       const label = h("span", { class: "pic-word" });
-      const b = h("button", { class: "pic-btn", type: "button", "aria-label": trText("startpic.pic") }, h("span", { class: "emoji sm" }, word.emoji), label);
+      const b = h("button", { class: "pic-btn", type: "button", "aria-label": trText("startpic.pic") }, wordPic(word, "card-pic"), label);
       b.addEventListener("click", () => {
         if (over) return;
         audio.play(word.clip);
@@ -43,7 +43,7 @@ export async function run(ctx, item) {
         if (b.classList.contains("found")) return;
         b.classList.add("found");
         good(b);
-        label.replaceChildren(h("b", {}, word.text.charAt(0)), word.text.slice(1));
+        label.replaceChildren(h("b", {}, word.text.charAt(0)), word.text.slice(1), enLine(word));
         found++;
         showCount();
         if (found === pick.targets) finish();

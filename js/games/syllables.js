@@ -2,7 +2,7 @@
 // Part 1: read it aloud (nothing is recorded), hear the model. Part 2: hear one, pick it in writing.
 import { good, bad, finished } from "../feedback.js";
 import { h, shuffle } from "../util.js";
-import { speaker, textCard, nextButton, bigButton } from "../ui.js";
+import { speaker, textCard, afterAnswer, bigButton } from "../ui.js";
 import { ratingFromTries } from "../score.js";
 import { tr, put } from "../strings.js";
 
@@ -41,7 +41,7 @@ export async function run(ctx, item) {
       for (const c of cards.values()) c.disabled = true;
       cards.get(syl.id).classList.add("right");
       finished(ctx);
-      await nextButton(slot);
+      await afterAnswer(slot, rating !== "again");
       resolve({ rating, ok });
     };
     const tap = (s) => {

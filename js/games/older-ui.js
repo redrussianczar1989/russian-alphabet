@@ -1,7 +1,7 @@
 // Shared screen pieces for the seven older games: the layout, the round loop and the result.
 // Text and emoji only. A word's recorded clip is played when it has one (the moderate course has none, so it stays silent).
 import { h } from "../util.js";
-import { nextButton } from "../ui.js";
+import { afterAnswer } from "../ui.js";
 import { tr, put } from "../strings.js";
 
 // What a game returns to the session: ok when at least 60 percent went right on the first try.
@@ -25,8 +25,10 @@ export async function playRounds(ctx, game, puzzles, playOne) {
     put(ui.count, "older.count", { n: i + 1, m: puzzles.length });
     ui.body.replaceChildren();
     ui.slot.replaceChildren();
-    if (await playOne(puzzles[i], ui)) right++;
-    await nextButton(ui.slot);
+    const correct = await playOne(puzzles[i], ui);
+    if (correct) right++;
+    await afterAnswer(ui.slot, correct);
+    if (!ctx.stage.isConnected) break;
   }
   return tally(right, puzzles.length);
 }

@@ -49,9 +49,8 @@ function modelGrid(ch) {
   return toGrid(c, 0.35);
 }
 
-function drawGuide(gctx, ch, size, stage, model) {
+function drawGuide(gctx, ch, size, stage, start) {
   gctx.clearRect(0, 0, size, size);
-  if (stage >= 3) return;
   const p = fit(gctx, ch, size);
   if (stage === 0) {
     gctx.fillStyle = "rgba(91, 99, 214, 0.22)";
@@ -66,19 +65,11 @@ function drawGuide(gctx, ch, size, stage, model) {
     gctx.strokeStyle = "rgba(91, 99, 214, 0.9)";
     gctx.strokeText(ch, p.x, p.y);
     gctx.setLineDash([]);
-  } else {
-    // start dot: the top of the letter (stroke order data comes later)
-    let row = -1;
-    for (let i = 0; i < model.length; i++) if (model[i]) { row = Math.floor(i / GRID); break; }
-    if (row < 0) return;
-    let sx = 0, n = 0;
-    for (let x = 0; x < GRID; x++) if (model[row * GRID + x]) { sx += x; n++; }
-    const cell = size / GRID;
-    gctx.fillStyle = "#ff6b57";
-    gctx.beginPath();
-    gctx.arc((sx / n + 0.5) * cell, (row + 0.5) * cell, Math.max(8, size * 0.03), 0, Math.PI * 2);
-    gctx.fill();
   }
+  gctx.fillStyle = "#c63d2a";
+  gctx.beginPath();
+  gctx.arc(start.x, start.y, Math.max(8, size * 0.03), 0, Math.PI * 2);
+  gctx.fill();
 }
 
 export async function run(ctx, item) {
@@ -109,7 +100,13 @@ export async function run(ctx, item) {
     c.getContext("2d").scale(dpr, dpr);
   }
   const mg = modelGrid(ch);
-  drawGuide(guide.getContext("2d"), ch, size, level, mg);
+  const first = mg.indexOf(1);
+  const row = Math.floor(first / GRID);
+  let last = first;
+  while ((last + 1) < (row + 1) * GRID && mg[last + 1]) last++;
+  const column = ((first % GRID) + (last % GRID)) / 2;
+  const start = { x: (column + 0.5) * size / GRID, y: (row + 0.5) * size / GRID };
+  drawGuide(guide.getContext("2d"), ch, size, level, start);
   const pad = new window.SignaturePad(inkc, { minWidth: 7, maxWidth: 13, penColor: "#1f2347", throttle: 8 });
 
   return new Promise((resolve) => {
@@ -119,6 +116,16 @@ export async function run(ctx, item) {
       if (pad.isEmpty()) { put(msg, "trace.first"); return; }
       attempts++;
       const sc = scoreTrace(mg, toGrid(inkc, 0.15), GRID, GRID, 1);
+      const strokes = pad.toData();
+      const firstPoint = strokes[0].points[0];
+      const nearDot = Math.hypot(firstPoint.x - start.x, firstPoint.y - start.y) <= size * 0.085;
+      let length = 0;
+      for (const { points } of strokes) {
+        for (let i = 1; i < points.length; i++) {
+          length += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+        }
+      }
+      sc.good = sc.good && nearDot && sc.coverage >= 0.76 && sc.outside <= 0.22 && length <= size * 5;
       if (!ctx.free) us.write = updateStage(us.write, sc.good); // free play never changes the stored stage
       const snapshot = pad.toDataURL();
       const show = (ok) => {
@@ -128,7 +135,7 @@ export async function run(ctx, item) {
             h("figure", {}, h("span", { class: "model" }, ch), h("figcaption", {}, tr("trace.model")))
           )
         );
-        void ok;
+        if (ok) result.prepend(h("strong", { class: "trace-check", "aria-hidden": "true" }, "✓"));
       };
       if (sc.good) {
         put(msg, "trace.nice", { L: ch });

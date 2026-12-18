@@ -2,7 +2,7 @@
 import { h } from "./util.js";
 import { makeGate } from "./score.js";
 import { tr, trText, put, getLang, setLang, LANGS } from "./strings.js";
-import { getClass, setClass, CLASSES } from "./store.js";
+import { getClass, setClass, CLASSES, getEnglish, setEnglish } from "./store.js";
 import { isSoundOn, setSoundOn, playChime } from "./feedback.js";
 
 export function speaker(onTap, labelKey = "ui.listen") {
@@ -28,6 +28,23 @@ export function wordPic(word, cls = "") {
   const img = h("img", { class: "pic " + cls, src: "pics/" + word.id + ".svg", alt: word.text, draggable: "false" });
   img.addEventListener("error", () => img.replaceWith(h("span", { class: "pic " + cls, role: "img", "aria-label": word.text }, word.emoji)), { once: true });
   return img;
+}
+
+// The English meaning of a Russian word, small, to put under the word. An empty text when the Parents switch is off or the word has none.
+export function enLine(word, cls = "") {
+  if (!word || !word.en || !getEnglish()) return document.createTextNode("");
+  return h("span", { class: "en " + cls }, word.en);
+}
+
+// The Parents switch "English words on/off". Saved on this device only.
+export function englishPicker(rerender) {
+  const now = getEnglish();
+  return h("section", { class: "card noprint" },
+    h("h3", {}, tr("english.title")),
+    h("div", { class: "row" },
+      [true, false].map((v) => h("button", { class: "free-btn" + (v === now ? " on" : ""), type: "button", "aria-pressed": v === now ? "true" : "false", onclick: () => { setEnglish(v); rerender(); } }, tr(v ? "english.on" : "english.off")))
+    )
+  );
 }
 
 export function textCard(text, onTap, extra = "", id = "") {
@@ -65,6 +82,11 @@ export function wobble(el) {
   el.classList.remove("shake");
   void el.getBoundingClientRect();
   el.classList.add("shake");
+}
+
+// Leave a correct answer on screen briefly. A missed answer waits for acknowledgement.
+export function afterAnswer(slot, correct) {
+  return correct ? new Promise((resolve) => setTimeout(resolve, 1200)) : nextButton(slot);
 }
 
 // "Next" button: resolves when pressed.

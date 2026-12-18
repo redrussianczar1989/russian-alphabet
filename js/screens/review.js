@@ -1,8 +1,9 @@
 // Card review with two buttons: "I knew it" (Good) and "Not yet" (Again).
 // Shows a due card (a letter, a syllable or a word). Tap the card to hear the model.
 // Uses the same schedule as the games, so it moves the card's next due date.
+import { collectStar } from "../celebrate.js";
 import { h } from "../util.js";
-import { topbar, bigButton } from "../ui.js";
+import { wordPic, topbar, bigButton, enLine } from "../ui.js";
 import { addSeconds } from "../store.js";
 import { buildQueue, review, newCard } from "../schedule.js";
 import { buildItems } from "../engine.js";
@@ -22,7 +23,7 @@ export function cardFace(course, item) {
   const u = course.unitById[item.uid];
   if (item.game === "pic") {
     const w = course.wordById[u.words.find((id) => course.wordById[id].clear_start !== false) || u.words[0]];
-    return { node: h("div", {}, h("span", { class: "emoji" }, w.emoji), h("p", { class: "wordline" }, w.text)), clip: w.clip };
+    return { node: h("div", {}, wordPic(w, "card-pic"), h("p", { class: "wordline" }, w.text, enLine(w))), clip: w.clip };
   }
   return { node: h("div", { class: "bigletter" }, h("span", { class: "up" }, u.upper), h("span", { class: "lo" }, u.lower)), clip: u.sound };
 }
@@ -75,4 +76,5 @@ export async function render(app) {
     h("p", { class: "msg" }, tr("review.summary", { k: knew, n: queue.length })),
     bigButton(tr("ui.home"), leave, "next")
   );
+  await collectStar(app);
 }
