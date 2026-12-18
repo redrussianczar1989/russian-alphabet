@@ -83,7 +83,7 @@ h3 { font-size: 1.05rem; margin: 16px 0 6px; }
 .bigletter.huge .lo { font-size: 8rem; }
 .words { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 18px 0; }
 .word { color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 120px; padding: 10px 14px; border-radius: 22px; border: 3px solid var(--line); background: var(--card); }
-.word .t { font-size: 1.5rem; font-weight: 700; color: var(--ink); }
+.word .t { white-space: nowrap; font-size: 1.5rem; font-weight: 700; color: var(--ink); }
 .words.wide .emoji { font-size: 5rem; }
 .syl-label { margin: 6px 0 0; }
 .words.syls { margin: 8px 0 18px; }
@@ -233,8 +233,8 @@ h3 { font-size: 1.05rem; margin: 16px 0 6px; }
   .screen.teacher .class-board { grid-area: board; }
   .screen.teacher .codebox { grid-area: code; margin: 8px 0; }
   .screen.teacher .check { grid-area: miss; }
-  .screen.teacher .words.wide { flex-wrap: nowrap; }
-  .screen.teacher .word { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
+  .screen.teacher .words.wide { flex-wrap: wrap; }
+  .screen.teacher .word { flex: 1 1 0; min-width: min-content; padding: 6px 8px; }
   /* Parents: progress on the left, code and saving on the right */
   .screen.parent { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
   .screen.parent .card { margin-top: 0; }
@@ -311,8 +311,8 @@ table.sheet tr.stale td { color: var(--soft); }
 .pcell.goal.on { border-style: solid; background: var(--sun); }
 
 /* startpic: pictures to tap */
-.picgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; max-width: 560px; margin: 8px auto; }
-.pic-btn { min-height: 104px; min-width: 104px; padding: 6px; border-radius: 22px; border: 3px solid var(--line); background: var(--card); box-shadow: 0 5px 0 var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.picgrid { display: flex; flex-wrap: wrap; gap: 10px; max-width: 560px; margin: 8px auto; }
+.pic-btn { flex: 1 1 130px; min-height: 104px; min-width: min-content; padding: 6px; border-radius: 22px; border: 3px solid var(--line); background: var(--card); box-shadow: 0 5px 0 var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .pic-btn .emoji.sm { font-size: 3rem; line-height: 1.1; }
 .pic-btn .pic-word { min-height: 1.4em; font-size: 1.1rem; font-weight: 700; }
 .pic-btn .pic-word b { color: var(--accent); }
@@ -503,7 +503,7 @@ table.sheet tr.stale td { color: var(--soft); }
 .mt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; margin: 10px auto; }
 .mt-col { display: flex; flex-direction: column; gap: 10px; }
 .mt-head { margin: 0 0 2px; font-size: 0.9rem; font-weight: 700; color: var(--soft); }
-.mt-btn { min-height: 64px; min-width: 0; padding: 6px 8px; font-size: 1.35rem; overflow-wrap: anywhere; }
+.mt-btn { min-height: 64px; min-width: min-content; padding: 6px 8px; font-size: clamp(12.5px, 4.6vw, 1.35rem); }
 .mt-btn.sel { background: #cfd2ff; border-color: var(--primary); transform: translateY(-3px); }
 .mt-btn.right { background: var(--sun); border-color: #e0a800; }
 .mn-opt { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.4rem; }
@@ -564,7 +564,8 @@ table.sheet tr.stale td { color: var(--soft); }
 .picgrid { width: 100%; flex: 1; align-content: stretch; }
 .yg-startpic .msg { font-size: clamp(1.35rem, 3.2vh, 1.8rem); }
 .picgrid .card-pic { max-width: 100%; }
-.pic-btn .pic-word { overflow-wrap: anywhere; font-size: clamp(1.15rem, 3vh, 1.65rem); }
+.pic-btn .pic-word { white-space: nowrap; font-size: clamp(12.5px, 4vw, 1.25rem); }
+.pic-word .en { white-space: normal; }
 .pgrid { --cell: min(calc((100vw - 44px) / var(--cols, 5)), 11vh, 104px); }
 .pcell { font-size: calc(var(--cell) * .65); }
 .yg-hidden .scene-wrap { width: min(100%, 64vh); margin: 6px auto; }
