@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Russian alphabet: pick a teacher and a look</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="games/games.css">
+</head>
+<body>
+  <nav aria-label="Sections">
+    <a href="#teachers">1 Teachers</a>
+    <a href="#looks">2 Looks</a>
+    <a href="#games">3 Games</a>
+    <a href="#wording">4 Wording</a>
+  </nav>
+  <main>
+    <section id="teachers">
+      <h2>1. Pick one teacher</h2>
+      <p>Press a button to see the pose and hear the line. Press it again to stop. The same voice, a woman, speaks for all three teachers.</p>
+      <div class="cast" id="cast"></div>
+    </section>
+
+    <section id="looks">
+      <h2>2. Pick one look</h2>
+      <p>Three screens in each look: the home path, one game, and the reward. The switch below puts your teacher into all of them.</p>
+      <div id="lookSwitch"></div>
+      <div id="lookList"></div>
+    </section>
+
+    <section id="games">
+      <h2>3. Try the games</h2>
+      <p>The teacher beside the game points, cheers or says to try again. The game itself makes the sound.</p>
+      <div id="gameSwitch"></div>
+      <div class="gamearea">
+        <div class="gameteacher" id="gameTeacher"></div>
+        <div id="gameHost"></div>
+      </div>
+    </section>
+
+    <section id="wording">
+      <h2>4. Check the wording</h2>
+      <p>These are draft lines for the teacher to say. Please read them and note anything that sounds wrong. The app has not changed yet, and the sound clips on this page still say the old lines.</p>
+      <div id="wordingTables"></div>
+      <h3>Please check these</h3>
+      <ul class="checklist" id="checkList"></ul>
+    </section>
+  </main>
+
+  <script src="js/wording-data.js"></script>
+  <script src="js/teachers.js"></script>
+  <script src="js/looks.js"></script>
+  <script src="games/data.js"></script>
+  <script src="games/logic.js"></script>
+  <script src="games/games.js"></script>
+  <script src="js/page.js"></script>
+</body>
+</html>

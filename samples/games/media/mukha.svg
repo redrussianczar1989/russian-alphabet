@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Муха">
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(66 96) rotate(-55)"><ellipse cx="0" cy="0" rx="15" ry="42" fill="#cfe3ff" stroke="#1f2347" stroke-width="5"/></g><g transform="translate(134 96) rotate(55)"><ellipse cx="0" cy="0" rx="15" ry="42" fill="#cfe3ff" stroke="#1f2347" stroke-width="5"/></g><path d="M82 124 L52 150 M84 136 L66 172 M118 124 L148 150 M116 136 L134 172" fill="none" stroke="#1f2347" stroke-width="5"/><ellipse cx="100" cy="116" rx="28" ry="38" fill="#4b5593" stroke="#1f2347" stroke-width="6"/><path d="M76 108 Q100 118 124 108 M74 126 Q100 136 126 126" fill="none" stroke="#cfe3ff" stroke-width="3.5"/><circle cx="100" cy="70" r="20" fill="#4b5593" stroke="#1f2347" stroke-width="6"/><circle cx="88" cy="66" r="10" fill="#ff6556" stroke="#1f2347" stroke-width="4"/><circle cx="112" cy="66" r="10" fill="#ff6556" stroke="#1f2347" stroke-width="4"/><circle cx="85" cy="62" r="3" fill="#ffffff"/><circle cx="109" cy="62" r="3" fill="#ffffff"/>
+</g>
+</svg>
