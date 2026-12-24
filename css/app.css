@@ -525,6 +525,15 @@ table.sheet tr.stale td { color: var(--soft); }
 .pweek h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--soft); }
 .pnodes { display: flex; flex-wrap: wrap; gap: 10px; }
 .pnode { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; border: 4px solid var(--line); background: #fff; font-size: 1.6rem; font-weight: 700; }
+.pnode.letter { flex-direction: column; gap: 3px; padding: 0; }
+.node-group { display: grid; justify-items: center; align-content: start; gap: 2px; }
+.node-group > small { font-size: .65rem; }
+.level-pips { display: flex; }
+.level-pip { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--ink); padding: 3px 2px; font-size: 14px; }
+.level-pip:disabled { opacity: .45; }
+.build-key-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 4px auto; }
+.build-keyboard .build-key-row { flex-wrap: nowrap; }
+.build-keyboard .letter, .build-tiles .letter { flex: 0 1 44px; min-width: 0; min-height: 44px; padding: 3px; font-size: 1.25rem; }
 .pnode.review { border-radius: 16px; }
 .pnode .pl { line-height: 1; }
 .pnode.done { border-color: #3cb878; background: #eafaf1; }
@@ -551,6 +560,9 @@ table.sheet tr.stale td { color: var(--soft); }
 .play, .play > :is(.yg, .trace-screen) {
   display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-evenly; align-items: center;
 }
+.guided-note { max-width: 960px; margin: 8px auto; padding: 0 16px; text-align: center; }
+.parent .print-area ul { width: fit-content; margin-inline: auto; text-align: start; }
+.screen.parent .print-area li .tr { vertical-align: top; }
 .play { padding-bottom: 12px; }
 .play > :is(.yg, .trace-screen, .options), .og-body { width: 100%; }
 .play .next-slot { min-height: 0; }
@@ -561,7 +573,8 @@ table.sheet tr.stale td { color: var(--soft); }
 .card-pic { font-size: clamp(52px, 9vh, 90px); }
 .puzzle-pic { width: 5rem; height: 5rem; font-size: 4rem; }
 .pcell.goal .pic { width: 80%; height: 80%; }
-.picgrid { width: 100%; flex: 1; align-content: stretch; }
+.picgrid { width: 100%; justify-content: center; align-content: center; }
+.picgrid .pic-btn { max-width: 180px; }
 .yg-startpic .msg { font-size: clamp(1.35rem, 3.2vh, 1.8rem); }
 .picgrid .card-pic { max-width: 100%; }
 .pic-btn .pic-word { white-space: nowrap; font-size: clamp(12.5px, 4vw, 1.25rem); }

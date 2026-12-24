@@ -364,6 +364,14 @@
   }
  ],
  "syllables": [],
+ "starter_syllables": [
+  {"id": "au", "text": "АУ", "say": "ау", "clip": "syl_au", "parts": ["a", "u"], "type": "vv"},
+  {"id": "ua", "text": "УА", "say": "уа", "clip": "syl_ua", "parts": ["u", "a"], "type": "vv"},
+  {"id": "ao", "text": "АО", "say": "ао", "clip": "syl_ao", "parts": ["a", "o"], "type": "vv"},
+  {"id": "oa", "text": "ОА", "say": "оа", "clip": "syl_oa", "parts": ["o", "a"], "type": "vv"},
+  {"id": "uo", "text": "УО", "say": "уо", "clip": "syl_uo", "parts": ["u", "o"], "type": "vv"},
+  {"id": "ou", "text": "ОУ", "say": "оу", "clip": "syl_ou", "parts": ["o", "u"], "type": "vv"}
+ ],
  "categories": [
   "animal",
   "person",

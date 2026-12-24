@@ -94,8 +94,27 @@ export function weekMinutes(slot, monday) {
 }
 
 export function unitState(slot, id) {
-  if (!slot.units[id]) slot.units[id] = { seen: false, known: false, rings: {}, write: { stage: 0, goodRun: 0, missRun: 0 } };
-  return slot.units[id];
+  if (!slot.units[id]) slot.units[id] = { seen: false, known: false, rings: {}, passedWrite: false, write: { stage: 0, goodRun: 0, missRun: 0 } };
+  const state = slot.units[id];
+  if (state.passedWrite == null) {
+    state.passedWrite = !!(state.write?.goodRun || state.write?.stage || state.rings?.write?.length);
+  }
+  return state;
+}
+
+// Last ten first-try answers per letter. Old slots acquire the history on first use.
+export function recordAnswers(slot, uid, answers) {
+  if (!uid || !answers.length) return;
+  const state = unitState(slot, uid);
+  state.answers = [...(state.answers || []), ...answers].slice(-10);
+}
+
+export function difficulty(slot, uid) {
+  const answers = slot.units[uid]?.answers || [];
+  if (!answers.length) return "normal";
+  const rate = answers.filter(Boolean).length / answers.length;
+  if (rate < 0.6) return "easy";
+  return answers.length === 10 && rate > 0.85 ? "hard" : "normal";
 }
 
 // ----- save to a file / load from a file (stays on the device) -----

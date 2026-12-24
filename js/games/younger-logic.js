@@ -28,6 +28,16 @@ export function differentLetters(course, ids, target) {
   return ids.filter((id) => id !== target.id && !isLookalike(course.unitById[id], target));
 }
 
+// Prefer learned letters, then fill the remaining choices from the course.
+export function letterChoices(course, targetId, learned, count) {
+  const targetSound = course.unitById[targetId].sound;
+  const other = id => id !== targetId && (!targetSound || course.unitById[id].sound !== targetSound);
+  const known = shuffle(learned.filter(other));
+  const more = Object.keys(course.unitById).filter(id => other(id) && !learned.includes(id));
+  const options = [...known, ...shuffle(more)].slice(0, Math.max(3, count) - 1);
+  return shuffle([targetId, ...options]);
+}
+
 // ---------------------------------------------------------------- Y1 path
 export const PATH_COLS = 5;
 export const PATH_ROWS = 6;
@@ -142,6 +152,11 @@ export function pickStartPics({ course, targetId, learnedIds: learned, unlockedI
   const tier2 = wordsOf(unlocked).filter((w) => !have.has(w.id));
   const total = randInt(6, 8, rand);
   const others = [...shuffle(tier1, rand), ...shuffle(tier2, rand)].slice(0, Math.max(0, total - t));
+  if (!others.length) {
+    const fallback = (course.all_words || course.words).filter(w =>
+      clear(w) && w.first !== targetId && !w.text.startsWith(target.lower) && !emoji.has(w.emoji));
+    others.push(...shuffle(fallback, rand).slice(0, total - t));
+  }
   const items = shuffle([...chosen.map((w) => ({ wordId: w.id, isTarget: true })), ...others.map((w) => ({ wordId: w.id, isTarget: false }))], rand);
   return { items, targets: t };
 }

@@ -1,10 +1,11 @@
 // Ties the course, the games, the review schedule and the stored progress together.
 import { collectStar } from "./celebrate.js";
 import * as sch from "./schedule.js";
-import { unitState } from "./store.js";
+import { unitState, difficulty, recordAnswers } from "./store.js";
 import { unlockedUnitIds, openView } from "./course.js";
 import { addRingDay, dayKey, ringSegments } from "./score.js";
 import { recordMiss } from "./path-logic.js";
+import * as hearbuild from "./games/hearbuild.js";
 import * as hear from "./games/hear.js";
 import * as trace from "./games/trace.js";
 import * as picture from "./games/picture.js";
@@ -30,7 +31,7 @@ import { boardReady } from "./games/board-logic.js";
 import { olderQueue } from "./games/older-logic.js";
 import { useAudio, instruct } from "./phrases.js";
 
-export const GAME_MODS = { hear, write: trace, pic: picture, syl: syllables, say: sayit, blend, path, startpic, wheel, hidden, spell, stream, swap, missing, sort, code, arrows, board, match, mean };
+export const GAME_MODS = { hearbuild, hear, write: trace, pic: picture, syl: syllables, say: sayit, blend, path, startpic, wheel, hidden, spell, stream, swap, missing, sort, code, arrows, board, match, mean };
 // The four younger games: played once after each new letter's card, and in free play. Never scored, no review card.
 export const YOUNGER_IDS = ["path", "startpic", "wheel", "hidden"];
 // The seven older games (reading games for the moderate class): text and emoji only, words from the moderate course.
@@ -100,6 +101,31 @@ export function buildItems(app) {
   return items;
 }
 
+// Review cards use stable word ids on both tracks, alongside the original beginner cards.
+function wordCards(course, units) {
+  const words = translateWords(course, units);
+  return words.length < 2 ? [] : words.map(w => ({
+    key: "mean:" + w.id, game: "mean", wid: w.id, uid: w.first, unit: course.unitById[w.first].order,
+  }));
+}
+
+export function reviewItems(app, course = playCourse(app), units = unlockedIds(app)) {
+  const words = wordCards(course, units);
+  const translated = new Set(words.map(item => item.wid));
+  for (const w of hearbuild.buildWords(course, units)) {
+    if (translated.has(w.id)) continue;
+    const uid = w.first || w.parts[0];
+    words.push({ key: "build:" + w.id, game: "hearbuild", wid: w.id, uid, unit: course.unitById[uid].order });
+  }
+  if (course.track === "moderate") return words;
+  const original = buildItems(app).filter(item => {
+    if (item.uid) return units.includes(item.uid);
+    const entry = item.sid ? course.sylById[item.sid] : course.readById[item.rid];
+    return entry.parts.every(uid => units.includes(uid));
+  });
+  return [...original, ...words];
+}
+
 // What free play can offer for a game. say, blend and the younger games have no schedule, so they get their own items.
 export function freeItems(app, game) {
   if (game === "board") return boardReady({ course: playCourse(app), unlockedIds: unlockedIds(app), unlockedSyls: unlockedSyls(app), strong: (id) => strong(app, id) }) ? [{ key: "board", game }] : [];
@@ -122,11 +148,17 @@ export function freeItems(app, game) {
 }
 
 // units: play with only these letters' words (the guided path); weak: word ids to ask about first (week review).
-export function makeCtx(app, stage, { single = false, free = false, units = null, weak = [] } = {}) {
+export function makeCtx(app, stage, { single = false, free = false, units = null, weak = [], course = playCourse(app), mode, focus, reviewWord } = {}) {
   useAudio(app.audio); // the spoken phrases use the same shared player
   return {
     app,
-    course: playCourse(app),
+    course,
+    difficulty: mode,
+    answer: (uid, ok) => { if (!free) recordAnswers(app.slot, uid || focus, [ok]); },
+    wordAnswer(word, ok) {
+      if (!free) recordAnswers(app.slot, word.first || focus, [ok]);
+      if (reviewWord) reviewWord(word.id, ok);
+    },
     audio: app.audio,
     stage,
     single,
@@ -134,9 +166,9 @@ export function makeCtx(app, stage, { single = false, free = false, units = null
     unlockedIds: units || unlockedIds(app),
     weak,
     miss: (wordId) => recordMiss(app.slot, wordId),
-    unlockedSyls: unlockedSyls(app),
-    unlockedReading: unlockedReading(app),
-    optionCount: app.device.unlockedWeek <= 1 ? 2 : 3,
+    unlockedSyls: units ? course.syllables.filter(s => s.parts.every(id => units.includes(id))) : unlockedSyls(app),
+    unlockedReading: unlockedReading(app).filter(r => !units || r.parts.every(id => units.includes(id))),
+    optionCount: mode === "easy" ? 2 : mode === "hard" ? 4 : mode === "normal" ? 3 : app.device.unlockedWeek <= 1 ? 2 : 3,
     unitState: (id) => unitState(app.slot, id),
     strong: (id) => strong(app, id),
     card: (key) => app.slot.cards[key],
@@ -145,9 +177,28 @@ export function makeCtx(app, stage, { single = false, free = false, units = null
 
 // Plays one item and returns the game's result: {rating, ok, ...}
 export async function playItem(app, stage, item, opts) {
-  const ctx = makeCtx(app, stage, opts);
+  const focus = item.uid || opts?.focus;
+  const mode = opts?.mode || (focus && difficulty(app.slot, focus));
+  const ctx = makeCtx(app, stage, { ...opts, focus, mode });
+  if (item.game === "write") {
+    const state = unitState(app.slot, focus);
+    ctx.difficulty = trace.traceMode(mode, opts?.writeActivity, state.passedWrite);
+  }
   instruct(item.game); // the game's spoken instruction, once; the game's own clips wait behind it
   const result = await GAME_MODS[item.game].run(ctx, item);
+  if (stage.isConnected && !opts?.free && item.game === "write" && result.stats?.good) {
+    unitState(app.slot, focus).passedWrite = true;
+  }
+  if (stage.isConnected && !opts?.free && result.rating && !item.wid) {
+    const owners = item.sid ? ctx.course.sylById[item.sid].parts :
+      item.rid ? app.course.readById[item.rid].parts : [focus];
+    for (const uid of new Set(owners)) ctx.answer(uid, result.ok);
+  }
+  if (stage.isConnected && item.game === "hearbuild") {
+    const word = ctx.course.wordById[item.wid] || ctx.course.readById[item.wid];
+    ctx.wordAnswer(word, result.ok);
+    if (word.first && focus !== word.first) ctx.answer(focus, result.ok);
+  }
   if (stage.isConnected && !opts?.free && !opts?.single && !result.skipped &&
       !["hear", "write", "pic", "syl", "board"].includes(item.game)) await collectStar(app);
   return result;
@@ -158,7 +209,7 @@ export function applyResult(app, item, result, now = new Date()) {
   const slot = app.slot;
   const key = item.key;
   slot.cards[key] = sch.review(slot.cards[key] || sch.newCard(key, now), result.rating, now);
-  if (result.rating === "good" || result.rating === "hard") {
+  if (!item.wid && (result.rating === "good" || result.rating === "hard")) {
     const day = dayKey(now);
     const owners = item.rid ? app.course.readById[item.rid].parts : item.game === "syl" ? app.course.sylById[item.sid].parts : [item.uid];
     for (const id of owners) {

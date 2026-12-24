@@ -37,6 +37,7 @@ export async function run(ctx) {
         clear();
         for (const x of [b, other]) { x.classList.add("right"); x.disabled = true; }
         good(b);
+        ctx.wordAnswer?.(word, !misses.has(word.id));
         locked++;
         put(ui.count, "stream.count", { n: locked, m: total });
         put(ui.msg, "match.pair", { r: word.text, e: word.en });

@@ -6,7 +6,7 @@ import { getSound } from "./store.js";
 
 // game id -> its instruction. "write" picks i_trace or i_memory inside the trace game.
 export const INSTRUCTION = {
-  code: "i_code", hear: ["i_listen", "i_hear"], pic: ["i_look", "i_pic"], syl: "i_syl", say: "i_say", blend: "i_blend", path: "i_path", startpic: "i_startpic",
+  hearbuild: "i_listen", code: "i_code", hear: ["i_listen", "i_hear"], pic: ["i_look", "i_pic"], syl: "i_syl", say: "i_say", blend: "i_blend", path: "i_path", startpic: "i_startpic",
   wheel: "i_wheel", hidden: "i_hidden", spell: "i_spell", stream: "i_stream", swap: "i_swap", missing: "i_missing",
   sort: "i_sort", arrows: "i_arrows", board: "i_board", match: "i_match", mean: "i_mean",
 };

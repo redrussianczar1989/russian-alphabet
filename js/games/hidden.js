@@ -57,6 +57,7 @@ export async function run(ctx, item) {
     const showCount = () => put(count, "hidden.count", { n: found, m: N });
     showCount();
     const armHint = () => {
+      if (ctx.difficulty === "hard") return;
       if (hint) clearTimeout(hint);
       hint = setTimeout(() => {
         if (over) return;

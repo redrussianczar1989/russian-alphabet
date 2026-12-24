@@ -1,7 +1,7 @@
 // Hand written service worker. Keeps our own files so the app works offline.
 // It touches only this site's own files and never makes a request to anyone else.
 // To ship a change: bump VERSION so phones fetch the new files.
-const VERSION = "rsa-2026-12-18-h";
+const VERSION = "rsa-2026-12-24-a";
 // Clips that are not recorded yet are named in the course file (audio_pending); the app never asks for them,
 // so they are not listed here. When a recording is added: put the file in audio/, list it here, and remove
 // its id from audio_pending in courses/russian-alphabet.json.
@@ -38,6 +38,7 @@ const ASSETS = [
   "js/screens/teacher-sheet.js",
   "js/screens/review.js",
   "js/games/hear.js",
+  "js/games/hearbuild.js",
   "js/games/trace.js",
   "js/games/picture.js",
   "js/games/syllables.js",

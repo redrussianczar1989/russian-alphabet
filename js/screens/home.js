@@ -1,19 +1,16 @@
 import { h, installCardWanted, installEnv } from "../util.js";
 import { ring, bigButton, starsRow } from "../ui.js";
 import { unitState, AVATARS } from "../store.js";
-import { buildQueue } from "../schedule.js";
-import { buildItems, freeItems, pendingPlacement, gamesFor } from "../engine.js";
+import { freeItems, pendingPlacement, gamesFor } from "../engine.js";
 import { tr, trText, trPrimary } from "../strings.js";
 import { computeStreak, dayKey, ringSegments, weekKey, addDaysKey } from "../score.js";
-import { buildPath, nodeStates, nextNode, pathStatus, pathState, lessonsToday, goalFill, GOAL_DEFAULT } from "../path-logic.js";
+import { buildPath, nodeStates, nextNode, pathStatus, pathState, levelsDone, minutesToday, goalFill, GOAL_DEFAULT } from "../path-logic.js";
 
 export function render(app) {
   const { root, course, slot, device } = app;
   const today = dayKey(new Date());
   const locked = device.unlockedWeek < 1;
-  const items = buildItems(app);
   const moderate = course.track === "moderate";
-  const waiting = locked ? 0 : buildQueue(items, slot.cards, new Date()).length;
   const streak = computeStreak(slot.days, device.noClass, today);
 
   // top
@@ -39,9 +36,10 @@ export function render(app) {
   const states = nodeStates(nodes, p.done, device.unlockedWeek);
   const next = nextNode(nodes, p.done, device.unlockedWeek);
   const status = pathStatus(nodes, p.done, device.unlockedWeek);
-  const goal = device.goal || GOAL_DEFAULT;
-  const doneToday = lessonsToday(slot, today);
-  const fill = Math.round(goalFill(doneToday, goal) * 100);
+  const goal = GOAL_DEFAULT;
+  const minutes = minutesToday(slot, today);
+  const doneToday = Math.floor(minutes);
+  const fill = Math.floor(goalFill(minutes, goal) * 100);
   const goalRing = h("div", { class: "goalring" + (fill >= 100 ? " full" : ""), role: "img", "aria-label": trText(fill >= 100 ? "home.goalDone" : "home.goal", { n: doneToday, m: goal }) });
   goalRing.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gr-back" cx="50" cy="50" r="42"/><circle class="gr-fill" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="' + fill + " " + (100 - fill) + '" transform="rotate(-90 50 50)"/></svg>';
   goalRing.append(h("span", { class: "gr-in" }, fill >= 100 ? "✓" : doneToday + "/" + goal));
@@ -52,12 +50,15 @@ export function render(app) {
     main = h("div", { class: "lockbox" }, h("p", { class: "msg" }, tr("home.locked")));
   } else {
     const check = pendingPlacement(app);
-    const subKey = next ? (next.type === "review" ? "home.nextReview" : "home.nextLetter") : status === "finished" ? "home.allDone" : "home.waitWeek";
+    const subKey = next ? (next.type === "challenge" ? "levels.challenge" : next.type === "review" ? "home.nextReview" : "home.nextLetter") : status === "finished" ? "home.allDone" : "home.waitWeek";
     const L = next && next.type === "lesson" ? course.unitById[next.uid].upper : "";
     main = h("div", { class: "playbox" },
       h("div", { class: "goalrow" }, goalRing, h("p", { class: "legend" }, tr(fill >= 100 ? "home.goalDone" : "home.goal", { n: doneToday, m: goal }))),
-      next ? bigButton([tr("home.play"), " ▶"], () => app.go("guided"), "play-go") : null,
-      h("p", { class: "sub" }, tr(subKey, { L, n: next ? next.week : 0 })),
+      next ? bigButton([tr("home.play"), " ▶"], () => app.go("guided", { id: next.id }), "play-go") : null,
+      h("p", { class: "sub" }, tr(subKey, { L, n: next ? next.week : 0 }),
+        L ? [" · ", tr("level." + Math.min(5, levelsDone(next, p.done) + 1))] : null),
+      nodes.some(n => n.type === "lesson" && p.done.includes(n.id)) ?
+        bigButton(tr("levels.practice"), () => app.go("guided", { practice: true }), "ghost") : null,
       check ? bigButton(tr("home.check"), () => app.go("placement"), "ghost") : null,
     );
   }
@@ -66,16 +67,30 @@ export function render(app) {
   const pathView = h("section", { class: "pathview" }, h("h2", {}, tr("path.title")),
     course.weeks.map((w, wi) => {
       const open = device.unlockedWeek >= wi + 1;
-      const hasLockedLesson = states.some((st, i) => st === "locked" && nodes[i].week === wi + 1);
       const hint = open ? "home.afterLesson" : "home.afterWeek";
       return h("div", { class: "pweek" + (open ? "" : " shut") },
-        h("h3", {}, tr("path.week", { n: wi + 1 }), hasLockedLesson ? [" 🔒 ", tr(hint, { n: wi + 1 })] : null),
+        h("h3", {}, tr("path.week", { n: wi + 1 }), !open ? [" 🔒 ", tr(hint, { n: wi + 1 })] : null),
         h("div", { class: "pnodes" }, nodes.map((n, i) => ({ n, i })).filter((x) => x.n.week === wi + 1).map(({ n, i }) => {
           const st = states[i];
-          const label = n.type === "review" ? "★" : course.unitById[n.uid].upper;
-          const aria = trText(n.type === "review" ? "path.review" : "home.letter", { L: label }) + ", " + trText("pstate." + st) + (st === "locked" ? ", " + trText(hint, { n: wi + 1 }) : "");
-          const mark = st === "done" ? h("span", { class: "pmark" }, "✓") : st === "locked" ? h("span", { class: "pmark" }, "🔒") : null;
-          return h("span", { class: "pnode " + st + (n.type === "review" ? " review" : ""), role: "img", "aria-label": aria }, h("span", { class: "pl" }, label), mark);
+          const letter = n.type === "lesson";
+          const count = letter ? levelsDone(n, p.done) : 0;
+          const label = letter ? course.unitById[n.uid].upper : n.type === "review" ? "★" : "◆";
+          const name = letter ? trText("home.letter", { L: label }) :
+            trText(n.type === "review" ? "path.review" : "levels.challenge");
+          const progress = letter ? trText("levels.count", { n: count }) : trText("pstate." + st);
+          const aria = [name, progress, st === "locked" ? trText(n.type === "challenge" && open ? "levels.unlock" : hint, { n: wi + 1 }) : ""].filter(Boolean).join(", ");
+          const button = h("button", { type: "button", class: "pnode " + st + (letter ? " letter" : " review"),
+            disabled: st === "locked", "aria-label": aria, title: aria,
+            onclick: () => app.go("guided", { id: n.id }) }, h("span", { class: "pl" }, label));
+          if (!letter) return h("div", { class: "node-group" }, button, h("small", {}, tr(n.type === "review" ? "path.review" : "levels.challenge")));
+          const pips = Array.from({ length: 5 }, (_, j) => {
+            const level = j + 1;
+            const off = st === "locked" || level > count + 1;
+            const text = name + ", " + trText("level." + level) + ", " + trText("pstate." + (off ? "locked" : level <= count ? "done" : "current"));
+            return h("button", { type: "button", class: "level-pip", disabled: off,
+              "aria-label": text, title: text, onclick: () => app.go("guided", { id: n.id, level }) }, level <= count ? "●" : "○");
+          });
+          return h("div", { class: "node-group" }, button, h("div", { class: "level-pips" }, pips));
         })));
     }));
 

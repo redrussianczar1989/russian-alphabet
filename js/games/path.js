@@ -1,7 +1,6 @@
 // Game "path" (younger): a grid of letter circles. Only the target letter makes the way from the start
 // circle to the picture: tap the next circle to fill it. A wrong tap shakes and shows a red X.
-// Not scored: it makes no review card and no rating. Letters other than the target are only ones the
-// child has already met, or plain shapes.
+// Guided lessons tally each path step for stars. Free play does not save a rating.
 // Feedback: a right step shows a check mark and a chime, a wrong tap an X and a low tone; no voice after an answer.
 // The opening prompt sound and the replay when a filled circle is tapped stay.
 import { h, shuffle } from "../util.js";
@@ -9,6 +8,11 @@ import { wordPic, nextButton, wobble, enLine } from "../ui.js";
 import { good, bad, finished } from "../feedback.js";
 import { tr, trText, put } from "../strings.js";
 import { learnedIds, differentLetters, makePathPuzzle } from "./younger-logic.js";
+
+export function pathScore(total, wrongSteps) {
+  const lost = new Set(wrongSteps).size;
+  return { right: Math.max(0, total - lost), total };
+}
 
 export async function run(ctx, item) {
   const { course, audio, stage } = ctx;
@@ -37,6 +41,7 @@ export async function run(ctx, item) {
 
   return new Promise((resolve) => {
     let at = 0; // index in the path of the last filled circle
+    const wrongSteps = new Set();
     let over = false;
     const finish = async () => {
       over = true;
@@ -44,7 +49,7 @@ export async function run(ctx, item) {
         msg.append(enLine(word));
       finished(ctx);
       await nextButton(slot);
-      resolve({ ok: true });
+      resolve({ ok: true, ...pathScore(pz.path.length - 1, wrongSteps) });
     };
     onTap = (i) => {
       if (over) return;
@@ -60,6 +65,7 @@ export async function run(ctx, item) {
         return;
       }
       wobble(els[i]);
+      wrongSteps.add(at + 1);
       put(msg, "path.no", { L: pair });
       bad(els[i]);
     };

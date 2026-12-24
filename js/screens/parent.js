@@ -4,7 +4,7 @@ import { h, installCardWanted, installEnv } from "../util.js";
 import { topbar, bigButton, ring, langPicker, soundPicker, englishPicker } from "../ui.js";
 import { unitState, exportAll, importAll, deleteSlot, AVATARS, storageBlocked, getStudentId, setStudentId } from "../store.js";
 import { applyId } from "./id.js";
-import { normalizeId } from "../path-logic.js";
+import { normalizeId, minutesToday } from "../path-logic.js";
 import { isShaky } from "../schedule.js";
 import { computeStreak, dayKey, ringSegments, weekKey, addDaysKey } from "../score.js";
 import { unlockedIds } from "../engine.js";
@@ -17,7 +17,9 @@ function shakyLetters(app) {
   for (const [key, card] of Object.entries(app.slot.cards)) {
     if (!isShaky(card, now)) continue;
     const [game, id] = key.split(":");
-    if (game === "syl" && id.startsWith("rw_")) ((app.course.readById || {})[id.slice(3)] || { parts: [] }).parts.forEach((p) => out.add(p));
+    if (game === "build" && app.course.readById[id]) app.course.readById[id].parts.forEach(p => out.add(p));
+    else if ((game === "mean" || game === "build") && app.course.wordById[id]) out.add(app.course.wordById[id].first);
+    else if (game === "syl" && id.startsWith("rw_")) ((app.course.readById || {})[id.slice(3)] || { parts: [] }).parts.forEach((p) => out.add(p));
     else if (game === "syl") (app.course.sylById[id] || { parts: [] }).parts.forEach((p) => out.add(p));
     else out.add(id);
   }
@@ -81,6 +83,11 @@ export function render(app, params = {}) {
       h("div", { class: "print-area" },
         h("h2", {}, AVATARS[slot.avatar] + " ", tr("parent.progress")),
         h("h3", {}, tr("parent.days")), days,
+        h("h3", {}, tr("levels.lastWeek")),
+        h("ul", {}, Array.from({ length: 7 }, (_, i) => {
+          const date = addDaysKey(today, i - 6);
+          return h("li", {}, tr("levels.dayMinutes", { date, n: Math.floor(minutesToday(slot, date)) }));
+        })),
         h("p", {}, tr("parent.streak", { n: streak.streak, b: streak.best })),
         h("h3", {}, tr("parent.letters")), letters,
         h("h3", {}, tr("parent.shaky")),

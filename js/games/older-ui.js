@@ -26,6 +26,7 @@ export async function playRounds(ctx, game, puzzles, playOne) {
     ui.body.replaceChildren();
     ui.slot.replaceChildren();
     const correct = await playOne(puzzles[i], ui);
+    if (puzzles[i].word) ctx.wordAnswer?.(puzzles[i].word, correct);
     if (correct) right++;
     await afterAnswer(ui.slot, correct);
     if (!ctx.stage.isConnected) break;

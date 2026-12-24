@@ -170,7 +170,7 @@ export function swapRound(course, n = ROUND, rand = Math.random) {
 
 // ---------------------------------------------------------------- missing
 // A word with one letter left out. The two wrong letters never make a course word and never are the right letter.
-export function missingPuzzle(course, word, rand = Math.random) {
+export function missingPuzzle(course, word, rand = Math.random, choices = 3) {
   const chars = [...word.text];
   const index = Math.floor(rand() * chars.length);
   const answer = chars[index];
@@ -179,12 +179,12 @@ export function missingPuzzle(course, word, rand = Math.random) {
     const c = chars.slice(); c[index] = ch;
     return !real.has(c.join("")) && !(index === 0 && /[ьъы]/.test(ch));
   };
-  const wrong = shuffle(letterPool(course).filter((ch) => ch !== answer && fits(ch)), rand).slice(0, 2);
+  const wrong = shuffle(letterPool(course).filter((ch) => ch !== answer && fits(ch)), rand).slice(0, choices - 1);
   return { word, index, answer, options: shuffle([answer, ...wrong], rand) };
 }
 
-export function missingRound(course, n = ROUND, rand = Math.random) {
-  return pickWords(course, n, rand).map((w) => missingPuzzle(course, w, rand));
+export function missingRound(course, n = ROUND, rand = Math.random, choices = 3) {
+  return pickWords(course, n, rand).map((w) => missingPuzzle(course, w, rand, choices));
 }
 
 // ---------------------------------------------------------------- sort

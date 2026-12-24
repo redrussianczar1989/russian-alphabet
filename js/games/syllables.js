@@ -15,7 +15,7 @@ export async function run(ctx, item) {
   const pool = (rw ? ctx.unlockedReading : ctx.unlockedSyls).filter((s) => s.id !== syl.id);
 
   // Part 1, not scored.
-  await new Promise((resolve) => {
+  if (ctx.difficulty !== "hard") await new Promise((resolve) => {
     stage.replaceChildren(
       h("p", { class: "msg" }, tr("syl.read")),
       h("div", { class: "syl-big" + (rw ? " word-big" : "") }, shown),
@@ -25,7 +25,7 @@ export async function run(ctx, item) {
   });
 
   // Part 2, scored.
-  const n = Math.min(3, pool.length + 1);
+  const n = Math.min(ctx.optionCount || 3, pool.length + 1);
   const opts = shuffle([syl, ...shuffle(pool).slice(0, n - 1)]);
   const msg = h("p", { class: "msg" }, tr("syl.listen"));
   const row = h("div", { class: "options" });
@@ -55,7 +55,7 @@ export async function run(ctx, item) {
       bad(cards.get(s.id));
       cards.get(s.id).classList.add("wrong");
       cards.get(s.id).disabled = true;
-      if (ctx.single || tries >= 2) {
+      if (ctx.single || ctx.difficulty === "hard" || tries >= 2) {
         put(msg, "syl.this", { t: syl.text });
         audio.seq([s.clip, syl.clip]);
         return end("again", false);

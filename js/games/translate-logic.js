@@ -40,7 +40,7 @@ export function pairsRound(words, n = PAIRS, rand = Math.random, weak = []) {
 
 // What does it mean?: n rounds. Each has the word and OPTIONS meanings (the right one among them, in a mixed place).
 // A word comes round again only after the others (when there are fewer words than rounds), never twice in a row.
-export function meanRounds(words, n = ROUNDS, rand = Math.random, weak = []) {
+export function meanRounds(words, n = ROUNDS, rand = Math.random, weak = [], options = OPTIONS) {
   const out = [];
   // the weak words (given in order) are asked first, the rest follow in a mixed order
   const first = weak.map((id) => words.find((w) => w.id === id)).filter(Boolean);
@@ -53,7 +53,7 @@ export function meanRounds(words, n = ROUNDS, rand = Math.random, weak = []) {
     }
     const word = bag.shift();
     last = word;
-    const others = shuffle(words.filter((w) => w !== word && w.en !== word.en), rand).slice(0, OPTIONS - 1);
+    const others = shuffle(words.filter((w) => w !== word && w.en !== word.en), rand).slice(0, options - 1);
     out.push({ word, options: shuffle([word, ...others], rand) });
   }
   return out;

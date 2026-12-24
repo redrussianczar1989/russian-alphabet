@@ -1,4 +1,4 @@
-// Game b: hear the sound, then write the letter. The guide fades in 4 stages (solid, dotted, start dot, nothing).
+// Game b: hear the sound, then trace a solid or dotted guide, or write from memory.
 // Writing uses signature_pad (vendor/signature_pad). Scoring: score.js scoreTrace on a 48 x 48 grid.
 import { finished } from "../feedback.js";
 import { say as sayPhrase } from "../phrases.js";
@@ -73,16 +73,21 @@ function drawGuide(gctx, ch, size, stage, start) {
   gctx.fill();
 }
 
+export function traceMode(mode, activity, passedWrite) {
+  const allowHardWrite = activity === 5 || activity === "practice" || activity === "challenge";
+  return mode === "hard" && !(allowHardWrite && passedWrite) ? "normal" : mode;
+}
+
 export async function run(ctx, item) {
   const { course, audio, stage: area } = ctx;
   const u = course.unitById[item.uid];
   const us = ctx.unitState(u.id);
   const upperTurn = ((ctx.card(item.key) || {}).reps || 0) % 2 === 0;
   const ch = upperTurn ? u.upper : u.lower;
-  const level = us.write.stage;
+  const level = ctx.difficulty === "hard" ? 3 : ctx.difficulty === "easy" ? 0 : Math.min(us.write.stage, 1);
 
   sayPhrase(level >= 3 ? "i_memory" : "i_trace"); // Write it: trace, or from memory
-  const msg = h("p", { class: "msg" }, tr(level >= 3 ? "trace.memory" : level === 2 ? "trace.dot" : "trace.finger"));
+  const msg = h("p", { class: "msg" }, tr(level >= 3 ? "trace.unaided" : "trace.finger"));
   const which = h("p", { class: "which" }, h("span", { class: upperTurn ? "pick" : "dim" }, u.upper), " ", h("span", { class: upperTurn ? "dim" : "pick" }, u.lower));
   const wrap = h("div", { class: "pad-wrap" });
   const guide = h("canvas", { class: "guide" });
@@ -91,7 +96,7 @@ export async function run(ctx, item) {
   const result = h("div", { class: "result" });
   const buttons = h("div", { class: "row" });
   const slot = h("div", { class: "next-slot" });
-  area.replaceChildren(h("div", { class: "trace-screen" }, h("div", { class: "prompt" }, speaker(() => audio.play(u.sound)), which), msg, wrap, buttons, result, slot));
+  area.replaceChildren(h("div", { class: "trace-screen" }, h("div", { class: "prompt" }, speaker(() => audio.play(u.sound || "snd_" + u.id)), which), msg, wrap, buttons, result, slot));
 
   // The box is sized by CSS (min of width, 440 px and a share of the window height); read it back for the canvases.
   const size = Math.round(wrap.clientWidth) || 240;
@@ -108,7 +113,7 @@ export async function run(ctx, item) {
   while ((last + 1) < (row + 1) * GRID && mg[last + 1]) last++;
   const column = ((first % GRID) + (last % GRID)) / 2;
   const start = { x: (column + 0.5) * size / GRID, y: (row + 0.5) * size / GRID };
-  drawGuide(guide.getContext("2d"), ch, size, level, start);
+  if (ctx.difficulty !== "hard") drawGuide(guide.getContext("2d"), ch, size, level, start);
   const pad = new window.SignaturePad(inkc, { minWidth: 7, maxWidth: 13, penColor: "#1f2347", throttle: 8 });
 
   return new Promise((resolve) => {
@@ -127,7 +132,7 @@ export async function run(ctx, item) {
           length += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
         }
       }
-      sc.good = sc.good && nearDot && sc.coverage >= 0.76 && sc.outside <= 0.22 && length <= size * 5;
+      sc.good = sc.good && (ctx.difficulty === "hard" || nearDot) && sc.coverage >= 0.76 && sc.outside <= 0.22 && length <= size * 5;
       if (!ctx.free) us.write = updateStage(us.write, sc.good); // free play never changes the stored stage
       const snapshot = pad.toDataURL();
       const show = (ok) => {
@@ -141,7 +146,7 @@ export async function run(ctx, item) {
       };
       if (sc.good) {
         put(msg, "trace.nice", { L: ch });
-        audio.play(u.sound);
+        audio.play(u.sound || "snd_" + u.id);
         show(true);
         buttons.remove();
         finished(ctx);
@@ -153,7 +158,7 @@ export async function run(ctx, item) {
         pad.clear();
       } else {
         put(msg, "trace.later");
-        audio.play(u.sound);
+        audio.play(u.sound || "snd_" + u.id);
         show(false);
         buttons.remove();
         finished(ctx);
@@ -161,6 +166,6 @@ export async function run(ctx, item) {
       }
     }, "next");
     buttons.append(clearBtn, doneBtn);
-    setTimeout(() => audio.play(u.sound), 250);
+    setTimeout(() => audio.play(u.sound || "snd_" + u.id), 250);
   });
 }

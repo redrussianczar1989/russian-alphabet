@@ -8,7 +8,7 @@ import { missingRound } from "./older-logic.js";
 import { playRounds } from "./older-ui.js";
 
 export async function run(ctx) {
-  const puzzles = missingRound(ctx.course);
+  const puzzles = missingRound(ctx.course, undefined, Math.random, ctx.optionCount);
   const last = puzzles[puzzles.length - 1];
   return playRounds(ctx, "missing", puzzles, (pz, ui) => new Promise((resolve) => {
     let wrongs = 0;
@@ -22,7 +22,7 @@ export async function run(ctx) {
       opts.append(b);
       return b;
     });
-    ui.body.append(wordPic(pz.word, "puzzle-pic"), enLine(pz.word), boxes, opts);
+    ui.body.append(...(ctx.difficulty === "hard" ? [] : [wordPic(pz.word, "puzzle-pic"), enLine(pz.word)]), boxes, opts);
     const tap = (ch, b) => {
       if (over) return;
       if (ch !== pz.answer) { wrongs++; b.classList.add("wrong"); b.disabled = true; wobble(b); bad(b); put(ui.msg, "older.no"); return; }

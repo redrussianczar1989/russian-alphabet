@@ -2,6 +2,7 @@
 import { good, bad, finished } from "../feedback.js";
 import { h, shuffle } from "../util.js";
 import { wordPic, letterCard, afterAnswer, enLine } from "../ui.js";
+import { letterChoices } from "./younger-logic.js";
 import { ratingFromTries } from "../score.js";
 import { tr, trText, put } from "../strings.js";
 
@@ -21,12 +22,10 @@ export async function run(ctx, item) {
   const word = shuffle(fresh.length ? fresh : words)[0];
   us.lastWord = word.id;
 
-  const others = shuffle(ctx.unlockedIds.filter((id) => id !== target.id));
-  const n = Math.min(ctx.optionCount, others.length + 1);
-  const ids = shuffle([target.id, ...others.slice(0, n - 1)]);
+  const ids = letterChoices(course, target.id, ctx.unlockedIds, ctx.optionCount);
 
   const msg = h("p", { class: "msg" }, tr("pic.prompt"));
-  const pic = h("button", { class: "emoji", type: "button", "aria-label": trText("pic.hear"), onclick: () => audio.play(word.clip) }, wordPic(word));
+  const pic = h("button", { class: "emoji", type: "button", "aria-label": trText("pic.hear"), onclick: () => audio.play(word.clip) }, ctx.difficulty === "hard" ? "🔊" : wordPic(word));
   const wordLine = h("p", { class: "wordline" });
   const row = h("div", { class: "options" });
   const slot = h("div", { class: "next-slot" });
@@ -60,7 +59,7 @@ export async function run(ctx, item) {
       bad(cards.get(u.id));
       cards.get(u.id).classList.add("wrong");
       cards.get(u.id).disabled = true;
-      if (ctx.single || tries >= 2) {
+      if (ctx.single || ctx.difficulty === "hard" || tries >= 2) {
         put(msg, "pic.starts", { w: word.text, L: target.upper });
         audio.seq([word.clip, target.sound]);
         return end("again", false);

@@ -7,6 +7,11 @@ import { wordPic, nextButton, wobble, enLine } from "../ui.js";
 import { tr, trText, put } from "../strings.js";
 import { learnedIds, pickStartPics } from "./younger-logic.js";
 
+export function startpicScore(total, wrongPictures) {
+  const lost = new Set(wrongPictures).size;
+  return { right: Math.max(0, total - lost), total };
+}
+
 export async function run(ctx, item) {
   const { course, audio, stage } = ctx;
   const target = course.unitById[item.uid];
@@ -22,6 +27,7 @@ export async function run(ctx, item) {
 
   return new Promise((resolve) => {
     let found = 0;
+    const wrongPictures = new Set();
     let over = false;
     const showCount = () => put(count, "startpic.count", { n: found, m: pick.targets });
     showCount();
@@ -30,7 +36,7 @@ export async function run(ctx, item) {
       put(msg, "startpic.done");
       finished(ctx);
       await nextButton(slot);
-      resolve({ ok: true });
+      resolve({ ok: true, ...startpicScore(pick.targets, wrongPictures) });
     };
     for (const it of pick.items) {
       const word = course.wordById[it.wordId];
@@ -39,7 +45,7 @@ export async function run(ctx, item) {
       b.addEventListener("click", () => {
         if (over) return;
         audio.play(word.clip);
-        if (!it.isTarget) { wobble(b); bad(b); put(msg, "startpic.no", { L: pair }); return; }
+        if (!it.isTarget) { wrongPictures.add(it.wordId); wobble(b); bad(b); put(msg, "startpic.no", { L: pair }); return; }
         if (b.classList.contains("found")) return;
         b.classList.add("found");
         good(b);

@@ -1,8 +1,7 @@
-// The guided path: pure logic (no page, no storage). A path is the course in book order: for each week, one node per
-// letter lesson, then one week-review node. A week is open only once the teacher's code has opened it (device.unlockedWeek).
+// Book-order lessons, weekly reviews and replayable challenges. The teacher code sets the last open week.
 import { addDaysKey } from "./score.js";
 
-export const GOAL_DEFAULT = 1; // lessons a day that fill the goal ring
+export const GOAL_DEFAULT = 30; // minutes per day
 
 // ----- student ID: B01-B20 (beginner class) or M01-M20 (moderate class). No name, kept on this device only -----
 export const ID_RE = /^([BM])(0[1-9]|1[0-9]|20)$/;
@@ -23,6 +22,7 @@ export function buildPath(course) {
   course.weeks.forEach((w, i) => {
     for (const uid of w.units) nodes.push({ id: lessonId(uid), type: "lesson", week: i + 1, uid });
     nodes.push({ id: reviewId(w.id), type: "review", week: i + 1, weekId: w.id });
+    nodes.push({ id: "c:" + w.id, type: "challenge", week: i + 1, weekId: w.id });
   });
   return nodes;
 }
@@ -47,26 +47,48 @@ export function pathState(slot) {
   return p;
 }
 
-// "done" | "current" | "locked". Only one node is current: the first one not done, if its week is open.
-// Anything after it, or in a week that is not open yet, is locked.
+// The original lesson id still represents Meet on every existing device.
+export const levelId = (node, level) => level === 1 ? node.id : node.id + "/" + level;
+export function levelsDone(node, done) {
+  let count = 0;
+  while (count < 5 && done.includes(levelId(node, count + 1))) count++;
+  return count;
+}
+
+export function levelOpen(node, done, level) {
+  return Number.isInteger(level) && level >= 1 && level <= Math.min(5, levelsDone(node, done) + 1);
+}
+
 export function nodeStates(nodes, done, unlockedWeek) {
-  const have = new Set(done);
-  let cur = -1;
-  for (let i = 0; i < nodes.length; i++) if (!have.has(nodes[i].id)) { cur = i; break; }
-  return nodes.map((n, i) => (have.has(n.id) ? "done" : i === cur && n.week <= unlockedWeek ? "current" : "locked"));
+  const next = nextNode(nodes, done, unlockedWeek);
+  return nodes.map(node => {
+    if (node.week > unlockedWeek) return "locked";
+    if (done.includes(node.id)) return "done";
+    return node === next ? "current" : "locked";
+  });
 }
 
-// The node Play runs next, or null (path finished, or the next week still waits for its teacher code).
 export function nextNode(nodes, done, unlockedWeek) {
-  const st = nodeStates(nodes, done, unlockedWeek);
-  const i = st.indexOf("current");
-  return i < 0 ? null : nodes[i];
+  for (const week of new Set(nodes.map(node => node.week))) {
+    if (week > unlockedWeek) break;
+    const group = nodes.filter(node => node.week === week);
+    for (let level = 1; level <= 5; level++) {
+      const lesson = group.find(node => node.type === "lesson" && !done.includes(levelId(node, level)));
+      if (lesson) return lesson;
+    }
+    const activity = group.find(node => node.type !== "lesson" && !done.includes(node.id));
+    if (activity) return activity;
+  }
+  return null;
 }
 
-// Why Play has no node: "finished" (every node done) or "wait" (the next week is not open).
 export function pathStatus(nodes, done, unlockedWeek) {
   if (nextNode(nodes, done, unlockedWeek)) return "go";
-  return nodes.every((n) => done.includes(n.id)) ? "finished" : "wait";
+  return nodes.every(n => done.includes(n.id)) ? "finished" : "wait";
+}
+
+export function minutesToday(slot, today) {
+  return (slot.secs?.[today] || 0) / 60;
 }
 
 // ----- weak words (week review) -----
@@ -124,9 +146,13 @@ export function milestoneRank(keys) {
 }
 
 // Marks a node done and returns the milestone keys that are new (and remembers them as celebrated).
-export function completeNode(slot, nodes, node, today) {
+export const levelPassed = (level, stars) => level < 5 || stars >= 3;
+
+export function completeNode(slot, nodes, node, today, level = 1, stars = 0) {
   const p = pathState(slot);
-  if (!p.done.includes(node.id)) p.done.push(node.id);
+  if (node.type === "lesson" && (!levelOpen(node, p.done, level) || !levelPassed(level, stars))) return [];
+  const id = levelId(node, level);
+  if (!p.done.includes(id)) p.done.push(id);
   p.lessons[today] = (p.lessons[today] || 0) + 1;
   if (!slot.days.includes(today)) slot.days.push(today);
   const fresh = newMilestones(nodes, p, slot.days, today);

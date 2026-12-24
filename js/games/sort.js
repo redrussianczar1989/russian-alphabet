@@ -37,6 +37,7 @@ export async function run(ctx) {
       chipOf.get(w.id).classList.add("done");
       lists[cat].append(h("span", { class: "og-in" }, wordPic(w), " ", w.text, enLine(w)));
       good(binEls[cat]);
+      ctx.wordAnswer?.(w, !wrongFor.has(w.id));
       placed++;
       if (!wrongFor.has(w.id)) right++;
       count(placed);

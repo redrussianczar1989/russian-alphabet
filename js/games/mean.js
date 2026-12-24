@@ -7,9 +7,9 @@ import { put } from "../strings.js";
 import { playRounds, sayWord } from "./older-ui.js";
 import { translateWords, meanRounds } from "./translate-logic.js";
 
-export async function run(ctx) {
+export async function run(ctx, item = {}) {
   const words = translateWords(ctx.course, ctx.unlockedIds);
-  const rounds = meanRounds(words, undefined, Math.random, ctx.weak || []);
+  const rounds = meanRounds(words, item.wid ? 1 : undefined, Math.random, item.wid ? [item.wid] : ctx.weak || [], ctx.optionCount);
   const last = rounds[rounds.length - 1];
   return playRounds(ctx, "mean", rounds, (rd, ui) => new Promise((resolve) => {
     let wrongs = 0;
@@ -17,7 +17,7 @@ export async function run(ctx) {
     put(ui.msg, "mean.prompt");
     const opts = h("div", { class: "og-opts" });
     const btns = rd.options.map((o) => {
-      const b = h("button", { class: "og-opt mn-opt", type: "button", onclick: () => tap(o, b) }, wordPic(o), h("span", {}, o.en));
+      const b = h("button", { class: "og-opt mn-opt", type: "button", onclick: () => tap(o, b) }, ctx.difficulty === "hard" ? null : wordPic(o), h("span", {}, o.en));
       opts.append(b);
       return b;
     });

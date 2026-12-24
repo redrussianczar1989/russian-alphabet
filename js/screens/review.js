@@ -7,12 +7,16 @@ import { h } from "../util.js";
 import { wordPic, topbar, bigButton, enLine } from "../ui.js";
 import { addSeconds } from "../store.js";
 import { buildQueue, review, newCard } from "../schedule.js";
-import { buildItems } from "../engine.js";
+import { reviewItems } from "../engine.js";
 import { dayKey } from "../score.js";
 import { tr } from "../strings.js";
 
 // What to show for one scheduled item, and which clip is the model.
 export function cardFace(course, item) {
+  if (item.wid) {
+    const w = course.wordById[item.wid] || course.readById[item.wid];
+    return { node: h("div", {}, w.emoji ? wordPic(w, "card-pic") : null, h("p", { class: "wordline" }, w.text, enLine(w))), clip: w.clip };
+  }
   if (item.rid) {
     const r = course.readById[item.rid];
     return { node: h("div", { class: "syl-big word-big" }, r.pieces.join("-")), clip: r.clip };
@@ -39,7 +43,7 @@ export async function render(app) {
   useAudio(app.audio);
   say("m_review");
 
-  const queue = buildQueue(buildItems(app), slot.cards, new Date());
+  const queue = buildQueue(reviewItems(app), slot.cards, new Date());
   if (!queue.length) {
     stage.replaceChildren(
       h("p", { class: "big-emoji" }, "🌤️"),
