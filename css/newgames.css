@@ -1,0 +1,198 @@
+.ng {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 46rem;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(8px, 2vw, 22px);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+}
+.ng h2 { margin: 0; font-size: clamp(1.15rem, 4vw, 1.6rem); }
+.ng .ng-status { min-height: 2.5em; margin: .4rem 0; }
+.ng button:where(:not(.big)) { min-height: 44px; min-width: 44px; font: inherit; color: inherit; }
+.ng button:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+.ng .ng-replay {
+  padding: .35em 1em;
+  margin-bottom: .6rem;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 3px var(--ink);
+  font-weight: 700;
+}
+.ng .ng-balloons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 220px;
+}
+.ng .ng-balloon {
+  position: relative;
+  flex: 0 1 24%;
+  max-width: 112px;
+  padding: 0;
+  border: 0;
+  border-radius: 45%;
+  background: transparent;
+  animation: ng-float 2.8s ease-in-out infinite;
+}
+.ng .ng-balloon:nth-child(even) { animation-delay: -.8s; }
+.ng .ng-balloon-art, .ng .ng-balloon svg, .ng .ng-engine svg { display: block; width: 100%; }
+.ng .ng-skin { fill: var(--sun); stroke: var(--ink); stroke-width: 3px; }
+.ng .ng-balloon:nth-child(4n + 2) .ng-skin { fill: color-mix(in srgb, var(--primary) 25%, var(--card)); }
+.ng .ng-balloon:nth-child(4n + 3) .ng-skin { fill: color-mix(in srgb, var(--accent) 35%, var(--card)); }
+.ng .ng-balloon:nth-child(4n) .ng-skin { fill: #93e08b; }
+.ng .ng-string, .ng .ng-shine { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-width: 2.5px; }
+.ng .ng-shine { stroke: var(--card); stroke-width: 6px; }
+.ng .ng-balloon-letter {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(1.35rem, 7cqw, 2.6rem);
+  line-height: 1;
+  font-weight: 850;
+}
+.ng .ng-balloon.shake { animation: ng-wobble 350ms ease; }
+.ng .ng-balloon.ng-popped { animation: ng-pop 390ms forwards; }
+
+.ng .ng-memory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 2cqw, 12px);
+  max-width: 36rem;
+  margin: 0 auto;
+}
+@container (min-width: 500px) {
+  .ng .ng-memory { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.ng .ng-card {
+  height: clamp(80px, 25cqw, 120px);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  perspective: 700px;
+}
+.ng .ng-flipper {
+  display: block;
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 280ms ease;
+}
+.ng .ng-card.ng-open .ng-flipper { transform: rotateY(180deg); }
+.ng .ng-back, .ng .ng-front {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  backface-visibility: hidden;
+  font-weight: 800;
+}
+.ng .ng-back {
+  color: var(--card);
+  background: var(--primary-dark);
+  box-shadow: inset 0 0 0 4px var(--line);
+  font-size: 2.2rem;
+}
+.ng .ng-front { background: var(--bg); transform: rotateY(180deg); overflow-wrap: anywhere; }
+.ng .ng-word { font-size: clamp(.85rem, 4cqw, 1.4rem); }
+.ng .ng-letter { font-size: clamp(1.7rem, 9cqw, 2.8rem); }
+.ng .ng-matched .ng-front { border: 4px double var(--ink); background: var(--sun); }
+.ng .pic.ng-picture { display: grid; place-items: center; width: 100%; max-width: 78px; height: 60px; object-fit: contain; font-size: 2rem; }
+
+.ng .ng-scenery {
+  overflow: hidden;
+  padding: 4px 4px 6px;
+  border: 2px solid var(--ink);
+  border-bottom: 7px double var(--ink);
+  border-radius: 16px;
+  background: var(--bg);
+}
+.ng .ng-track { display: flex; align-items: flex-end; justify-content: center; gap: clamp(2px, 1cqw, 8px); }
+.ng .ng-engine { flex: 0 1 20%; max-width: 100px; min-width: 0; }
+.ng .ng-steam, .ng .ng-window { fill: var(--card); }
+.ng .ng-brass { fill: var(--sun); }
+.ng .ng-boiler { fill: var(--primary); }
+.ng .ng-cab { fill: var(--accent); }
+.ng .ng-slot, .ng .ng-wagon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 9px 9px 5px 5px;
+  background: var(--sun);
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+.ng .ng-track > .ng-slot, .ng .ng-track > .ng-wagon {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 90px;
+  min-height: 42px;
+  margin-bottom: 10px;
+  font-size: clamp(.78rem, 3.8cqw, 1.35rem);
+}
+.ng .ng-slot { border-style: dashed; background: var(--card); }
+.ng .ng-wagon::before, .ng .ng-wagon::after {
+  position: absolute;
+  bottom: -11px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--ink);
+  content: "";
+}
+.ng .ng-wagon::before { left: 9%; }
+.ng .ng-wagon::after { right: 9%; }
+.ng .ng-track.ng-moving { animation: ng-depart 850ms ease-in 600ms forwards; }
+.ng .ng-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 8px; padding: 16px 0; }
+.ng .ng-choices .ng-wagon { min-width: 52px; min-height: 48px; padding: 4px 8px; font-size: 1.1rem; }
+.ng .ng-choices .ng-wagon:nth-child(even) { background: var(--bg); }
+.ng .ng-choices .ng-wagon:disabled { visibility: hidden; }
+.ng .ng-reveal { min-height: 72px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; }
+
+@keyframes ng-float { 50% { transform: translateY(-6px); } }
+@keyframes ng-wobble { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes ng-pop { 45% { transform: scale(1.1); } 100% { transform: scale(.3); opacity: 0; } }
+@keyframes ng-depart { to { transform: translateX(-112%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ng *, .ng *::before, .ng *::after { animation: none !important; transition: none !important; }
+  .ng .ng-popped { opacity: .35; }
+}
+
+/* Word games: build a picture's word, find a written word, the four-piece puzzle. */
+.wg { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.wg .og-opts { width: 100%; margin: 0 auto; }
+.wg .og-opt { min-height: 62px; padding: 4px 18px; }
+.wg .first { color: var(--accent); }
+.wg-pic { border: 0; background: none; padding: 0; cursor: pointer; }
+.wg-pic .pic { width: 8.5rem; height: 8.5rem; font-size: 6.5rem; }
+.wg-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.wg-slot, .wg-tile { box-sizing: border-box; min-width: 54px; height: 64px; padding: 0 10px; border-radius: 16px; font: inherit; font-size: 2rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.wg-slot { border: 3px dashed var(--line); color: rgba(31, 35, 71, 0.3); }
+.wg-slot.now { border-color: #e0a800; }
+.wg-slot.done { border-style: solid; background: var(--sun); color: var(--ink, #1f2347); }
+.wg-tile { min-width: 64px; height: 68px; border: 3px solid var(--line); background: var(--card); box-shadow: 0 5px 0 var(--line); color: inherit; cursor: pointer; }
+.wg-tile:disabled { visibility: hidden; }
+.wg-puzzle { display: grid; grid-template-columns: 132px 132px; gap: 6px; }
+.wg-puzzle.whole { gap: 0; }
+.wg-piece { width: 132px; height: 132px; padding: 0; border: 3px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; cursor: pointer; }
+.wg-piece.pick { border-color: #e0a800; box-shadow: 0 0 0 4px var(--sun); }
+.wg-puzzle.whole .wg-piece { border-color: transparent; border-radius: 0; }
+.wg-cut { position: relative; display: block; width: 126px; height: 126px; overflow: hidden; pointer-events: none; }
+.wg-cut .pic { position: absolute; left: 0; top: 0; width: 252px; height: 252px; max-width: none; font-size: 200px; line-height: 252px; text-align: center; }
+.wg-cut1 .pic, .wg-cut3 .pic { left: -126px; }
+.wg-cut2 .pic, .wg-cut3 .pic { top: -126px; }
+.next-up { font-weight: 700; }

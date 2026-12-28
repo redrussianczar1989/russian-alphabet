@@ -16,7 +16,7 @@ export async function run(ctx, item) {
   const { course, audio, stage } = ctx;
   const target = course.unitById[item.uid];
   const learned = learnedIds(ctx.unlockedIds, ctx.unitState, target.id, ctx.free);
-  const pick = pickStartPics({ course, targetId: target.id, learnedIds: learned, unlockedIds: ctx.unlockedIds });
+  const pick = item.board || pickStartPics({ course, targetId: target.id, learnedIds: learned, unlockedIds: ctx.unlockedIds });
   const pair = target.upper + " " + target.lower;
 
   const msg = h("p", { class: "msg", role: "status" }, tr("startpic.prompt", { L: pair }));
@@ -57,6 +57,6 @@ export async function run(ctx, item) {
       });
       grid.append(b);
     }
-    setTimeout(() => { if (!over && found === 0) audio.play(target.sound); }, 250);
+    setTimeout(() => { if (!over && found === 0 && stage.isConnected) audio.play(target.sound); }, 250);
   });
 }

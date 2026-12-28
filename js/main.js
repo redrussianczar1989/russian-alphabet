@@ -18,14 +18,16 @@ import * as idscreen from "./screens/id.js";
 import { tr } from "./strings.js";
 
 // A new service worker takes over by itself. Reload once so the page runs on one version of the files, never a mix.
+// It waits until the child is on Home, so a lesson is never cut off.
 // Skipped on the very first install (no worker was in charge before) and guarded so it can never loop.
+let screen = "";
+let update = false;
 if ("serviceWorker" in navigator) {
   const hadController = !!navigator.serviceWorker.controller;
-  let reloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadController || reloaded) return;
-    reloaded = true;
-    location.reload();
+    if (!hadController || update) return;
+    update = true;
+    if (!screen || screen === "home") location.reload();
   });
 }
 
@@ -47,6 +49,9 @@ const app = {
     const fns = app.leaving.splice(0);
     for (const fn of fns) { try { fn(); } catch (e) { /* keep going */ } }
     app.view++;
+    screen = name;
+    if (update && name === "home") return location.reload();
+    if (name !== "session") delete document.documentElement.dataset.world; // home and lessons set their own world; free play keeps the chosen one
     window.scrollTo(0, 0);
     if (name === "gate") {
       const to = params.to;

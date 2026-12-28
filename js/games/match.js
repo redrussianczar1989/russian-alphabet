@@ -7,9 +7,9 @@ import { tr, put } from "../strings.js";
 import { shell, sayWord, tally } from "./older-ui.js";
 import { translateWords, pairsRound } from "./translate-logic.js";
 
-export async function run(ctx) {
+export async function run(ctx, item = {}) {
   const words = translateWords(ctx.course, ctx.unlockedIds);
-  const round = pairsRound(words, undefined, Math.random, ctx.weak || []);
+  const round = item.board || pairsRound(words, undefined, Math.random, ctx.weak || []);
   const ui = shell(ctx, "match");
   put(ui.msg, "match.prompt");
   return new Promise((resolve) => {

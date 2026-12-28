@@ -1,0 +1,53 @@
+/* Three worlds: colour sets and map layout. Art is dark only in space; text backgrounds stay light.
+   data-world changes colours only. Scenery and shapes appear only where the map, world opening or reward
+   add their own classes, so nothing sits behind the letters in a game or lesson. */
+[data-world="train"] {
+  --bg: #e4f2ff; --card: #fffaf0; --ink: #1f2347; --soft: #454b7a; --line: #bcd6ee;
+  --primary: #b8342a; --primary-dark: #8a241d; --accent: #1b5a9e; --sun: #ffc93c;
+  --world-sky: #dff1ff; --world-ground: #8cc39d;
+}
+[data-world="river"] {
+  --bg: #ddf2f6; --card: #fffdf4; --ink: #17304a; --soft: #3f5a70; --line: #b7dcea;
+  --primary: #0d6673; --primary-dark: #084850; --accent: #a03a22; --sun: #ffd05a;
+  --world-sky: #dcf2fa; --world-ground: #aed39d;
+}
+[data-world="space"] {
+  --bg: #eeecff; --card: #fffdfa; --ink: #1f2347; --soft: #4c4f80; --line: #cfcbf0;
+  --primary: #4b3fb5; --primary-dark: #332a86; --accent: #a8327a; --sun: #ffc93c;
+  --world-sky: #1b1f4a; --world-ground: #2b3069;
+}
+/* the play button's lower edge is a fixed red in app.css */
+[data-world] .big.play-go { box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 70%, #000); }
+
+/* a part of a page that takes its own world's colours */
+.world-scope { background: var(--bg); color: var(--ink); padding: 8px 0; }
+
+/* art frames */
+.world-banner { height: clamp(110px, 27vw, 220px); margin: 8px 0; border-radius: 22px; overflow: hidden; background: var(--world-sky); border-bottom: 8px solid var(--world-ground); }
+.world-banner > svg, .world-preview > svg { display: block; width: 100%; height: 100%; }
+.world-preview { position: relative; width: 240px; max-width: 100%; aspect-ratio: 2 / 1; margin: 8px auto; border-radius: 18px; overflow: hidden; background: var(--world-sky); }
+.world-preview.shut > svg { opacity: 0.45; filter: grayscale(0.7); }
+.world-lock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 2.2rem; background: var(--card); border-radius: 50%; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+.world-reward { max-width: 640px; margin: 8px auto; border-radius: 22px; overflow: hidden; }
+.world-reward > svg { display: block; width: 100%; height: auto; }
+.level-icon { width: 44px; height: 44px; flex: none; }
+
+/* tabs and map */
+.world-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0; }
+.world-tab { min-width: 88px; min-height: 48px; padding: 6px 14px; border-radius: 16px; border: 3px solid var(--line); border-bottom-width: 5px; background: var(--card); color: var(--ink); font-weight: 700; }
+.world-tab[aria-pressed="true"] { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+.world-tab.shut { border-style: dashed; color: var(--soft); }
+.world-tab.shut[aria-pressed="true"] { background: var(--card); border-color: var(--primary); }
+.world-map { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 10px; margin: 8px 0; }
+.world-week { flex: 1 1 260px; min-width: 0; max-width: 100%; background: var(--card); border: 3px solid var(--line); border-radius: 20px; padding: 8px 10px 12px; }
+.world-week.shut { border-style: dashed; }
+.world-week h3 { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; font-size: 0.95rem; color: var(--soft); }
+.week-art { width: 64px; height: 48px; flex: none; }
+.world-week.shut .week-art { opacity: 0.45; filter: grayscale(0.7); }
+.world-week .pnodes { justify-content: center; }
+
+/* a map button that wears the world's shape: add .world-node to .pnode (map only) */
+.pnode.world-node, .pnode.world-node.done, .pnode.world-node.current, .pnode.world-node.locked { width: 70px; height: 62px; flex: none; padding: 0; border: 0; border-radius: 18px; background: transparent; }
+.world-node > .node-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.world-node > .pl { position: relative; z-index: 1; color: var(--ink); }
+.world-node.locked > .pl { color: var(--soft); }

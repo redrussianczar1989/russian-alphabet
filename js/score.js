@@ -118,7 +118,7 @@ export function starsFor(firstTryRight, total) {
   return 1;
 }
 
-export const GAMES = ["hear", "write", "pic", "syl"];
+export const GAMES = ["hear", "pic", "syl"];
 
 // A ring segment fills when that game was answered right on 2 different days. Segments never empty.
 export function addRingDay(days, key) {

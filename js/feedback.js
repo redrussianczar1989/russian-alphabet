@@ -145,6 +145,7 @@ export function bad(el) {
 // The per-answer praise of the last answer is dropped so the two never run together. Sounds off: no applause and no phrase;
 // the course's own praise clip (ui_yes) plays as before. The clip is dropped when the player has already left the game screen.
 export function finished(ctx, applauseDelay = 0.45) {
+  if (ctx && ctx.more) return; // more rounds of this activity follow: the applause waits for the last one
   const on = isSoundOn();
   if (on) { playApplause(applauseDelay); dropPraise(); }
   const clip = ctx && ctx.course && ctx.course.ui_clips && ctx.course.ui_clips.yes;

@@ -68,6 +68,6 @@ export async function run(ctx, item) {
       cards.set(s.id, c);
       row.append(c);
     }
-    setTimeout(() => { if (!over) audio.play(syl.clip); }, 250);
+    setTimeout(() => { if (!over && stage.isConnected) audio.play(syl.clip); }, 250);
   });
 }

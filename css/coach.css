@@ -1,0 +1,33 @@
+/* The teacher (js/coach.js). Every class starts with coach. */
+.coach { display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; vertical-align: bottom; }
+.coach svg { display: block; flex: none; max-width: 100%; height: auto; }
+.coach-bubble { position: relative; box-sizing: border-box; max-width: min(280px, 100%); margin: 0 0 12px; padding: 8px 14px; border: 3px solid #1f2347; border-radius: 20px; background: #fff; color: #1f2347; font-size: 1.1rem; font-weight: 700; line-height: 1.3; text-align: center; overflow-wrap: break-word; }
+.coach-bubble[hidden] { display: none; }
+.coach-bubble::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 15px; height: 15px; margin-left: -8px; background: #fff; border-right: 3px solid #1f2347; border-bottom: 3px solid #1f2347; transform: rotate(45deg); }
+
+.coach-m, .coach-happy { display: none; }
+.coach[data-mouth="0"] .coach-m0, .coach[data-mouth="1"] .coach-m1, .coach[data-mouth="2"] .coach-m2, .coach[data-mouth="3"] .coach-m3, .coach[data-mouth="4"] .coach-m4, .coach[data-mouth="5"] .coach-m5 { display: inline; }
+.coach[data-mood="cheer"] .coach-eyes { display: none; }
+.coach[data-mood="cheer"] .coach-happy { display: inline; }
+.coach[data-mood="cheer"] .coach-brows { transform: translateY(-6px); }
+.coach[data-mood="listen"] .coach-brows, .coach[data-mood="think"] .coach-brows { transform: translateY(-4px); }
+.coach[data-mood="think"] .coach-iris { transform: translateY(-3px); }
+.coach-tilt, .coach-sway { transform-origin: 220px 232px; }
+.coach[data-mood="listen"] .coach-tilt, .coach[data-mood="point"] .coach-tilt { transform: rotate(4deg); }
+.coach[data-mood="think"] .coach-tilt { transform: rotate(3deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .coach-tilt, .coach-brows { transition: transform .3s; }
+  .coach-breath { animation: coach-breathe 3.6s ease-in-out infinite; }
+  .coach-sway { animation: coach-sway 5.2s ease-in-out infinite; }
+  .coach-talking .coach-sway { animation: coach-nod .9s ease-in-out infinite; }
+  .coach-eye { transform-box: fill-box; transform-origin: center; animation: coach-blink 4.4s infinite; }
+  .coach[data-mood="cheer"] .coach-jump { animation: coach-jump .9s ease-out 2; }
+  .coach[data-mood="hello"] .coach-hand-r { transform-origin: 0 0; animation: coach-wave .7s ease-in-out .3s 4; }
+}
+@keyframes coach-breathe { 50% { transform: translateY(-3px); } }
+@keyframes coach-sway { 30% { transform: rotate(1.2deg); } 70% { transform: rotate(-1.2deg); } }
+@keyframes coach-nod { 50% { transform: rotate(1.8deg) translateY(2px); } }
+@keyframes coach-jump { 30% { transform: translateY(-14px); } 60% { transform: translateY(0); } }
+@keyframes coach-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes coach-wave { 25% { transform: rotate(-14deg); } 75% { transform: rotate(12deg); } }

@@ -86,7 +86,7 @@ export async function run(ctx, item) {
   const ch = upperTurn ? u.upper : u.lower;
   const level = ctx.difficulty === "hard" ? 3 : ctx.difficulty === "easy" ? 0 : Math.min(us.write.stage, 1);
 
-  sayPhrase(level >= 3 ? "i_memory" : "i_trace"); // Write it: trace, or from memory
+  sayPhrase([ctx.lead, level >= 3 ? "i_memory" : "i_trace"].filter(Boolean)); // lead: her line would be cut off otherwise // Write it: trace, or from memory
   const msg = h("p", { class: "msg" }, tr(level >= 3 ? "trace.unaided" : "trace.finger"));
   const which = h("p", { class: "which" }, h("span", { class: upperTurn ? "pick" : "dim" }, u.upper), " ", h("span", { class: upperTurn ? "dim" : "pick" }, u.lower));
   const wrap = h("div", { class: "pad-wrap" });

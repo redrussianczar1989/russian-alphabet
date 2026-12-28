@@ -72,6 +72,6 @@ export async function run(ctx, item) {
       if (e.key === "ArrowLeft") { pos = Math.max(0, pos - 0.1); draw(); e.preventDefault(); }
     });
     draw();
-    setTimeout(() => { if (!arrived) audio.seq([from.sound]); }, 250);
+    setTimeout(() => { if (!arrived && stage.isConnected) audio.seq([from.sound]); }, 250);
   });
 }

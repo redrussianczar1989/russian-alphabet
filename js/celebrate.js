@@ -43,7 +43,9 @@ export function collectStar(app, label = "") {
 }
 
 // Draws the animation over the page. Resolves when it ends or the child taps it. label is the headline text.
-export function celebrate(label, host = document.body) {
+// art: an SVG string from world-art.js, shown under the headline for a new world; it stays up longer.
+export function celebrate(label, host = document.body, art = "") {
+  const ms = art ? DURATION * 2 : DURATION;
   return new Promise((resolve) => {
     const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
     const box = document.createElement("div");
@@ -55,6 +57,13 @@ export function celebrate(label, host = document.body) {
     msg.className = "celebrate-msg";
     msg.textContent = label;
     box.append(cv, msg);
+    if (art) {
+      box.classList.add("opening");
+      const pic = document.createElement("div");
+      pic.className = "world-banner";
+      pic.innerHTML = art;
+      box.append(pic);
+    }
     host.append(box);
     const w = (cv.width = box.clientWidth || window.innerWidth);
     const hg = (cv.height = box.clientHeight || window.innerHeight);
@@ -82,10 +91,10 @@ export function celebrate(label, host = document.body) {
         else { ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 6.283); ctx.fill(); }
         ctx.restore();
       }
-      if (t - t0 > DURATION) { end(); return; }
+      if (t - t0 > ms) { end(); return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    setTimeout(end, DURATION + 1500); // a hidden tab pauses animation frames; never hang
+    setTimeout(end, ms + 1500); // a hidden tab pauses animation frames; never hang
   });
 }

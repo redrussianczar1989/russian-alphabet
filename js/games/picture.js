@@ -2,7 +2,7 @@
 import { good, bad, finished } from "../feedback.js";
 import { h, shuffle } from "../util.js";
 import { wordPic, letterCard, afterAnswer, enLine } from "../ui.js";
-import { letterChoices } from "./younger-logic.js";
+import { soundChoices } from "./newgames-logic.js";
 import { ratingFromTries } from "../score.js";
 import { tr, trText, put } from "../strings.js";
 
@@ -19,10 +19,10 @@ export async function run(ctx, item) {
   const us = ctx.unitState(target.id);
   const words = eligibleWords(course, target, ctx.strong(target.id));
   const fresh = words.filter((w) => w.id !== us.lastWord);
-  const word = shuffle(fresh.length ? fresh : words)[0];
+  const word = item.word ? course.wordById[item.word] : shuffle(fresh.length ? fresh : words)[0];
   us.lastWord = word.id;
 
-  const ids = letterChoices(course, target.id, ctx.unlockedIds, ctx.optionCount);
+  const ids = item.ids || soundChoices(course, target.id, ctx.unlockedIds, ctx.optionCount);
 
   const msg = h("p", { class: "msg" }, tr("pic.prompt"));
   const pic = h("button", { class: "emoji", type: "button", "aria-label": trText("pic.hear"), onclick: () => audio.play(word.clip) }, ctx.difficulty === "hard" ? "🔊" : wordPic(word));
@@ -72,6 +72,6 @@ export async function run(ctx, item) {
       cards.set(id, c);
       row.append(c);
     }
-    setTimeout(() => { if (!over) audio.play(word.clip); }, 250);
+    setTimeout(() => { if (!over && stage.isConnected) audio.play(word.clip); }, 250);
   });
 }

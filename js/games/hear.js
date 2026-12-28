@@ -3,14 +3,14 @@ import { say } from "../phrases.js";
 import { good, bad, finished } from "../feedback.js";
 import { h } from "../util.js";
 import { letterCard, speaker, afterAnswer } from "../ui.js";
-import { letterChoices } from "./younger-logic.js";
+import { soundChoices } from "./newgames-logic.js";
 import { ratingFromTries } from "../score.js";
 import { tr, put } from "../strings.js";
 
 export async function run(ctx, item) {
   const { course, audio, stage } = ctx;
   const target = course.unitById[item.uid];
-  const ids = letterChoices(course, target.id, ctx.unlockedIds, ctx.optionCount);
+  const ids = item.ids || soundChoices(course, target.id, ctx.unlockedIds, ctx.optionCount);
 
   const msg = h("p", { class: "msg" }, tr("hear.prompt"));
   const row = h("div", { class: "options" });
@@ -59,6 +59,6 @@ export async function run(ctx, item) {
       cards.set(id, c);
       row.append(c);
     }
-    setTimeout(() => { if (!over) play(); }, 250);
+    setTimeout(() => { if (!over && stage.isConnected) play(); }, 250);
   });
 }

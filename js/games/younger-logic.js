@@ -114,11 +114,19 @@ export function makePath(cols = PATH_COLS, rows = PATH_ROWS, rand = Math.random,
 // The grid for one round. distractorIds: learned letters that look different from the target.
 // With fewer than 2 such letters, plain shapes mix in (or stand in) as distractors.
 // cells[i]: {type:"target", id, upper} | {type:"goal"} | {type:"other", id, upper} | {type:"shape", shape}
-export function makePathPuzzle({ cols = PATH_COLS, rows = PATH_ROWS, targetId, distractorIds = [], rand = Math.random }) {
+export function makePathPuzzle({ cols = PATH_COLS, rows = PATH_ROWS, course, targetId, distractorIds = [], rand = Math.random }) {
   const path = makePath(cols, rows, rand);
   const on = new Map(path.map((c, i) => [c, i]));
-  const kinds = distractorIds.map((id) => ({ type: "other", id }));
-  if (kinds.length < 2) for (const s of SHAPES) kinds.push({ type: "shape", shape: s });
+  const kinds = distractorIds.map((id) => ({ type: "other", id })).slice(0, 4);
+  if (kinds.length < 4) {
+    const source = letterChoices(course, targetId, distractorIds, Object.keys(course.unitById).length);
+    for (const id of source) {
+      if (id === targetId || kinds.some(k => k.id === id) || isLookalike(course.unitById[id], course.unitById[targetId])) continue;
+      kinds.push({ type: "other", id });
+      if (kinds.length >= 4) break;
+    }
+  }
+  let otherIndex = 0;
   const cells = [];
   for (let i = 0; i < cols * rows; i++) {
     if (on.has(i)) {
@@ -126,7 +134,7 @@ export function makePathPuzzle({ cols = PATH_COLS, rows = PATH_ROWS, targetId, d
       if (k === path.length - 1) cells.push({ type: "goal" });
       else cells.push({ type: "target", id: targetId, upper: k === 0 ? true : rand() < 0.5 });
     } else {
-      const kind = pickOne(kinds, rand);
+      const kind = otherIndex < 4 ? kinds[otherIndex++] : pickOne(kinds, rand);
       cells.push({ ...kind, upper: rand() < 0.5 });
     }
   }
@@ -137,11 +145,11 @@ export function makePathPuzzle({ cols = PATH_COLS, rows = PATH_ROWS, targetId, d
 // 2 to 4 pictures whose word starts with the letter, plus other pictures up to 6 to 8 in all.
 // The other pictures come from words of learned letters first. Only when those do not fill the board
 // (the first letter has no learned letters yet) words of other unlocked letters fill the rest.
-export function pickStartPics({ course, targetId, learnedIds: learned, unlockedIds: unlocked, rand = Math.random }) {
+export function pickStartPics({ course, targetId, learnedIds: learned, unlockedIds: unlocked, wordIds = null, rand = Math.random }) {
   const target = course.unitById[targetId];
   const clear = (w) => w.clear_start !== false;
-  const targetWords = target.words.map((id) => course.wordById[id]).filter(clear);
-  const t = Math.min(targetWords.length, randInt(2, 4, rand));
+  const targetWords = (wordIds || target.words).map((id) => course.wordById[id]).filter(clear); // wordIds: a lesson's own choice, all of them asked
+  const t = wordIds ? targetWords.length : Math.min(targetWords.length, randInt(2, 4, rand));
   const chosen = shuffle(targetWords, rand).slice(0, t);
   const emoji = new Set(chosen.map((w) => w.emoji));
   const wordsOf = (ids) => ids.filter((id) => id !== targetId)

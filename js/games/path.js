@@ -18,8 +18,10 @@ export async function run(ctx, item) {
   const { course, audio, stage } = ctx;
   const target = course.unitById[item.uid];
   const learned = learnedIds(ctx.unlockedIds, ctx.unitState, target.id, ctx.free);
-  const pz = makePathPuzzle({ targetId: target.id, distractorIds: differentLetters(course, learned, target) });
-  const word = shuffle(target.words.map((id) => course.wordById[id]))[0];
+  const pz = item.board || makePathPuzzle({ course, targetId: target.id, distractorIds: differentLetters(course, learned, target) });
+  // Some moderate letters have no word of their own: then any word with the letter in it, or any word at all.
+  const own = target.words.map((id) => course.wordById[id]);
+  const word = shuffle(own.length ? own : course.words.filter((w) => w.text.includes(target.lower)))[0] || shuffle(course.words)[0];
   const letter = (c) => (c.upper ? course.unitById[c.id].upper : course.unitById[c.id].lower);
   const pair = target.upper + " " + target.lower;
 
@@ -69,6 +71,6 @@ export async function run(ctx, item) {
       put(msg, "path.no", { L: pair });
       bad(els[i]);
     };
-    setTimeout(() => { if (!over && at === 0) audio.play(target.sound); }, 250);
+    setTimeout(() => { if (!over && at === 0 && stage.isConnected) audio.play(target.sound); }, 250);
   });
 }

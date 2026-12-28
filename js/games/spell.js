@@ -7,8 +7,8 @@ import { put } from "../strings.js";
 import { spellRound } from "./older-logic.js";
 import { playRounds } from "./older-ui.js";
 
-export async function run(ctx) {
-  const puzzles = spellRound(ctx.course);
+export async function run(ctx, item = {}) {
+  const puzzles = item.board || spellRound(ctx.course);
   const last = puzzles[puzzles.length - 1];
   return playRounds(ctx, "spell", puzzles, (pz, ui) => new Promise((resolve) => {
     let wrongs = 0;

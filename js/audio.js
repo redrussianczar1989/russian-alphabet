@@ -38,6 +38,7 @@ export function createAudio(base, ext, pending = new Set()) {
   // One clip; ends any running sequence. While a phrase is waiting or playing, it plays right after the phrase.
   function play(id) {
     const my = ++seqId;
+    seqRunning = false; // the older sequence is over: a waiting phrase must not wait for it
     if (gate) return gate.then(() => (my === seqId ? playOne(id) : undefined));
     return playOne(id);
   }
@@ -45,6 +46,7 @@ export function createAudio(base, ext, pending = new Set()) {
   // Clips one after another; a new play, seq or stop cancels the rest.
   async function seq(ids) {
     const my = ++seqId;
+    seqRunning = false; // the older sequence is over: a waiting phrase must not wait for it
     if (gate) { await gate; if (my !== seqId) return; }
     seqRunning = true;
     for (const id of ids) {

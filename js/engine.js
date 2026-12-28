@@ -7,7 +7,6 @@ import { addRingDay, dayKey, ringSegments } from "./score.js";
 import { recordMiss } from "./path-logic.js";
 import * as hearbuild from "./games/hearbuild.js";
 import * as hear from "./games/hear.js";
-import * as trace from "./games/trace.js";
 import * as picture from "./games/picture.js";
 import * as syllables from "./games/syllables.js";
 import * as sayit from "./games/sayit.js";
@@ -26,12 +25,19 @@ import * as arrows from "./games/arrows.js";
 import * as board from "./games/board.js";
 import * as match from "./games/match.js";
 import * as mean from "./games/mean.js";
+import * as balloons from "./games/balloons.js";
+import * as memory from "./games/memory.js";
+import * as train from "./games/train.js";
+import { picbuild, findword, puzzle } from "./games/wordgames.js";
+import { HIDDEN_READY } from "./games/hidden-ready.js";
+import { ready } from "./games/newgames-logic.js";
+import { shuffle } from "./util.js";
 import { translateWords, translateReady } from "./games/translate-logic.js";
 import { boardReady } from "./games/board-logic.js";
 import { olderQueue } from "./games/older-logic.js";
 import { useAudio, instruct } from "./phrases.js";
 
-export const GAME_MODS = { hearbuild, hear, write: trace, pic: picture, syl: syllables, say: sayit, blend, path, startpic, wheel, hidden, spell, stream, swap, missing, sort, code, arrows, board, match, mean };
+export const GAME_MODS = { hearbuild, hear, pic: picture, syl: syllables, say: sayit, blend, path, startpic, wheel, hidden, spell, stream, swap, missing, sort, code, arrows, board, balloons, memory, train, picbuild, findword, puzzle, match, mean };
 // The four younger games: played once after each new letter's card, and in free play. Never scored, no review card.
 export const YOUNGER_IDS = ["path", "startpic", "wheel", "hidden"];
 // The seven older games (reading games for the moderate class): text and emoji only, words from the moderate course.
@@ -40,13 +46,15 @@ export const OLDER_IDS = ["spell", "stream", "swap", "missing", "sort", "code", 
 // "board": the letter board game, free play only (both classes). It is not scored and makes no review card.
 // The two translation games (both classes): Russian word and English meaning. Words from the open weeks only.
 export const TRANSLATE_IDS = ["match", "mean"];
+// Balloons, pairs and the syllable train (both classes): made for one letter, played inside the levels and in free play.
+export const NEW_IDS = ["balloons", "memory", "train"];
 // Games that return {ok, right, total} instead of a rating: the seven older games and the two translation games.
-export const TALLY_IDS = [...OLDER_IDS, ...TRANSLATE_IDS];
-export const GAME_IDS = ["hear", "write", "pic", "syl", "say", "blend", ...YOUNGER_IDS, ...OLDER_IDS, ...TRANSLATE_IDS, "board"];
+export const TALLY_IDS = [...OLDER_IDS, ...TRANSLATE_IDS, ...NEW_IDS];
+export const GAME_IDS = ["hear", "pic", "syl", "say", "blend", ...YOUNGER_IDS, ...NEW_IDS, ...OLDER_IDS, ...TRANSLATE_IDS, "board"];
 
 // The games a course offers in free play. The moderate class has no recorded letters, so it gets the four younger games
 // and the seven older ones (11); the beginner class keeps its ten and never shows the older games.
-export const gamesFor = (course) => (course.track === "moderate" ? [...YOUNGER_IDS, ...OLDER_IDS, ...TRANSLATE_IDS, "board"] : GAME_IDS.filter((g) => !OLDER_IDS.includes(g)));
+export const gamesFor = (course) => (course.track === "moderate" ? [...YOUNGER_IDS, ...NEW_IDS, ...OLDER_IDS, ...TRANSLATE_IDS, "board"] : GAME_IDS.filter((g) => !OLDER_IDS.includes(g)));
 
 // One round of an older game, and the short mixed session of the moderate class (4 of the 7 games).
 export const olderItem = (game) => ({ key: "older:" + game, game });
@@ -87,7 +95,6 @@ export function buildItems(app) {
   for (const id of ids) {
     const u = c.unitById[id];
     items.push({ key: "hear:" + id, game: "hear", unit: u.order, uid: id });
-    items.push({ key: "write:" + id, game: "write", unit: u.order, uid: id });
     if (picture.eligibleWords(c, u, true).length) items.push({ key: "pic:" + id, game: "pic", unit: u.order, uid: id });
   }
   for (const s of unlockedSyls(app)) {
@@ -129,10 +136,15 @@ export function reviewItems(app, course = playCourse(app), units = unlockedIds(a
 // What free play can offer for a game. say, blend and the younger games have no schedule, so they get their own items.
 export function freeItems(app, game) {
   if (game === "board") return boardReady({ course: playCourse(app), unlockedIds: unlockedIds(app), unlockedSyls: unlockedSyls(app), strong: (id) => strong(app, id) }) ? [{ key: "board", game }] : [];
+  if (NEW_IDS.includes(game)) {
+    const at = { course: playCourse(app), unlockedIds: unlockedIds(app) };
+    const uid = shuffle(at.unlockedIds).find((id) => ready(game, { ...at, uid: id }));
+    return uid ? [youngerItem(game, uid)] : [];
+  }
   if (TRANSLATE_IDS.includes(game)) return translateReady(translateWords(playCourse(app), unlockedIds(app))) ? [olderItem(game)] : [];
   if (OLDER_IDS.includes(game)) return app.course.track === "moderate" ? [olderItem(game)] : [];
   if (YOUNGER_IDS.includes(game)) {
-    let ids = unlockedIds(app).filter((id) => youngerFor(app.course, id).includes(game));
+    let ids = unlockedIds(app).filter((id) => youngerFor(app.course, id).includes(game) && (game !== "hidden" || HIDDEN_READY.includes(app.course.unitById[id].upper)));
     // moderate course: some letters have no word (or one word), and these games need words for the letter
     if (app.course.track === "moderate") ids = ids.filter((id) => playCourse(app).unitById[id].words.length >= (game === "wheel" ? 2 : game === "hidden" ? 0 : 1));
     return ids.map((id) => youngerItem(game, id));
@@ -180,27 +192,33 @@ export async function playItem(app, stage, item, opts) {
   const focus = item.uid || opts?.focus;
   const mode = opts?.mode || (focus && difficulty(app.slot, focus));
   const ctx = makeCtx(app, stage, { ...opts, focus, mode });
-  if (item.game === "write") {
-    const state = unitState(app.slot, focus);
-    ctx.difficulty = trace.traceMode(mode, opts?.writeActivity, state.passedWrite);
+  ctx.lead = opts?.lead;
+  instruct(item.game, opts?.lead); // the game's spoken instruction, once; the game's own clips wait behind it
+  // A lesson's item may hold several rounds of a one-question game: they are played as one activity.
+  const rounds = item.rounds || [item];
+  let result;
+  let right = 0;
+  for (const [i, round] of rounds.entries()) {
+    const now = item.rounds ? { game: item.game, ...round } : item;
+    ctx.more = i < rounds.length - 1;
+    result = await GAME_MODS[item.game].run(ctx, now);
+    if (!stage.isConnected) return { skipped: true };
+    right += Number(!!result.ok);
+    if (!opts?.free && result.rating && !now.wid) {
+      const owners = now.sid ? ctx.course.sylById[now.sid].parts :
+        now.rid ? app.course.readById[now.rid].parts : [now.uid || focus];
+      for (const uid of new Set(owners)) ctx.answer(uid, result.ok);
+    }
+    if (item.game === "hearbuild") {
+      const word = ctx.course.wordById[now.wid] || ctx.course.readById[now.wid];
+      ctx.wordAnswer(word, result.ok);
+      if (word.first && focus !== word.first) ctx.answer(focus, result.ok);
+    }
+    opts?.onRound?.((i + 1) / rounds.length, now, result);
   }
-  instruct(item.game); // the game's spoken instruction, once; the game's own clips wait behind it
-  const result = await GAME_MODS[item.game].run(ctx, item);
-  if (stage.isConnected && !opts?.free && item.game === "write" && result.stats?.good) {
-    unitState(app.slot, focus).passedWrite = true;
-  }
-  if (stage.isConnected && !opts?.free && result.rating && !item.wid) {
-    const owners = item.sid ? ctx.course.sylById[item.sid].parts :
-      item.rid ? app.course.readById[item.rid].parts : [focus];
-    for (const uid of new Set(owners)) ctx.answer(uid, result.ok);
-  }
-  if (stage.isConnected && item.game === "hearbuild") {
-    const word = ctx.course.wordById[item.wid] || ctx.course.readById[item.wid];
-    ctx.wordAnswer(word, result.ok);
-    if (word.first && focus !== word.first) ctx.answer(focus, result.ok);
-  }
+  if (item.rounds) result = { ok: right === rounds.length, right, total: rounds.length };
   if (stage.isConnected && !opts?.free && !opts?.single && !result.skipped &&
-      !["hear", "write", "pic", "syl", "board"].includes(item.game)) await collectStar(app);
+      (item.rounds || !["hear", "pic", "syl", "board"].includes(item.game))) await collectStar(app);
   return result;
 }
 

@@ -51,10 +51,11 @@ export function textCard(text, onTap, extra = "", id = "") {
   return h("button", { class: "letter-card text " + extra, type: "button", "data-opt": id, onclick: onTap }, h("span", { class: "up" }, text));
 }
 
-// Four ring segments, one per game. Drawn in the page, no external image.
+// One ring segment per game, together a full circle. Drawn in the page, no external image.
 export function ring(segments, inner) {
+  const part = 100 / segments.length;
   const arcs = segments
-    .map((on, i) => '<circle class="seg ' + (on ? "on" : "off") + '" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="21 79" transform="rotate(' + (i * 90 - 90 + 2) + ' 50 50)"/>')
+    .map((on, i) => '<circle class="seg ' + (on ? "on" : "off") + '" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="' + (part - 4) + " " + (104 - part) + '" transform="rotate(' + (i * 360 / segments.length - 90 + 7) + ' 50 50)"/>')
     .join("");
   const box = h("span", { class: "ring" });
   box.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + arcs + "</svg>";

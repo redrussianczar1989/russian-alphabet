@@ -9,7 +9,7 @@ let F = null;
 
 // Scored games first, in the order new items are introduced. say and blend are not scored:
 // they have no cards, so the queue never holds them; the session plays them as a short bonus.
-export const GAME_ORDER = ["hear", "write", "pic", "syl", "blend", "say"];
+export const GAME_ORDER = ["hear", "pic", "syl", "blend", "say"];
 
 export async function initScheduler(fsrs = globalThis.FSRS) {
   F = fsrs;

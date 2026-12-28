@@ -10,7 +10,7 @@ import { buildItems, freeItems, playItem, applyResult, unlockedIds, youngerItem,
 import { showLesson } from "./lesson.js";
 import { tr } from "../strings.js";
 
-const SCORED = ["hear", "write", "pic", "syl"];
+const SCORED = ["hear", "pic", "syl"];
 
 export async function render(app, params = {}) {
   const { root, course } = app;

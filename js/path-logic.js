@@ -82,6 +82,12 @@ export function nextNode(nodes, done, unlockedWeek) {
   return null;
 }
 
+// Reward wins continue only when the normal path points to another lesson; reviews and locked weeks return Home.
+export function nextLessonAfterWin(nodes, done, unlockedWeek) {
+  const next = nextNode(nodes, done, unlockedWeek);
+  return next?.type === "lesson" ? next : null;
+}
+
 export function pathStatus(nodes, done, unlockedWeek) {
   if (nextNode(nodes, done, unlockedWeek)) return "go";
   return nodes.every(n => done.includes(n.id)) ? "finished" : "wait";
@@ -146,7 +152,7 @@ export function milestoneRank(keys) {
 }
 
 // Marks a node done and returns the milestone keys that are new (and remembers them as celebrated).
-export const levelPassed = (level, stars) => level < 5 || stars >= 3;
+export const levelPassed = (level, stars) => level < 5 || stars >= 2;
 
 export function completeNode(slot, nodes, node, today, level = 1, stars = 0) {
   const p = pathState(slot);

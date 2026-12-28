@@ -1,5 +1,6 @@
 import { h, shuffle } from "../util.js";
-import { nextButton, speaker } from "../ui.js";
+import { nextButton, speaker, wobble, wordPic } from "../ui.js";
+import { good, bad, finished, playChime } from "../feedback.js";
 import { tr, put } from "../strings.js";
 import { ratingFromTries } from "../score.js";
 
@@ -33,7 +34,8 @@ export async function run(ctx, item) {
   const keys = h("div", { class: keyboard ? "build-keyboard" : "build-tiles" });
   const slot = h("div", { class: "next-slot" });
   const play = () => ctx.audio.play(word.clip);
-  ctx.stage.replaceChildren(speaker(play), msg, line, keys, slot);
+  const picture = h("div", { class: "wg-pic" });
+  ctx.stage.replaceChildren(speaker(play), picture, msg, line, keys, slot);
   play();
   return new Promise(resolve => {
     let pos = 0;
@@ -47,6 +49,8 @@ export async function run(ctx, item) {
         if (ch !== word.text[pos]) {
           mistakes++;
           ctx.miss(word.id);
+          wobble(key);
+          bad(key);
           put(msg, ctx.difficulty === "easy" ? "build.hint" : "older.no", { L: word.text[pos] });
           return;
         }
@@ -54,9 +58,13 @@ export async function run(ctx, item) {
         pos++;
         draw();
         put(msg, "build.prompt");
-        if (pos < word.text.length) return;
+        if (pos < word.text.length) return playChime();
         for (const btn of keys.querySelectorAll("button")) btn.disabled = true;
         msg.replaceChildren(h("span", {}, word.text), " · ", h("span", { lang: "en" }, word.en));
+        if (word.emoji) picture.append(wordPic(word, "puzzle-pic"));
+        play();
+        good(line);
+        finished(ctx);
         await nextButton(slot);
         resolve({ rating: ratingFromTries(1 + mistakes), ok: mistakes === 0 });
       } }, ch);

@@ -9,9 +9,9 @@ import { shell, tally } from "./older-ui.js";
 
 const ICONS = { animal: "🐾", person: "🧑", thing: "📦", food: "🍎", body: "🖐️" };
 
-export async function run(ctx) {
+export async function run(ctx, item = {}) {
   const { course } = ctx;
-  const words = sortRound(course);
+  const words = item.board || sortRound(course);
   const ui = shell(ctx, "sort");
   put(ui.msg, "sort.prompt");
   const count = (n) => put(ui.count, "older.count", { n, m: words.length });

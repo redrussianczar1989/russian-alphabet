@@ -13,6 +13,8 @@ export async function run(ctx) {
   return playRounds(ctx, "swap", puzzles, (pz, ui) => new Promise((resolve) => {
     let order = pz.order;
     let sel = -1;
+    let lastAt = -1;
+    let lastTime = 0;
     let moves = 0;
     const best = minSwaps(order);
     const tiles = h("div", { class: "og-tiles" });
@@ -22,6 +24,9 @@ export async function run(ctx) {
       tiles.replaceChildren(...order.map((pi, pos) => h("button", { class: "og-tile" + (pos === sel ? " sel" : ""), type: "button", onclick: () => tap(pos) }, pz.parts[pi])));
     };
     const tap = (pos) => {
+      // A small child often taps twice: the second tap on the same piece must not undo the first.
+      if (pos === lastAt && Date.now() - lastTime < 400) return;
+      lastAt = pos; lastTime = Date.now();
       const before = order;
       if (pz.parts.length === 2) order = swapAt(order, 0, 1);
       else if (sel < 0) { sel = pos; put(ui.msg, "swap.pick"); return draw(); }

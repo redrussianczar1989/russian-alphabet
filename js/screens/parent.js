@@ -8,6 +8,7 @@ import { normalizeId, minutesToday } from "../path-logic.js";
 import { isShaky } from "../schedule.js";
 import { computeStreak, dayKey, ringSegments, weekKey, addDaysKey } from "../score.js";
 import { unlockedIds } from "../engine.js";
+import { parentTip } from "../coach-logic.js";
 import { encode, format, weeklyStats } from "../progress-code.js";
 import { tr, trText, trPrimary, put } from "../strings.js";
 
@@ -79,6 +80,7 @@ export function render(app, params = {}) {
       })
     );
     const shaky = shakyLetters(app);
+    const tip = parentTip(slot, course, { unlockedIds: unlockedIds(app) });
     left.append(
       h("div", { class: "print-area" },
         h("h2", {}, AVATARS[slot.avatar] + " ", tr("parent.progress")),
@@ -92,6 +94,7 @@ export function render(app, params = {}) {
         h("h3", {}, tr("parent.letters")), letters,
         h("h3", {}, tr("parent.shaky")),
         shaky.length ? h("p", { class: "shaky" }, shaky.map((u) => u.upper + u.lower).join("   ")) : h("p", {}, tr("parent.noShaky")),
+        h("p", { class: "msg" }, tr("parent.tip." + tip.kind, { L: tip.uid ? course.unitById[tip.uid].upper : "" })),
         h("p", { class: "legend print-only" }, tr("parent.printNote"))
       ),
       h("div", { class: "row noprint" }, bigButton(tr("parent.print"), () => window.print(), "ghost"))

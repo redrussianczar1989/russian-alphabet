@@ -1,20 +1,35 @@
 // The letter levels, weekly activities and repeatable Practice share one play screen.
 import { h, shuffle } from "../util.js";
 import { wordPic, topbar, bigButton, starsRow, enLine } from "../ui.js";
-import { unitState, addSeconds, difficulty } from "../store.js";
+import { unitState, addSeconds, difficulty, getSound } from "../store.js";
 import { buildQueue, isDue } from "../schedule.js";
-import { dayKey, starsFor } from "../score.js";
+import { dayKey, starsFor, GAMES } from "../score.js";
 import { reviewItems, playItem, applyResult, youngerItem, youngerFor, olderItem, YOUNGER_IDS, OLDER_IDS, TRANSLATE_IDS } from "../engine.js";
 import { translateWords, translateReady } from "../games/translate-logic.js";
-import { showLesson } from "./lesson.js";
+import { showLesson, showFriends } from "./lesson.js";
 import { collectStar } from "../celebrate.js";
-import { buildPath, nextNode, weekWordIds, weakOrder, clearMisses, pathState, completeNode, milestoneRank, lessonGames, levelsDone, levelOpen, levelPassed, nodeStates, minutesToday, GOAL_DEFAULT } from "../path-logic.js";
+import { buildPath, nextNode, nextLessonAfterWin, weekWordIds, weakOrder, clearMisses, pathState, completeNode, milestoneRank, lessonGames, levelsDone, levelOpen, levelPassed, nodeStates, minutesToday, GOAL_DEFAULT } from "../path-logic.js";
 import { tr, trText } from "../strings.js";
-import { useAudio, say, lessonEnd } from "../phrases.js";
+import { useAudio, say, lessonEnd, setCoach } from "../phrases.js";
+import { mountCoach } from "../coach.js";
+import { LINES, pickLine, returnLetters, waitingAfter, wasHard } from "../coach-logic.js";
+import { worldOfWeek } from "../world-logic.js";
+import { rewardScene } from "../world-art.js";
 
 import { openView } from "../course.js";
 import { buildWords } from "../games/hearbuild.js";
-const ACTIVITY_WEIGHT = { match: 5, mean: 8, startpic: 3, hidden: 5, sort: 5, missing: 5, blend: 2 };
+import { levelBatch, friendLetters, EXPLORE, MAX_SCORED } from "../level-batch.js";
+import { HIDDEN_READY } from "../games/hidden-ready.js";
+import { chooseRewardGame } from "../games/reward.js";
+export { levelBatch };
+const lastLine = {};
+// The teacher's next line for a moment, never the same one twice in a row.
+export const teacherLine = (moment) => (lastLine[moment] = pickLine(moment, { last: lastLine[moment] }));
+// Her words in the bubble, in Russian with the English below when English words are on. The mouth moves only when the sound is on.
+export function teacherSays(coach, id) {
+  if (!LINES[id]) return coach.hush();
+  coach.say(h("span", {}, h("span", { lang: "ru" }, LINES[id].ru), enLine(LINES[id], "coach-en")), getSound() ? {} : { ms: 0 });
+}
 const still = { onmousedown: (e) => e.preventDefault() };
 
 // The week-review card: the words to practise, tricky ones first. One Next tap.
@@ -58,74 +73,6 @@ function withStarterSyllables(course) {
   return { ...course, syllables, sylById: Object.fromEntries(syllables.map(s => [s.id, s])) };
 }
 
-function readingCourse(course, units) {
-  const alphabet = units.map(id => course.unitById[id]);
-  const chars = new Set(alphabet.map(u => u.lower));
-  const words = course.words.filter(w => [...w.text].every(ch => chars.has(ch)));
-  return { ...course, units: alphabet, words, all_words: course.all_words || course.words,
-    categories: course.categories?.filter(cat => words.some(w => w.category === cat)) };
-}
-
-// A batch contains a mix of short individual answers and existing multi-question games.
-export function levelBatch(course, units, uid, level, mode, challenge = false) {
-  const moderate = course.track === "moderate";
-  const focus = course.unitById[uid];
-  const hear = youngerItem("hear", uid);
-  const reading = readingCourse(course, units);
-  const focusWords = reading.words.filter(w => w.text.includes(focus.lower));
-  if (focusWords.length) reading.words = focusWords;
-  let words = shuffle(buildWords(course, units));
-  if (challenge) {
-    words.sort((a, b) => b.text.length - a.text.length);
-    words = shuffle(words.slice(0, Math.max(4, Math.ceil(words.length / 2))));
-  } else {
-    words.sort((a, b) => Number(b.text.includes(focus.lower)) - Number(a.text.includes(focus.lower)));
-  }
-  const builds = words.map(w => ({ key: "build:" + w.id, game: "hearbuild", wid: w.id, uid }));
-  const translations = translateWords(course, units);
-  const translate = translateReady(translations) ? [olderItem("match"), olderItem("mean")] : [];
-  const read = [];
-  if (moderate && reading.words.length) {
-    read.push({ ...olderItem("missing"), reading: true }, { ...olderItem("sort"), reading: true });
-  } else {
-    const syllables = shuffle((course.starter_syllables || course.syllables).filter(s => s.parts.every(id => units.includes(id))));
-    syllables.sort((a,b) => Number(b.parts.includes(uid)) - Number(a.parts.includes(uid)));
-    for (const s of syllables.slice(0, 4)) {
-      read.push({ key: "syl:" + s.id, game: "syl", sid: s.id });
-      if (s.type === "cv" && level !== 5) read.push({ game: "blend", sid: s.id });
-    }
-  }
-  if (!read.length) {
-    read.push(hear);
-    if (level !== 5) read.push(youngerItem(moderate ? "hidden" : "write", uid));
-  }
-  let items;
-  if (challenge) {
-    const alphabet = new Set(units.map(id => course.unitById[id].lower));
-    const decodable = translations.filter(w => [...w.text].every(ch => alphabet.has(ch)));
-    const long = shuffle(decodable.length >= 3 ? decodable : translations).sort((a,b) => b.text.length - a.text.length).slice(0, 8);
-    const games = translate.map(it => ({ ...it, weak: shuffle(long).map(w => w.id) }));
-    items = [...builds.slice(0, 2), ...games, ...builds.slice(2, 8)];
-  } else if (level === 2) {
-    const own = focus.words.map(id => course.wordById[id]);
-    items = [];
-    if (mode !== "hard") {
-      if (!focus.contains && own.some(w => w.clear_start !== false)) items.push(youngerItem("startpic", uid));
-      items.push(youngerItem("hidden", uid));
-    }
-    if (!moderate && !focus.contains && own.some(w => w.clear_start !== false)) items.push(youngerItem("pic", uid));
-    items.push(...translate.map(it => ({ ...it, weak: focus.words })));
-  } else if (level === 3) {
-    items = read;
-  } else if (level === 4) {
-    items = builds.length ? builds.slice(0, 12) : read;
-  } else {
-    const reader = read.find(it => it.game === "missing" || it.game === "syl");
-    items = shuffle([hear, youngerItem("write", uid), ...translate, ...(reader ? [reader] : []), ...builds.slice(0, 4)]);
-  }
-  return { items: items.length ? items : [hear], reading };
-}
-
 export async function render(app, params = {}) {
   const { root, course, device, slot } = app;
   const view = app.view;
@@ -146,9 +93,34 @@ export async function render(app, params = {}) {
   const stage = h("main", { class: "screen play" });
   const bar = h("div", { class: "bar" }, h("span", { class: "fill" }));
   const leave = () => app.go("home");
-  root.replaceChildren(topbar(tr(title), leave), bar, stage);
+  const world = document.documentElement.dataset.world = worldOfWeek(node.week);
+  app.world = null; // home opens on the world of the next lesson again
+  const row = h("div", { class: "coach-row" });
+  const coach = mountCoach(row, { size: 96 });
+  root.replaceChildren(topbar(tr(title), leave), bar, row, stage);
   useAudio(app.audio);
-  say(review || practice ? "m_review" : ["s_lets", "s_play"]);
+  // The teacher answers a miss once per activity, and a right answer only after a hard one.
+  let answers = [];
+  let missSaid = false;
+  setCoach((ok) => {
+    answers.push(ok);
+    coach.mood(ok ? "cheer" : "think");
+    if (ok && !wasHard(answers)) { coach.hush(); return null; }
+    if (!ok && missSaid) return null;
+    if (ok) answers = []; else missSaid = true;
+    const line = teacherLine(ok ? "hard" : "miss");
+    teacherSays(coach, line);
+    return line;
+  });
+  app.onLeave(() => { setCoach(null); coach.destroy(); });
+  // Her one line at the start of practice, week review and levels 2 to 5, in place of the narrator's. A challenge has none.
+  let opening = practice || review ? "c_back3" : node.type === "lesson" && level > 1 ? "c_ret2" : null;
+  const hello = meet ? teacherLine("new") : opening;
+  coach.mood(meet ? "point" : "hello");
+  teacherSays(coach, hello);
+  // Practice and levels 2 to 5 speak it in one list with the first game's instruction (play below), or that would cut it off.
+  if (meet || review || !opening) say(hello || ["s_lets", "s_play"]);
+  if (review) opening = null;
   const today = () => dayKey(new Date());
   const before = minutesToday(slot, today());
   let elapsed = 0;
@@ -168,8 +140,8 @@ export async function render(app, params = {}) {
   const viewCourse = openView(course, meet || review ? device.unlockedWeek : lessons.at(-1).week);
   const content = meet || review ? viewCourse : withStarterSyllables(viewCourse);
   let note;
-  if (!practice && (level === 4 || challenge) && !buildWords(content, units).length) {
-    note = h("p", { class: "sub guided-note" }, tr(challenge ? "levels.firstChallenge" : "levels.firstBuild"));
+  if (challenge && !buildWords(content, units).length) {
+    note = h("p", { class: "sub guided-note" }, tr("levels.firstChallenge"));
     stage.before(note);
   }
   const focus = node.uid || units.at(-1);
@@ -182,13 +154,35 @@ export async function render(app, params = {}) {
       applyResult(app, item, { rating: correct ? "good" : "again" }, now);
     }
   }
+  // Listening, picture and syllable answers of a lesson fill the rings and the review cards: the first answer for a card counts, once a lesson.
+  const byKey = new Map(cards.map(it => [it.key, it]));
+  const counted = new Set();
+  function countRound(round, result) {
+    if (!GAMES.includes(round.game) || !result.rating) return;
+    const key = round.game + ":" + (round.sid || (round.rid ? "rw_" + round.rid : round.uid));
+    if (!byKey.has(key) || counted.has(key)) return;
+    counted.add(key);
+    const now = new Date();
+    if (!slot.cards[key] || isDue(slot.cards[key], now)) applyResult(app, byKey.get(key), result, now);
+  }
+  const friends = node.type === "lesson" && !practice ? friendLetters(course, units) : [];
+  const asked = [...units, ...friends.map(u => u.id)];
   let right = 0;
   let total = 0;
+  const returned = [];
   async function play(item, options = {}, scheduled = false) {
-    const result = await timed(() => playItem(app, stage, item, { units, course: content, focus, writeActivity: practice ? "practice" : challenge ? "challenge" : level, reviewWord: scheduled && item.wid ? null : reviewWord, ...options }));
+    answers = [];
+    missSaid = false;
+    const lead = item.back?.length ? teacherLine("return") : opening || undefined;
+    opening = null;
+    coach.mood(item.back?.length ? "point" : "listen");
+    teacherSays(coach, lead || "c_game_" + item.game);
+    const result = await timed(() => playItem(app, stage, item, { lead, units: asked, course: content, focus, reviewWord: scheduled && item.wid ? null : reviewWord, ...options }));
     if (!alive() || result.skipped) return;
+    if (item.back) returned.push(...item.back);
     const firstTry = result.total == null ? result.ok : result.right === result.total;
     if (practice && firstTry && item.wid && p.misses[item.wid] > 0) p.misses[item.wid]--;
+    if (EXPLORE.includes(item.game)) { app.saveSlot(); return; } // exploring gives no points
     if (result.total != null) { right += result.right; total += result.total; }
     else if (result.rating) { right += Number(result.ok); total++; }
     if (scheduled && (!slot.cards[item.key] || isDue(slot.cards[item.key], new Date()))) {
@@ -197,18 +191,10 @@ export async function render(app, params = {}) {
     }
     app.saveSlot();
   }
-  if (meet || review) {
-    let weak = [];
-    if (review) {
-      const order = weakOrder(weekWordIds(course, node.week), p.misses);
-      weak = order.weak;
-      await timed(() => showWords(app, stage, order.all, weak));
-    } else {
-      await timed(() => showLesson(app, stage, content.unitById[focus]));
-      if (!alive()) return;
-      unitState(slot, focus).seen = true;
-      say("i_ready");
-    }
+  if (review) {
+    const order = weakOrder(weekWordIds(course, node.week), p.misses);
+    const weak = order.weak;
+    await timed(() => showWords(app, stage, order.all, weak));
     // Challenge nodes do not change the original rotation of the moderate games.
     const index = nodes.filter(n => n.type !== "challenge").indexOf(node);
     const games = lessonGames(course.track, YOUNGER_IDS, OLDER_IDS, TRANSLATE_IDS, index, review);
@@ -220,7 +206,7 @@ export async function render(app, params = {}) {
       await play(YOUNGER_IDS.includes(game) ? youngerItem(game, focus) : olderItem(game), { weak });
     }
     const pool = course.track === "moderate" ? cards : cards.filter(it => !it.wid);
-    const queue = buildQueue(pool, slot.cards, new Date(), { max: review ? 8 : 6, newPerLetter: 2 });
+    const queue = buildQueue(pool, slot.cards, new Date(), { max: 8, newPerLetter: 2 });
     for (const item of queue) {
       if (!alive()) return;
       await play(item, {}, true);
@@ -228,7 +214,7 @@ export async function render(app, params = {}) {
   } else if (practice) {
     const extras = units.flatMap(id => {
       const unit = content.unitById[id];
-      const games = [youngerItem("hidden", id)];
+      const games = HIDDEN_READY.includes(unit.upper) ? [youngerItem("hidden", id)] : [];
       if (course.track === "moderate") games.push(youngerItem("hear", id));
       if (!unit.contains && unit.words.some(wid => content.wordById[wid].clear_start !== false)) {
         games.push(youngerItem("startpic", id));
@@ -245,20 +231,34 @@ export async function render(app, params = {}) {
       bar.firstChild.style.width = Math.min(100, elapsed / 3) + "%";
     }
   } else {
-    // Finish after the current activity, so no puzzle gets cut off mid-answer.
-    let work = 0;
-    const target = 24;
-    do {
-      const mode = challenge || level === 5 ? "hard" : difficulty(slot, focus);
-      const batch = levelBatch(content, units, focus, level, mode, challenge);
-      for (const item of batch.items) {
-        if (!alive()) return;
-        await play(item, { mode, course: item.reading ? batch.reading : content, weak: item.weak || [] });
-        work += ACTIVITY_WEIGHT[item.game] || 1;
-        bar.firstChild.style.width = Math.min(100, Math.max(elapsed / 3.6, 100 * work / target)) + "%";
-        if (level !== 5 && !challenge && (work >= target || elapsed >= 360)) break;
-      }
-    } while (alive() && work < target && elapsed < 360);
+    if (meet) {
+      await timed(() => showLesson(app, stage, content.unitById[focus]));
+      if (!alive()) return;
+      unitState(slot, focus).seen = true;
+    }
+    if (friends.length) {
+      await timed(() => showFriends(app, stage, friends));
+      if (!alive()) return;
+    }
+    if (meet) say("i_ready");
+    const mode = challenge || level === 5 ? "hard" : difficulty(slot, focus);
+    // Letters missed before come back early in Words and Master, at most two, inside the lesson's own listening or picture activity.
+    const back = !challenge && (level === 2 || level === 5) ? returnLetters(slot, { unlockedIds: units, uid: focus }) : [];
+    const batch = levelBatch(content, units, focus, level, mode, challenge, back);
+    const all = Math.min(MAX_SCORED, batch.scored) + batch.items.length;
+    let done = 0;
+    for (const item of batch.items) {
+      if (!alive()) return;
+      const inItem = new Set((item.rounds || []).map((r) => r.uid));
+      item.back = back.filter((id) => inItem.has(id));
+      const fill = (part, round, result) => {
+        if (round) countRound(round, result);
+        bar.firstChild.style.width = 100 * (done + part * (item.scored + 1)) / all + "%";
+      };
+      await play(item, { mode, course: item.reading ? batch.reading : content, onRound: fill });
+      done += item.scored + 1;
+      if (alive()) fill(0);
+    }
   }
 
   if (!alive()) return;
@@ -267,19 +267,49 @@ export async function render(app, params = {}) {
   const stars = practice || level === 5 ? starsFor(right, total) : lessonStars(right, total);
   const passed = practice || levelPassed(level, stars);
   if (review) clearMisses(slot, weekWordIds(course, node.week));
+  if (returned.length) p.waiting = waitingAfter(slot, { unlockedIds: units, returned });
   let fresh = [];
   if (practice) {
     if (!slot.days.includes(today())) slot.days.push(today());
   } else if (passed) fresh = completeNode(slot, nodes, node, today(), level, stars);
   slot.lastStars = stars;
   app.saveSlot();
+  setCoach(null);
+  coach.mood(passed ? "cheer" : "hello");
   if (passed) {
     app.audio.play(course.ui_clips.yes);
-    lessonEnd(fresh, before < GOAL_DEFAULT && minutesToday(slot, today()) >= GOAL_DEFAULT);
-  } else say("t_again");
+    const said = lessonEnd(fresh, before < GOAL_DEFAULT && minutesToday(slot, today()) >= GOAL_DEFAULT,
+      { level: !practice && node.type === "lesson" ? teacherLine("level" + level) : null, week: teacherLine("week"), bye: teacherLine("bye") });
+    teacherSays(coach, said.find(id => LINES[id]));
+  } else {
+    const line = teacherLine("miss");
+    teacherSays(coach, line);
+    say(line);
+  }
+  const scene = h("div", { class: "world-reward" });
+  scene.innerHTML = rewardScene(world);
+  if (total) scene.append(starsRow(stars));
+  // What comes next: the reward game, then the next lesson. The child starts it, so the stars and her goodbye are never cut off.
+  const next = passed && !practice && node.type === "lesson" ? nextLessonAfterWin(nodes, p.done, device.unlockedWeek) : null;
+  const nextLevel = next && next.type === "lesson" ? Math.min(5, levelsDone(next, p.done) + 1) : undefined;
+  const openNext = () => app.go("guided", { id: next.id, level: nextLevel });
+  const goOn = () => {
+    if (!alive()) return;
+    app.audio.stop();
+    coach.hush();
+    const onward = next ? openNext : leave; // after the last open lesson the game still comes, then Home
+    const reward = chooseRewardGame(Math.max(0, (p.lessons[today()] || 0) - 1));
+    if (!reward) return onward();
+    row.remove(); // the game needs the room
+    window.scrollTo(0, 0);
+    app.onLeave(reward.mount(stage, { world, reducedMotion: matchMedia("(prefers-reduced-motion:reduce)").matches, audio: app.audio, sound: getSound(), clips: course.ui_clips,
+      onWin: () => { if (alive()) onward(); } }));
+  };
   stage.replaceChildren(...[
     h("h2", {}, tr(!passed ? "levels.retry" : review ? "guided.rewardReview" : "session.done")),
-    total ? starsRow(stars) : null,
+    passed ? scene : total ? starsRow(stars) : null,
+    next ? h("p", { class: "msg next-up" }, tr("levels.nextUp", { L: course.unitById[next.uid].upper, t: trText("level." + nextLevel) })) : null,
+    next || (passed && !practice && node.type === "lesson") ? bigButton([tr("ui.next"), " →"], goOn, "next") : null,
     practice || !passed || challenge ? bigButton(tr(practice ? "levels.more" : "levels.again"), () => app.go("guided", { practice, id: node.id, level }), "next") : null,
     bigButton(tr("ui.home"), leave, "ghost"),
   ].filter(Boolean));
