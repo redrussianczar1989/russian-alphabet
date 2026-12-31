@@ -10,8 +10,13 @@ export function speaker(onTap, labelKey = "ui.listen") {
 }
 
 // content: a text, a node from tr(), or a list of them.
+// A "next" button, and "Not yet" on a review card, open a new screen: they start the double tap guard.
 export function bigButton(content, onTap, cls = "") {
-  return h("button", { class: "big " + cls, type: "button", onclick: onTap }, content);
+  const press = (e) => {
+    if (cls === "next" || content.textContent === tr("review.not").textContent) guardTaps();
+    onTap(e);
+  };
+  return h("button", { class: "big " + cls, type: "button", onclick: press }, content);
 }
 
 export function letterCard(u, onTap, extra = "") {
@@ -85,15 +90,47 @@ export function wobble(el) {
   el.classList.add("shake");
 }
 
+// Double tap guard: for a short time after the question changes, finger and mouse taps are ignored, so the second tap of a double tap cannot answer the new question.
+// Enter and Space give a click with detail 0 and still work. A press that starts inside the window is ignored even if the finger lifts after it.
+const GUARD_MS = 400;
+let guardTimer = null;
+let eatClick = false;
+
+function guard(e) {
+  if (e.type === "click" && e.detail === 0) return;
+  const block = guardTimer !== null || (e.type === "click" && eatClick);
+  eatClick = block && e.type === "pointerdown";
+  if (block) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+  if (guardTimer === null && !eatClick) unguard();
+}
+
+function unguard() {
+  for (const type of ["pointerdown", "click"]) document.removeEventListener(type, guard, true);
+}
+
+// Adding the same listener twice does nothing, so overlapping calls only restart the timer.
+function guardTaps() {
+  if (!globalThis.document?.addEventListener) return; // the Node tests may run with a bare document
+  clearTimeout(guardTimer);
+  for (const type of ["pointerdown", "click"]) document.addEventListener(type, guard, true);
+  guardTimer = setTimeout(() => {
+    guardTimer = null;
+    if (!eatClick) unguard();
+  }, GUARD_MS);
+}
+
 // Leave a correct answer on screen briefly. A missed answer waits for acknowledgement.
 export function afterAnswer(slot, correct) {
-  return correct ? new Promise((resolve) => setTimeout(resolve, 1200)) : nextButton(slot);
+  return correct ? new Promise((resolve) => setTimeout(() => { guardTaps(); resolve(); }, 1200)) : nextButton(slot);
 }
 
 // "Next" button: resolves when pressed.
 export function nextButton(slot, labelKey = "ui.next") {
   return new Promise((resolve) => {
-    const b = h("button", { class: "big next", type: "button", onclick: () => { b.remove(); resolve(); } }, tr(labelKey), " →");
+    const b = h("button", { class: "big next", type: "button", onclick: () => { b.remove(); guardTaps(); resolve(); } }, tr(labelKey), " →");
     slot.append(b);
     b.focus({ preventScroll: true });
   });

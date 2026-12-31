@@ -633,3 +633,92 @@ table.sheet tr.stale td { color: var(--soft); }
 .celebrate.opening { background: var(--bg); }
 .celebrate.opening .celebrate-msg { top: 18%; }
 .celebrate.opening .world-banner { position: absolute; left: 12px; right: 12px; top: 36%; max-width: 800px; margin: 0 auto; }
+
+/* Small phones only: less space so the answers are on screen. Tablets and computers do not match. Tap targets stay 44px or more. */
+@media (max-width: 480px) and (max-height: 880px) {
+  .topbar { padding: 4px 14px; }
+  .back, .avatar-btn, .back-space { width: 46px; height: 46px; }
+  .coach-row { height: 72px; margin: 2px auto; }
+  .coach-row .coach { gap: 14px; }
+  .coach-row .coach-bubble { font-size: 0.95rem; line-height: 1.15; padding: 4px 10px; }
+  .guided-note { margin: 2px auto; font-size: 0.9rem; line-height: 1.25; }
+  .play .yg .msg, .play .og .msg, .play .wg .msg { margin: 4px auto; min-height: 1.3em; font-size: 1.05rem; line-height: 1.25; }
+  .play .og .msg, .play .yg-path .msg { min-height: 3.6em; }
+  .play .count { margin: 0; line-height: 1.2; }
+  .play .og-body { margin: 2px auto; }
+  .play .og .speaker, .play > .prompt .speaker { width: 64px; height: 64px; font-size: 1.8rem; }
+  .play .og-opts { gap: 9px; margin: 6px auto; }
+  .play .og-opt { min-height: 56px; }
+  .play .build-keyboard .letter, .play .build-tiles .letter { min-height: 44px; }
+  .play .mn-word { font-size: 2rem; margin: 0; line-height: 1.2; }
+  .play .mn-opt .pic { width: 44px; height: 44px; font-size: 2.1rem; line-height: 44px; }
+  .play .puzzle-pic { width: 3.6rem; height: 3.6rem; font-size: 3rem; line-height: 3.6rem; }
+  .play .og-box { height: 52px; min-width: 46px; }
+  .play .og-boxes { margin: 6px auto; }
+  /* match */
+  .play .mt-cols { gap: 8px; margin: 4px auto; }
+  .play .mt-col { gap: 8px; }
+  .play .mt-btn { min-height: 48px; padding: 2px 6px; }
+  /* start picture */
+  .play .picgrid { gap: 8px; margin: 4px auto; }
+  .play .pic-btn { min-height: 88px; padding: 3px; gap: 0; }
+  .play .picgrid .card-pic { font-size: 52px; }
+  .play .pic-btn .pic-word { line-height: 1.2; }
+  /* code: a shorter key that scrolls, the three words side by side */
+  .play .code-key h3 { display: none; }
+  .play .code-key .og-key { max-height: max(100px, 21dvh); }
+  .play .og-shapes { zoom: 0.82; margin: 4px auto; }
+  .play .og-code .og-opts { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .play .og-code .og-opt { font-size: 1.5rem; padding: 4px 12px; min-height: 52px; }
+  .play .og-code .wordline { font-size: 1.7rem; min-height: 0; margin: 0; }
+  /* sort: three boxes in a row, smaller word chips */
+  .play .og-bins { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin: 4px auto; }
+  .play .og-bin { min-height: 64px; padding: 4px 2px; border-width: 3px; font-size: 0.9rem; }
+  .play .og-bin-list { font-size: 0.9rem; }
+  .play .og-chips { gap: 8px; margin: 8px auto 4px; }
+  .play .og-chip { min-height: 48px; padding: 4px 12px; font-size: 1.4rem; }
+}
+
+/* The shortest phones, such as 360x640. */
+@media (max-width: 480px) and (max-height: 700px) {
+  .coach-row { height: 62px; }
+  .coach-row .coach-bubble { font-size: 0.9rem; }
+  .play .yg .msg, .play .og .msg, .play .wg .msg { font-size: 1rem; }
+  .play .og .msg, .play .yg-path .msg { min-height: 2.6em; }
+  .play .og .speaker, .play > .prompt .speaker { width: 56px; height: 56px; font-size: 1.6rem; }
+  /* meaning: two answers in a row, picture above the word */
+  .play .og-mean .og-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .play .og-mean .mn-opt { flex-direction: column; gap: 0; min-width: 0; padding: 2px; font-size: clamp(1rem, 5vw, 1.25rem); }
+  .play .mn-opt .pic { width: 40px; height: 40px; font-size: 1.9rem; line-height: 40px; }
+  .play .mn-word { font-size: 1.8rem; }
+  .play .mt-btn { min-height: 44px; }
+  .play .picgrid .card-pic { font-size: 46px; }
+  .play .pic-btn { min-height: 76px; }
+  /* first letter, syllables */
+  .play > .emoji { font-size: 4rem; margin: 0; }
+  .play > .wordline { font-size: 1.8rem; line-height: 1.2; min-height: 2.2rem; margin: 0; }
+  .play > .syl-big { font-size: min(4rem, 17vw); margin: 2px 0; line-height: 1.15; }
+  .play > .prompt { margin: 2px 0; }
+  .play .options { margin: 6px 0; gap: 10px; }
+  .play .letter-card { min-height: 96px; }
+  .play .letter-card.text { min-height: 80px; max-width: 100%; }
+  .play .letter-card.text .up { font-size: 2.6rem; }
+  /* path, arrows, pictures, wheel */
+  .play .pgrid { --cell: min(calc((100vw - 44px) / var(--cols, 5)), 8.9vh, 104px); }
+  .play .og-star-wrap { width: min(100%, 40vh); }
+  .play .wg-puzzle { zoom: 0.83; gap: 10px; }
+  .play .wg-pic .pic { width: 5.2rem; height: 5.2rem; font-size: 4.2rem; }
+  .play .code-key .og-key { max-height: max(110px, 18dvh); }
+  .play .wheel-box { --wd: min(80vw, 27vh, 320px); margin: 24px 0 4px; }
+}
+
+/* Letter catching grid: seven columns of 44px cells fit a narrow phone without sideways scrolling. */
+@media (max-width: 380px) {
+  .og-grid { gap: 2px; margin-inline: -8px; }
+  .og-cell { min-height: 44px; min-width: 0; }
+}
+@media (max-width: 340px) {
+  .og-grid { gap: 1px; margin-inline: -13px; }
+  /* a long keyboard row wraps, so 44px keys do not push the page sideways */
+  .play .build-keyboard .build-key-row { flex-wrap: wrap; }
+}
